@@ -5,6 +5,7 @@ import type {
   LobbyPlayer,
   PackId,
   PlayMode,
+  PopularityFilter,
   PublicRoomState,
   StealAttempt,
   YearRange,
@@ -408,7 +409,8 @@ export function App() {
     goal: number,
     playerNames: string[],
     provider: AudioProvider,
-    yearRange: YearRange
+    yearRange: YearRange,
+    popularityFilter: PopularityFilter
   ) => {
     setPlayMode('local');
     const fresh = createInitialGameState(
@@ -416,7 +418,8 @@ export function App() {
       goal,
       playerNames,
       provider,
-      yearRange
+      yearRange,
+      popularityFilter
     );
     setState(fresh);
   };
@@ -425,7 +428,8 @@ export function App() {
     packId: PackId,
     goal: number,
     provider: AudioProvider,
-    yearRange: YearRange
+    yearRange: YearRange,
+    popularityFilter: PopularityFilter
   ) => {
     if (lobbyPlayers.length < 2) return;
     const fresh = createInitialGameState(
@@ -433,7 +437,8 @@ export function App() {
       goal,
       lobbyPlayers,
       provider,
-      yearRange
+      yearRange,
+      popularityFilter
     );
     setState(fresh);
   };
@@ -441,7 +446,12 @@ export function App() {
   const handleSkipSong = () => {
     setState((prev) => {
       if (!prev) return prev;
-      const nextSong = drawNextSong(prev.packId, prev.usedSongIds, prev.yearRange);
+      const nextSong = drawNextSong(
+        prev.packId,
+        prev.usedSongIds,
+        prev.yearRange,
+        prev.popularityFilter
+      );
       return {
         ...prev,
         currentSong: nextSong,
@@ -488,7 +498,12 @@ export function App() {
       }
 
       const nextPlayerIndex = (prev.currentPlayerIndex + 1) % prev.players.length;
-      const nextSong = drawNextSong(prev.packId, prev.usedSongIds, prev.yearRange);
+      const nextSong = drawNextSong(
+        prev.packId,
+        prev.usedSongIds,
+        prev.yearRange,
+        prev.popularityFilter
+      );
 
       return {
         ...prev,

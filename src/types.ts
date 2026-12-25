@@ -1,4 +1,19 @@
-export type PackId = 'mix-familiar' | 'pop-espanol' | 'bandas-sonoras';
+export type GenrePackId =
+  | 'pop_internacional'
+  | 'pop_espanol'
+  | 'rock'
+  | 'rock_espanol'
+  | 'reggaeton_latino'
+  | 'hiphop_rap'
+  | 'electronica_dance'
+  | 'disco_funk'
+  | 'rnb_soul'
+  | 'bandas_sonoras'
+  | 'indie_alternativo'
+  | 'clasicos_60_70';
+
+export type PackId = 'all' | GenrePackId;
+export type PopularityFilter = 'all' | 'popular' | 'mega';
 export type AudioProvider = 'itunes' | 'spotify';
 export type PlayMode = 'local' | 'online-host' | 'online-player';
 
@@ -12,9 +27,10 @@ export interface Song {
   title: string;
   artist: string;
   year: number;
-  pack: PackId;
+  pack: GenrePackId;
   query: string;
   spotifyUri?: string;
+  popularity: number;
 }
 
 export interface TrackMedia {
@@ -60,6 +76,7 @@ export interface GameState {
   phase: GamePhase;
   audioProvider: AudioProvider;
   packId: PackId;
+  popularityFilter: PopularityFilter;
   goal: number;
   yearRange: YearRange;
   players: Player[];
@@ -99,5 +116,5 @@ export interface PackInfo {
   id: PackId;
   name: string;
   subtitle: string;
-  accent: 'amber' | 'rose' | 'emerald';
+  accent: 'amber' | 'rose' | 'emerald' | 'sky' | 'violet' | 'orange';
 }

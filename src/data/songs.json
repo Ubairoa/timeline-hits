@@ -1,0 +1,6002 @@
+[
+  {
+    "id": "sp-7J1uxwnxfQLu4APicE5Rnj",
+    "title": "Billie Jean",
+    "artist": "Michael Jackson",
+    "year": 1982,
+    "pack": "pop_internacional",
+    "query": "Michael Jackson Billie Jean",
+    "spotifyUri": "spotify:track:7J1uxwnxfQLu4APicE5Rnj",
+    "popularity": 96
+  },
+  {
+    "id": "sp-3BovdzfaX4jb5KFQwoPfAw",
+    "title": "Beat It",
+    "artist": "Michael Jackson",
+    "year": 1982,
+    "pack": "pop_internacional",
+    "query": "Michael Jackson Beat It",
+    "spotifyUri": "spotify:track:3BovdzfaX4jb5KFQwoPfAw",
+    "popularity": 93
+  },
+  {
+    "id": "sp-5LhI8m7n8xlQmNe3b7Rwis",
+    "title": "Madonna",
+    "artist": "Natanael Cano",
+    "year": 2024,
+    "pack": "pop_internacional",
+    "query": "Natanael Cano Madonna",
+    "spotifyUri": "spotify:track:5LhI8m7n8xlQmNe3b7Rwis",
+    "popularity": 96
+  },
+  {
+    "id": "sp-2v7ywbUzCgcVohHaKUcacV",
+    "title": "Like a Prayer",
+    "artist": "Madonna",
+    "year": 1989,
+    "pack": "pop_internacional",
+    "query": "Madonna Like a Prayer",
+    "spotifyUri": "spotify:track:2v7ywbUzCgcVohHaKUcacV",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0GjEhVFGZW8afUYGChu3Rr",
+    "title": "Dancing Queen",
+    "artist": "ABBA",
+    "year": 1976,
+    "pack": "pop_internacional",
+    "query": "ABBA Dancing Queen",
+    "spotifyUri": "spotify:track:0GjEhVFGZW8afUYGChu3Rr",
+    "popularity": 96
+  },
+  {
+    "id": "sp-3oEkrIfXfSh9zGnE7eBzSV",
+    "title": "The Winner Takes It All",
+    "artist": "ABBA",
+    "year": 1980,
+    "pack": "pop_internacional",
+    "query": "ABBA The Winner Takes It All",
+    "spotifyUri": "spotify:track:3oEkrIfXfSh9zGnE7eBzSV",
+    "popularity": 93
+  },
+  {
+    "id": "sp-4eHbdreAnSOrDDsFfc4Fpm",
+    "title": "I Will Always Love You",
+    "artist": "Whitney Houston",
+    "year": 1992,
+    "pack": "pop_internacional",
+    "query": "Whitney Houston I Will Always Love You",
+    "spotifyUri": "spotify:track:4eHbdreAnSOrDDsFfc4Fpm",
+    "popularity": 95
+  },
+  {
+    "id": "sp-31er9IGsfFbwqy1pH4aiTP",
+    "title": "I Have Nothing",
+    "artist": "Whitney Houston",
+    "year": 1992,
+    "pack": "pop_internacional",
+    "query": "Whitney Houston I Have Nothing",
+    "spotifyUri": "spotify:track:31er9IGsfFbwqy1pH4aiTP",
+    "popularity": 92
+  },
+  {
+    "id": "sp-3MjUtNVVq3C8Fn0MP3zhXa",
+    "title": "...Baby One More Time",
+    "artist": "Britney Spears",
+    "year": 1999,
+    "pack": "pop_internacional",
+    "query": "Britney Spears ...Baby One More Time",
+    "spotifyUri": "spotify:track:3MjUtNVVq3C8Fn0MP3zhXa",
+    "popularity": 95
+  },
+  {
+    "id": "sp-6naxalmIoLFWR0siv8dnQQ",
+    "title": "Oops!...I Did It Again",
+    "artist": "Britney Spears",
+    "year": 2000,
+    "pack": "pop_internacional",
+    "query": "Britney Spears Oops!...I Did It Again",
+    "spotifyUri": "spotify:track:6naxalmIoLFWR0siv8dnQQ",
+    "popularity": 92
+  },
+  {
+    "id": "sp-47BBI51FKFwOMlIiX6m8ya",
+    "title": "I Want It That Way",
+    "artist": "Backstreet Boys",
+    "year": 1999,
+    "pack": "pop_internacional",
+    "query": "Backstreet Boys I Want It That Way",
+    "spotifyUri": "spotify:track:47BBI51FKFwOMlIiX6m8ya",
+    "popularity": 95
+  },
+  {
+    "id": "sp-3UpS7kBnkVQYG13pDDFTC4",
+    "title": "As Long as You Love Me",
+    "artist": "Backstreet Boys",
+    "year": 1996,
+    "pack": "pop_internacional",
+    "query": "Backstreet Boys As Long as You Love Me",
+    "spotifyUri": "spotify:track:3UpS7kBnkVQYG13pDDFTC4",
+    "popularity": 89
+  },
+  {
+    "id": "sp-7qpvLstF3L1UgyEDBV4pjx",
+    "title": "Wannabe",
+    "artist": "Spice Girls",
+    "year": 1996,
+    "pack": "pop_internacional",
+    "query": "Spice Girls Wannabe",
+    "spotifyUri": "spotify:track:7qpvLstF3L1UgyEDBV4pjx",
+    "popularity": 94
+  },
+  {
+    "id": "sp-6QibTRZoT2eg0662PMEQk6",
+    "title": "Spice Girls",
+    "artist": "Lola Indigo",
+    "year": 2021,
+    "pack": "pop_internacional",
+    "query": "Lola Indigo Spice Girls",
+    "spotifyUri": "spotify:track:6QibTRZoT2eg0662PMEQk6",
+    "popularity": 82
+  },
+  {
+    "id": "sp-2plbrEY59IikOBgBGLjaoe",
+    "title": "Die With A Smile",
+    "artist": "Lady Gaga",
+    "year": 2024,
+    "pack": "pop_internacional",
+    "query": "Lady Gaga Die With A Smile",
+    "spotifyUri": "spotify:track:2plbrEY59IikOBgBGLjaoe",
+    "popularity": 94
+  },
+  {
+    "id": "sp-1QV6tiMFM6fSOKOGLMHYYg",
+    "title": "Poker Face",
+    "artist": "Lady Gaga",
+    "year": 2008,
+    "pack": "pop_internacional",
+    "query": "Lady Gaga Poker Face",
+    "spotifyUri": "spotify:track:1QV6tiMFM6fSOKOGLMHYYg",
+    "popularity": 91
+  },
+  {
+    "id": "sp-3oL3XRtkP1WVbMxf7dtTdu",
+    "title": "The One That Got Away",
+    "artist": "Katy Perry",
+    "year": 2010,
+    "pack": "pop_internacional",
+    "query": "Katy Perry The One That Got Away",
+    "spotifyUri": "spotify:track:3oL3XRtkP1WVbMxf7dtTdu",
+    "popularity": 94
+  },
+  {
+    "id": "sp-0iGckQFyv6svOfAbAY9aWJ",
+    "title": "Hot N Cold",
+    "artist": "Katy Perry",
+    "year": 2008,
+    "pack": "pop_internacional",
+    "query": "Katy Perry Hot N Cold",
+    "spotifyUri": "spotify:track:0iGckQFyv6svOfAbAY9aWJ",
+    "popularity": 91
+  },
+  {
+    "id": "sp-0ByMNEPAPpOR5H69DVrTNy",
+    "title": "Don't Stop The Music",
+    "artist": "Rihanna",
+    "year": 2008,
+    "pack": "pop_internacional",
+    "query": "Rihanna Don't Stop The Music",
+    "spotifyUri": "spotify:track:0ByMNEPAPpOR5H69DVrTNy",
+    "popularity": 93
+  },
+  {
+    "id": "sp-5WQQIDU3HRaMyPkob8mpFb",
+    "title": "Where Have You Been",
+    "artist": "Rihanna",
+    "year": 2011,
+    "pack": "pop_internacional",
+    "query": "Rihanna Where Have You Been",
+    "spotifyUri": "spotify:track:5WQQIDU3HRaMyPkob8mpFb",
+    "popularity": 90
+  },
+  {
+    "id": "sp-53iuhJlwXhSER5J2IYYv1W",
+    "title": "The Fate of Ophelia",
+    "artist": "Taylor Swift",
+    "year": 2025,
+    "pack": "pop_internacional",
+    "query": "Taylor Swift The Fate of Ophelia",
+    "spotifyUri": "spotify:track:53iuhJlwXhSER5J2IYYv1W",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0cqRj7pUJDkTCEsJkx8snD",
+    "title": "Shake It Off",
+    "artist": "Taylor Swift",
+    "year": 2014,
+    "pack": "pop_internacional",
+    "query": "Taylor Swift Shake It Off",
+    "spotifyUri": "spotify:track:0cqRj7pUJDkTCEsJkx8snD",
+    "popularity": 90
+  },
+  {
+    "id": "sp-47Slg6LuqLaX0VodpSCvPt",
+    "title": "Just the Way You Are",
+    "artist": "Bruno Mars",
+    "year": 2010,
+    "pack": "pop_internacional",
+    "query": "Bruno Mars Just the Way You Are",
+    "spotifyUri": "spotify:track:47Slg6LuqLaX0VodpSCvPt",
+    "popularity": 90
+  },
+  {
+    "id": "sp-5y2ijHECwFYWqcAHKTZgzD",
+    "title": "Risk It All",
+    "artist": "Bruno Mars",
+    "year": 2026,
+    "pack": "pop_internacional",
+    "query": "Bruno Mars Risk It All",
+    "spotifyUri": "spotify:track:5y2ijHECwFYWqcAHKTZgzD",
+    "popularity": 87
+  },
+  {
+    "id": "sp-3bNv3VuUOKgrf5hu3YcuRo",
+    "title": "Someone Like You",
+    "artist": "Adele",
+    "year": 2011,
+    "pack": "pop_internacional",
+    "query": "Adele Someone Like You",
+    "spotifyUri": "spotify:track:3bNv3VuUOKgrf5hu3YcuRo",
+    "popularity": 92
+  },
+  {
+    "id": "sp-3di5hcvxxciiqwMH1jarhY",
+    "title": "Set Fire to the Rain",
+    "artist": "Adele",
+    "year": 2011,
+    "pack": "pop_internacional",
+    "query": "Adele Set Fire to the Rain",
+    "spotifyUri": "spotify:track:3di5hcvxxciiqwMH1jarhY",
+    "popularity": 89
+  },
+  {
+    "id": "sp-0tgVpDi06FyKpA1z0VMD4v",
+    "title": "Perfect",
+    "artist": "Ed Sheeran",
+    "year": 2017,
+    "pack": "pop_internacional",
+    "query": "Ed Sheeran Perfect",
+    "spotifyUri": "spotify:track:0tgVpDi06FyKpA1z0VMD4v",
+    "popularity": 92
+  },
+  {
+    "id": "sp-7qiZfU4dY1lWllzX7mPBI3",
+    "title": "Shape of You",
+    "artist": "Ed Sheeran",
+    "year": 2017,
+    "pack": "pop_internacional",
+    "query": "Ed Sheeran Shape of You",
+    "spotifyUri": "spotify:track:7qiZfU4dY1lWllzX7mPBI3",
+    "popularity": 89
+  },
+  {
+    "id": "sp-6Qb7YsAqH4wWFUMbGsCpap",
+    "title": "Training Season",
+    "artist": "Dua Lipa",
+    "year": 2024,
+    "pack": "pop_internacional",
+    "query": "Dua Lipa Training Season",
+    "spotifyUri": "spotify:track:6Qb7YsAqH4wWFUMbGsCpap",
+    "popularity": 89
+  },
+  {
+    "id": "sp-3PfIrDoz19wz7qK7tYeu62",
+    "title": "Don't Start Now",
+    "artist": "Dua Lipa",
+    "year": 2020,
+    "pack": "pop_internacional",
+    "query": "Dua Lipa Don't Start Now",
+    "spotifyUri": "spotify:track:3PfIrDoz19wz7qK7tYeu62",
+    "popularity": 86
+  },
+  {
+    "id": "sp-0VjIjW4GlUZAMYd2vXMi3b",
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "year": 2020,
+    "pack": "pop_internacional",
+    "query": "The Weeknd Blinding Lights",
+    "spotifyUri": "spotify:track:0VjIjW4GlUZAMYd2vXMi3b",
+    "popularity": 91
+  },
+  {
+    "id": "sp-7MXVkk9YMctZqd1Srtv4MB",
+    "title": "Starboy",
+    "artist": "The Weeknd",
+    "year": 2016,
+    "pack": "pop_internacional",
+    "query": "The Weeknd Starboy",
+    "spotifyUri": "spotify:track:7MXVkk9YMctZqd1Srtv4MB",
+    "popularity": 88
+  },
+  {
+    "id": "sp-0FDzzruyVECATHXKHFs9eJ",
+    "title": "A Sky Full of Stars",
+    "artist": "Coldplay",
+    "year": 2014,
+    "pack": "pop_internacional",
+    "query": "Coldplay A Sky Full of Stars",
+    "spotifyUri": "spotify:track:0FDzzruyVECATHXKHFs9eJ",
+    "popularity": 91
+  },
+  {
+    "id": "sp-1mea3bSkSGXuIRvnydlB5b",
+    "title": "Viva La Vida",
+    "artist": "Coldplay",
+    "year": 2008,
+    "pack": "pop_internacional",
+    "query": "Coldplay Viva La Vida",
+    "spotifyUri": "spotify:track:1mea3bSkSGXuIRvnydlB5b",
+    "popularity": 88
+  },
+  {
+    "id": "sp-1XGmzt0PVuFgQYYnV2It7A",
+    "title": "Payphone",
+    "artist": "Maroon 5",
+    "year": 2012,
+    "pack": "pop_internacional",
+    "query": "Maroon 5 Payphone",
+    "spotifyUri": "spotify:track:1XGmzt0PVuFgQYYnV2It7A",
+    "popularity": 91
+  },
+  {
+    "id": "sp-2bL2gyO6kBdLkNSkxXNh6x",
+    "title": "Animals",
+    "artist": "Maroon 5",
+    "year": 2014,
+    "pack": "pop_internacional",
+    "query": "Maroon 5 Animals",
+    "spotifyUri": "spotify:track:2bL2gyO6kBdLkNSkxXNh6x",
+    "popularity": 88
+  },
+  {
+    "id": "sp-4rHZZAmHpZrA3iH5zx8frV",
+    "title": "Mirrors",
+    "artist": "Justin Timberlake",
+    "year": 2013,
+    "pack": "pop_internacional",
+    "query": "Justin Timberlake Mirrors",
+    "spotifyUri": "spotify:track:4rHZZAmHpZrA3iH5zx8frV",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0O45fw2L5vsWpdsOdXwNAR",
+    "title": "SexyBack (feat. Timbaland)",
+    "artist": "Justin Timberlake",
+    "year": 2006,
+    "pack": "pop_internacional",
+    "query": "Justin Timberlake SexyBack (feat. Timbaland)",
+    "spotifyUri": "spotify:track:0O45fw2L5vsWpdsOdXwNAR",
+    "popularity": 87
+  },
+  {
+    "id": "sp-5ljCWsDlSyJ41kwqym2ORw",
+    "title": "03' Bonnie & Clyde",
+    "artist": "JAŸ-Z",
+    "year": 2002,
+    "pack": "pop_internacional",
+    "query": "JAŸ-Z 03' Bonnie & Clyde",
+    "spotifyUri": "spotify:track:5ljCWsDlSyJ41kwqym2ORw",
+    "popularity": 90
+  },
+  {
+    "id": "sp-5IVuqXILoxVWvWEPm82Jxr",
+    "title": "Crazy In Love (feat. JAŸ-Z)",
+    "artist": "Beyoncé",
+    "year": 2003,
+    "pack": "pop_internacional",
+    "query": "Beyoncé Crazy In Love (feat. JAŸ-Z)",
+    "spotifyUri": "spotify:track:5IVuqXILoxVWvWEPm82Jxr",
+    "popularity": 87
+  },
+  {
+    "id": "sp-7uoFMmxln0GPXQ0AcCBXRq",
+    "title": "Snowman",
+    "artist": "Sia",
+    "year": 2018,
+    "pack": "pop_internacional",
+    "query": "Sia Snowman",
+    "spotifyUri": "spotify:track:7uoFMmxln0GPXQ0AcCBXRq",
+    "popularity": 90
+  },
+  {
+    "id": "sp-1yvMUkIOTeUNtNWlWRgANS",
+    "title": "Unstoppable",
+    "artist": "Sia",
+    "year": 2016,
+    "pack": "pop_internacional",
+    "query": "Sia Unstoppable",
+    "spotifyUri": "spotify:track:1yvMUkIOTeUNtNWlWRgANS",
+    "popularity": 87
+  },
+  {
+    "id": "sp-6dOtVTDdiauQNBQEDOtlAB",
+    "title": "BIRDS OF A FEATHER",
+    "artist": "Billie Eilish",
+    "year": 2024,
+    "pack": "pop_internacional",
+    "query": "Billie Eilish BIRDS OF A FEATHER",
+    "spotifyUri": "spotify:track:6dOtVTDdiauQNBQEDOtlAB",
+    "popularity": 89
+  },
+  {
+    "id": "sp-3QaPy1KgI7nu9FJEQUgn6h",
+    "title": "WILDFLOWER",
+    "artist": "Billie Eilish",
+    "year": 2024,
+    "pack": "pop_internacional",
+    "query": "Billie Eilish WILDFLOWER",
+    "spotifyUri": "spotify:track:3QaPy1KgI7nu9FJEQUgn6h",
+    "popularity": 86
+  },
+  {
+    "id": "sp-5Ohxk2dO5COHF1krpoPigN",
+    "title": "Sign of the Times",
+    "artist": "Harry Styles",
+    "year": 2017,
+    "pack": "pop_internacional",
+    "query": "Harry Styles Sign of the Times",
+    "spotifyUri": "spotify:track:5Ohxk2dO5COHF1krpoPigN",
+    "popularity": 89
+  },
+  {
+    "id": "sp-4Dvkj6JhhA12EX05fT7y2e",
+    "title": "As It Was",
+    "artist": "Harry Styles",
+    "year": 2022,
+    "pack": "pop_internacional",
+    "query": "Harry Styles As It Was",
+    "spotifyUri": "spotify:track:4Dvkj6JhhA12EX05fT7y2e",
+    "popularity": 86
+  },
+  {
+    "id": "sp-7DSAEUvxU8FajXtRloy8M0",
+    "title": "Flowers",
+    "artist": "Miley Cyrus",
+    "year": 2023,
+    "pack": "pop_internacional",
+    "query": "Miley Cyrus Flowers",
+    "spotifyUri": "spotify:track:7DSAEUvxU8FajXtRloy8M0",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2vwlzO0Qp8kfEtzTsCXfyE",
+    "title": "Wrecking Ball",
+    "artist": "Miley Cyrus",
+    "year": 2013,
+    "pack": "pop_internacional",
+    "query": "Miley Cyrus Wrecking Ball",
+    "spotifyUri": "spotify:track:2vwlzO0Qp8kfEtzTsCXfyE",
+    "popularity": 86
+  },
+  {
+    "id": "sp-4y1LsJpmMti1PfRQV9AWWe",
+    "title": "Girls Just Want to Have Fun",
+    "artist": "Cyndi Lauper",
+    "year": 1983,
+    "pack": "pop_internacional",
+    "query": "Cyndi Lauper Girls Just Want to Have Fun",
+    "spotifyUri": "spotify:track:4y1LsJpmMti1PfRQV9AWWe",
+    "popularity": 88
+  },
+  {
+    "id": "sp-7o9uu2GDtVDr9nsR7ZRN73",
+    "title": "Time After Time",
+    "artist": "Cyndi Lauper",
+    "year": 1983,
+    "pack": "pop_internacional",
+    "query": "Cyndi Lauper Time After Time",
+    "spotifyUri": "spotify:track:7o9uu2GDtVDr9nsR7ZRN73",
+    "popularity": 85
+  },
+  {
+    "id": "sp-1seCZJ3pEVjghbzZ2mV4Xl",
+    "title": "Un Año Mas",
+    "artist": "Mecano",
+    "year": 1988,
+    "pack": "pop_espanol",
+    "query": "Mecano Un Año Mas",
+    "spotifyUri": "spotify:track:1seCZJ3pEVjghbzZ2mV4Xl",
+    "popularity": 96
+  },
+  {
+    "id": "sp-7g3g2sqevicvurLTZ75JTA",
+    "title": "Hijo de la Luna",
+    "artist": "Mecano",
+    "year": 1986,
+    "pack": "pop_espanol",
+    "query": "Mecano Hijo de la Luna",
+    "spotifyUri": "spotify:track:7g3g2sqevicvurLTZ75JTA",
+    "popularity": 93
+  },
+  {
+    "id": "sp-1Wrzhfa5bNlqvsnCztz190",
+    "title": "Devuélveme a mi chica",
+    "artist": "Hombres G",
+    "year": 1985,
+    "pack": "pop_espanol",
+    "query": "Hombres G Devuélveme a mi chica",
+    "spotifyUri": "spotify:track:1Wrzhfa5bNlqvsnCztz190",
+    "popularity": 96
+  },
+  {
+    "id": "sp-78FJd3BMjDQCA1Hh2QfKqS",
+    "title": "Voy a pasármelo bien",
+    "artist": "Hombres G",
+    "year": 1989,
+    "pack": "pop_espanol",
+    "query": "Hombres G Voy a pasármelo bien",
+    "spotifyUri": "spotify:track:78FJd3BMjDQCA1Hh2QfKqS",
+    "popularity": 93
+  },
+  {
+    "id": "sp-7LpS82vPDLgZAHWRtWBBRj",
+    "title": "Ni tú ni nadie",
+    "artist": "Alaska Y Dinarama",
+    "year": 1984,
+    "pack": "pop_espanol",
+    "query": "Alaska Y Dinarama Ni tú ni nadie",
+    "spotifyUri": "spotify:track:7LpS82vPDLgZAHWRtWBBRj",
+    "popularity": 96
+  },
+  {
+    "id": "sp-7Eb5AYiiGWItBNddlmxvnh",
+    "title": "A quién le importa",
+    "artist": "Alaska Y Dinarama",
+    "year": 1986,
+    "pack": "pop_espanol",
+    "query": "Alaska Y Dinarama A quién le importa",
+    "spotifyUri": "spotify:track:7Eb5AYiiGWItBNddlmxvnh",
+    "popularity": 93
+  },
+  {
+    "id": "sp-4waqcUQWdj0yH26STWl2Rq",
+    "title": "Rosas",
+    "artist": "La Oreja de Van Gogh",
+    "year": 2003,
+    "pack": "pop_espanol",
+    "query": "La Oreja de Van Gogh Rosas",
+    "spotifyUri": "spotify:track:4waqcUQWdj0yH26STWl2Rq",
+    "popularity": 95
+  },
+  {
+    "id": "sp-1hbWtHgRDG25DkmxE4I28V",
+    "title": "Puedes Contar Conmigo",
+    "artist": "La Oreja de Van Gogh",
+    "year": 2003,
+    "pack": "pop_espanol",
+    "query": "La Oreja de Van Gogh Puedes Contar Conmigo",
+    "spotifyUri": "spotify:track:1hbWtHgRDG25DkmxE4I28V",
+    "popularity": 92
+  },
+  {
+    "id": "sp-1VB4sadHjFcFklHcZuoROi",
+    "title": "Como Camarón",
+    "artist": "Estopa",
+    "year": 1999,
+    "pack": "pop_espanol",
+    "query": "Estopa Como Camarón",
+    "spotifyUri": "spotify:track:1VB4sadHjFcFklHcZuoROi",
+    "popularity": 95
+  },
+  {
+    "id": "sp-5OaqffbeQyVVqtnA71Ci7K",
+    "title": "Por la Raja de Tu Falda",
+    "artist": "Estopa",
+    "year": 1999,
+    "pack": "pop_espanol",
+    "query": "Estopa Por la Raja de Tu Falda",
+    "spotifyUri": "spotify:track:5OaqffbeQyVVqtnA71Ci7K",
+    "popularity": 92
+  },
+  {
+    "id": "sp-42VgiRyg0YjtRVLiPFNxPJ",
+    "title": "Zapatillas",
+    "artist": "El Canto Del Loco",
+    "year": 2005,
+    "pack": "pop_espanol",
+    "query": "El Canto Del Loco Zapatillas",
+    "spotifyUri": "spotify:track:42VgiRyg0YjtRVLiPFNxPJ",
+    "popularity": 95
+  },
+  {
+    "id": "sp-4QBrx05HrLnohYaS1cPGHO",
+    "title": "Volvera",
+    "artist": "El Canto Del Loco",
+    "year": 2005,
+    "pack": "pop_espanol",
+    "query": "El Canto Del Loco Volvera",
+    "spotifyUri": "spotify:track:4QBrx05HrLnohYaS1cPGHO",
+    "popularity": 92
+  },
+  {
+    "id": "sp-3DYm7Lp7Fc3xf6WSCq5ntE",
+    "title": "Cómo hablar",
+    "artist": "Amaral",
+    "year": 2000,
+    "pack": "pop_espanol",
+    "query": "Amaral Cómo hablar",
+    "spotifyUri": "spotify:track:3DYm7Lp7Fc3xf6WSCq5ntE",
+    "popularity": 94
+  },
+  {
+    "id": "sp-3JhllUTyXy2ceSTzNSErBC",
+    "title": "Días de verano",
+    "artist": "Amaral",
+    "year": 2005,
+    "pack": "pop_espanol",
+    "query": "Amaral Días de verano",
+    "spotifyUri": "spotify:track:3JhllUTyXy2ceSTzNSErBC",
+    "popularity": 91
+  },
+  {
+    "id": "sp-72hyBDzwE6Tye56FvqMkiY",
+    "title": "El Burrito Sabanero",
+    "artist": "David Bisbal",
+    "year": 2024,
+    "pack": "pop_espanol",
+    "query": "David Bisbal El Burrito Sabanero",
+    "spotifyUri": "spotify:track:72hyBDzwE6Tye56FvqMkiY",
+    "popularity": 94
+  },
+  {
+    "id": "sp-6BXGTQLFPeeTg1gQozCN7L",
+    "title": "Todo Es Posible En Navidad",
+    "artist": "David Bisbal",
+    "year": 2024,
+    "pack": "pop_espanol",
+    "query": "David Bisbal Todo Es Posible En Navidad",
+    "spotifyUri": "spotify:track:6BXGTQLFPeeTg1gQozCN7L",
+    "popularity": 91
+  },
+  {
+    "id": "sp-6kQYMqjobmB8MkWwa9OUyA",
+    "title": "Amiga mía",
+    "artist": "Alejandro Sanz",
+    "year": 1997,
+    "pack": "pop_espanol",
+    "query": "Alejandro Sanz Amiga mía",
+    "spotifyUri": "spotify:track:6kQYMqjobmB8MkWwa9OUyA",
+    "popularity": 94
+  },
+  {
+    "id": "sp-0wQCKR9OFjYu5Kzrk7WivJ",
+    "title": "Corazón partío",
+    "artist": "Alejandro Sanz",
+    "year": 1997,
+    "pack": "pop_espanol",
+    "query": "Alejandro Sanz Corazón partío",
+    "spotifyUri": "spotify:track:0wQCKR9OFjYu5Kzrk7WivJ",
+    "popularity": 91
+  },
+  {
+    "id": "sp-6yCjU5j6YHbux2VQCBTTE1",
+    "title": "Tu jardín con enanitos",
+    "artist": "Melendi",
+    "year": 2012,
+    "pack": "pop_espanol",
+    "query": "Melendi Tu jardín con enanitos",
+    "spotifyUri": "spotify:track:6yCjU5j6YHbux2VQCBTTE1",
+    "popularity": 93
+  },
+  {
+    "id": "sp-6jVCPLg3AZaM7tXAzpXBcG",
+    "title": "La promesa",
+    "artist": "Melendi",
+    "year": 2014,
+    "pack": "pop_espanol",
+    "query": "Melendi La promesa",
+    "spotifyUri": "spotify:track:6jVCPLg3AZaM7tXAzpXBcG",
+    "popularity": 90
+  },
+  {
+    "id": "sp-3hlWUNjAlbZ6nOjAbrivBv",
+    "title": "Princesas",
+    "artist": "Pereza",
+    "year": 2005,
+    "pack": "pop_espanol",
+    "query": "Pereza Princesas",
+    "spotifyUri": "spotify:track:3hlWUNjAlbZ6nOjAbrivBv",
+    "popularity": 93
+  },
+  {
+    "id": "sp-5NQw5WJwKRPaaSDHXD04Fs",
+    "title": "Lady Madrid",
+    "artist": "Pereza",
+    "year": 2009,
+    "pack": "pop_espanol",
+    "query": "Pereza Lady Madrid",
+    "spotifyUri": "spotify:track:5NQw5WJwKRPaaSDHXD04Fs",
+    "popularity": 90
+  },
+  {
+    "id": "sp-2LsbizbOeNa4x6qsi2jAMb",
+    "title": "La flaca",
+    "artist": "Jarabe De Palo",
+    "year": 1996,
+    "pack": "pop_espanol",
+    "query": "Jarabe De Palo La flaca",
+    "spotifyUri": "spotify:track:2LsbizbOeNa4x6qsi2jAMb",
+    "popularity": 93
+  },
+  {
+    "id": "sp-3AR1c3Dssq51WlGGkuYJNj",
+    "title": "El lado oscuro",
+    "artist": "Jarabe De Palo",
+    "year": 1996,
+    "pack": "pop_espanol",
+    "query": "Jarabe De Palo El lado oscuro",
+    "spotifyUri": "spotify:track:3AR1c3Dssq51WlGGkuYJNj",
+    "popularity": 90
+  },
+  {
+    "id": "sp-020Gj87SqDRvzGHELzcCEc",
+    "title": "Cien gaviotas",
+    "artist": "Duncan Dhu",
+    "year": 1986,
+    "pack": "pop_espanol",
+    "query": "Duncan Dhu Cien gaviotas",
+    "spotifyUri": "spotify:track:020Gj87SqDRvzGHELzcCEc",
+    "popularity": 92
+  },
+  {
+    "id": "sp-3UIENhLRdFIOuRan92cAQu",
+    "title": "En algún lugar",
+    "artist": "Duncan Dhu",
+    "year": 1987,
+    "pack": "pop_espanol",
+    "query": "Duncan Dhu En algún lugar",
+    "spotifyUri": "spotify:track:3UIENhLRdFIOuRan92cAQu",
+    "popularity": 89
+  },
+  {
+    "id": "sp-1hj6nYHeGclSY0VNTHMi27",
+    "title": "Amante Bandido",
+    "artist": "Miguel Bosé",
+    "year": 1977,
+    "pack": "pop_espanol",
+    "query": "Miguel Bosé Amante Bandido",
+    "spotifyUri": "spotify:track:1hj6nYHeGclSY0VNTHMi27",
+    "popularity": 92
+  },
+  {
+    "id": "sp-0HmQkmfYXRPweIg1ycw1R8",
+    "title": "Morena mía",
+    "artist": "Miguel Bosé",
+    "year": 2001,
+    "pack": "pop_espanol",
+    "query": "Miguel Bosé Morena mía",
+    "spotifyUri": "spotify:track:0HmQkmfYXRPweIg1ycw1R8",
+    "popularity": 89
+  },
+  {
+    "id": "sp-3yzHIAzk3zVE1WgspS8W21",
+    "title": "Vivir Así Es Morir de Amor",
+    "artist": "Camilo Sesto",
+    "year": 1978,
+    "pack": "pop_espanol",
+    "query": "Camilo Sesto Vivir Así Es Morir de Amor",
+    "spotifyUri": "spotify:track:3yzHIAzk3zVE1WgspS8W21",
+    "popularity": 92
+  },
+  {
+    "id": "sp-5IU4JO2cpa0wPK8oQWFfCr",
+    "title": "Un Beso Y Una Flor",
+    "artist": "Nino Bravo",
+    "year": 1976,
+    "pack": "pop_espanol",
+    "query": "Nino Bravo Un Beso Y Una Flor",
+    "spotifyUri": "spotify:track:5IU4JO2cpa0wPK8oQWFfCr",
+    "popularity": 89
+  },
+  {
+    "id": "sp-1uAjXdRxH2PBCKGSWPagGJ",
+    "title": "Libre",
+    "artist": "Nino Bravo",
+    "year": 1976,
+    "pack": "pop_espanol",
+    "query": "Nino Bravo Libre",
+    "spotifyUri": "spotify:track:1uAjXdRxH2PBCKGSWPagGJ",
+    "popularity": 88
+  },
+  {
+    "id": "sp-2H6pXO5yKat03sbr1ERzZv",
+    "title": "Noelia",
+    "artist": "Nino Bravo",
+    "year": 1976,
+    "pack": "pop_espanol",
+    "query": "Nino Bravo Noelia",
+    "spotifyUri": "spotify:track:2H6pXO5yKat03sbr1ERzZv",
+    "popularity": 82
+  },
+  {
+    "id": "sp-4oVO4fGNRRvEn0CRuFO4qv",
+    "title": "La Perla",
+    "artist": "ROSALÍA",
+    "year": 2025,
+    "pack": "pop_espanol",
+    "query": "ROSALÍA La Perla",
+    "spotifyUri": "spotify:track:4oVO4fGNRRvEn0CRuFO4qv",
+    "popularity": 91
+  },
+  {
+    "id": "sp-609E1JCInJncactoMmkDon",
+    "title": "BESO",
+    "artist": "ROSALÍA",
+    "year": 2023,
+    "pack": "pop_espanol",
+    "query": "ROSALÍA BESO",
+    "spotifyUri": "spotify:track:609E1JCInJncactoMmkDon",
+    "popularity": 88
+  },
+  {
+    "id": "sp-6hpuesKPNa3WhV48O7Fa47",
+    "title": "SUPERESTRELLA",
+    "artist": "Aitana",
+    "year": 2025,
+    "pack": "pop_espanol",
+    "query": "Aitana SUPERESTRELLA",
+    "spotifyUri": "spotify:track:6hpuesKPNa3WhV48O7Fa47",
+    "popularity": 91
+  },
+  {
+    "id": "sp-6rWIHEedAYET828v7QY22S",
+    "title": "CONEXIÓN PSÍQUICA",
+    "artist": "Aitana",
+    "year": 2025,
+    "pack": "pop_espanol",
+    "query": "Aitana CONEXIÓN PSÍQUICA",
+    "spotifyUri": "spotify:track:6rWIHEedAYET828v7QY22S",
+    "popularity": 88
+  },
+  {
+    "id": "sp-5ddFjrPG8NgQQ6xlOQIVd2",
+    "title": "Tú Me Dejaste De Querer",
+    "artist": "C. Tangana",
+    "year": 2021,
+    "pack": "pop_espanol",
+    "query": "C. Tangana Tú Me Dejaste De Querer",
+    "spotifyUri": "spotify:track:5ddFjrPG8NgQQ6xlOQIVd2",
+    "popularity": 90
+  },
+  {
+    "id": "sp-3GaGWoU1KfVqgl7vnRHP55",
+    "title": "Demasiadas Mujeres",
+    "artist": "C. Tangana",
+    "year": 2021,
+    "pack": "pop_espanol",
+    "query": "C. Tangana Demasiadas Mujeres",
+    "spotifyUri": "spotify:track:3GaGWoU1KfVqgl7vnRHP55",
+    "popularity": 87
+  },
+  {
+    "id": "sp-7M6CFruBrM5x7u0lTMtm6r",
+    "title": "Cómo Te Atreves",
+    "artist": "Morat",
+    "year": 2016,
+    "pack": "pop_espanol",
+    "query": "Morat Cómo Te Atreves",
+    "spotifyUri": "spotify:track:7M6CFruBrM5x7u0lTMtm6r",
+    "popularity": 90
+  },
+  {
+    "id": "sp-1mlGScrDQqHqmhdIqE8MmA",
+    "title": "Besos En Guerra",
+    "artist": "Morat",
+    "year": 2018,
+    "pack": "pop_espanol",
+    "query": "Morat Besos En Guerra",
+    "spotifyUri": "spotify:track:1mlGScrDQqHqmhdIqE8MmA",
+    "popularity": 87
+  },
+  {
+    "id": "sp-5ZZuokF4h1FlfTlSQhLCmG",
+    "title": "Quién",
+    "artist": "Pablo Alborán",
+    "year": 2012,
+    "pack": "pop_espanol",
+    "query": "Pablo Alborán Quién",
+    "spotifyUri": "spotify:track:5ZZuokF4h1FlfTlSQhLCmG",
+    "popularity": 90
+  },
+  {
+    "id": "sp-7sRXhReWmJF5pqyg3uUTES",
+    "title": "Solamente tú",
+    "artist": "Pablo Alborán",
+    "year": 2011,
+    "pack": "pop_espanol",
+    "query": "Pablo Alborán Solamente tú",
+    "spotifyUri": "spotify:track:7sRXhReWmJF5pqyg3uUTES",
+    "popularity": 87
+  },
+  {
+    "id": "sp-7FsLgY5IhQ1odCY8NAJBfF",
+    "title": "El Último Día de Nuestras Vidas",
+    "artist": "Dani Martín",
+    "year": 2024,
+    "pack": "pop_espanol",
+    "query": "Dani Martín El Último Día de Nuestras Vidas",
+    "spotifyUri": "spotify:track:7FsLgY5IhQ1odCY8NAJBfF",
+    "popularity": 89
+  },
+  {
+    "id": "sp-5vCgDt0CtheaWVKzMW5KkO",
+    "title": "Cero",
+    "artist": "Dani Martín",
+    "year": 2013,
+    "pack": "pop_espanol",
+    "query": "Dani Martín Cero",
+    "spotifyUri": "spotify:track:5vCgDt0CtheaWVKzMW5KkO",
+    "popularity": 86
+  },
+  {
+    "id": "sp-0XxJX5RIwUkX37UIdGZu9C",
+    "title": "Dramas y comedias",
+    "artist": "Fangoria",
+    "year": 2013,
+    "pack": "pop_espanol",
+    "query": "Fangoria Dramas y comedias",
+    "spotifyUri": "spotify:track:0XxJX5RIwUkX37UIdGZu9C",
+    "popularity": 89
+  },
+  {
+    "id": "sp-7k57fMm1RhgUcetShwwLI4",
+    "title": "A quién le importa",
+    "artist": "Fangoria",
+    "year": 2010,
+    "pack": "pop_espanol",
+    "query": "Fangoria A quién le importa",
+    "spotifyUri": "spotify:track:7k57fMm1RhgUcetShwwLI4",
+    "popularity": 86
+  },
+  {
+    "id": "sp-0nKu6ysQjldXxABnxMu7kL",
+    "title": "Bailando Bachata",
+    "artist": "Chayanne",
+    "year": 2023,
+    "pack": "pop_espanol",
+    "query": "Chayanne Bailando Bachata",
+    "spotifyUri": "spotify:track:0nKu6ysQjldXxABnxMu7kL",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2wlptOJ1g5fvLdu6ruKCKU",
+    "title": "Madre Tierra (Oye)",
+    "artist": "Chayanne",
+    "year": 2014,
+    "pack": "pop_espanol",
+    "query": "Chayanne Madre Tierra (Oye)",
+    "spotifyUri": "spotify:track:2wlptOJ1g5fvLdu6ruKCKU",
+    "popularity": 86
+  },
+  {
+    "id": "sp-00i0O74dXdaKKdCrqHnfXm",
+    "title": "La Mordidita (feat. Yotuel)",
+    "artist": "Ricky Martin",
+    "year": 2015,
+    "pack": "pop_espanol",
+    "query": "Ricky Martin La Mordidita (feat. Yotuel)",
+    "spotifyUri": "spotify:track:00i0O74dXdaKKdCrqHnfXm",
+    "popularity": 88
+  },
+  {
+    "id": "sp-7DM4BPaS7uofFul3ywMe46",
+    "title": "Vente Pa' Ca (feat. Maluma)",
+    "artist": "Ricky Martin",
+    "year": 2016,
+    "pack": "pop_espanol",
+    "query": "Ricky Martin Vente Pa' Ca (feat. Maluma)",
+    "spotifyUri": "spotify:track:7DM4BPaS7uofFul3ywMe46",
+    "popularity": 85
+  },
+  {
+    "id": "sp-2JiDi0qAXsPwhPqA2qaKGt",
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "year": 1975,
+    "pack": "rock",
+    "query": "Queen Bohemian Rhapsody",
+    "spotifyUri": "spotify:track:2JiDi0qAXsPwhPqA2qaKGt",
+    "popularity": 96
+  },
+  {
+    "id": "sp-1NHWG8zxSEypSRF3UufrnO",
+    "title": "Don't Stop Me Now",
+    "artist": "Queen",
+    "year": 1978,
+    "pack": "rock",
+    "query": "Queen Don't Stop Me Now",
+    "spotifyUri": "spotify:track:1NHWG8zxSEypSRF3UufrnO",
+    "popularity": 93
+  },
+  {
+    "id": "sp-57bgtoPSgt236HzfBOd8kj",
+    "title": "Thunderstruck",
+    "artist": "AC/DC",
+    "year": 1990,
+    "pack": "rock",
+    "query": "AC/DC Thunderstruck",
+    "spotifyUri": "spotify:track:57bgtoPSgt236HzfBOd8kj",
+    "popularity": 96
+  },
+  {
+    "id": "sp-08mG3Y1vljYA6bvDt4Wqkj",
+    "title": "Back In Black",
+    "artist": "AC/DC",
+    "year": 1980,
+    "pack": "rock",
+    "query": "AC/DC Back In Black",
+    "spotifyUri": "spotify:track:08mG3Y1vljYA6bvDt4Wqkj",
+    "popularity": 93
+  },
+  {
+    "id": "sp-7snQQk1zcKl8gZ92AnueZW",
+    "title": "Sweet Child O' Mine",
+    "artist": "Guns N' Roses",
+    "year": 1987,
+    "pack": "rock",
+    "query": "Guns N' Roses Sweet Child O' Mine",
+    "spotifyUri": "spotify:track:7snQQk1zcKl8gZ92AnueZW",
+    "popularity": 96
+  },
+  {
+    "id": "sp-3YRCqOhFifThpSRFJ1VWFM",
+    "title": "November Rain",
+    "artist": "Guns N' Roses",
+    "year": 1991,
+    "pack": "rock",
+    "query": "Guns N' Roses November Rain",
+    "spotifyUri": "spotify:track:3YRCqOhFifThpSRFJ1VWFM",
+    "popularity": 93
+  },
+  {
+    "id": "sp-37ZJ0p5Jm13JPevGcx4SkF",
+    "title": "Livin' On A Prayer",
+    "artist": "Bon Jovi",
+    "year": 1986,
+    "pack": "rock",
+    "query": "Bon Jovi Livin' On A Prayer",
+    "spotifyUri": "spotify:track:37ZJ0p5Jm13JPevGcx4SkF",
+    "popularity": 95
+  },
+  {
+    "id": "sp-0v1XpBHnsbkCn7iJ9Ucr1l",
+    "title": "It's My Life",
+    "artist": "Bon Jovi",
+    "year": 2000,
+    "pack": "rock",
+    "query": "Bon Jovi It's My Life",
+    "spotifyUri": "spotify:track:0v1XpBHnsbkCn7iJ9Ucr1l",
+    "popularity": 92
+  },
+  {
+    "id": "sp-4CeeEOM32jQcH3eN9Q2dGj",
+    "title": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "year": 1991,
+    "pack": "rock",
+    "query": "Nirvana Smells Like Teen Spirit",
+    "spotifyUri": "spotify:track:4CeeEOM32jQcH3eN9Q2dGj",
+    "popularity": 95
+  },
+  {
+    "id": "sp-2RsAajgo0g7bMCHxwH3Sk0",
+    "title": "Come As You Are",
+    "artist": "Nirvana",
+    "year": 1991,
+    "pack": "rock",
+    "query": "Nirvana Come As You Are",
+    "spotifyUri": "spotify:track:2RsAajgo0g7bMCHxwH3Sk0",
+    "popularity": 92
+  },
+  {
+    "id": "sp-4XeqABCbUqyznqTgB8Ckzj",
+    "title": "METALLICA",
+    "artist": "Yung Beef",
+    "year": 2021,
+    "pack": "rock",
+    "query": "Yung Beef METALLICA",
+    "spotifyUri": "spotify:track:4XeqABCbUqyznqTgB8Ckzj",
+    "popularity": 92
+  },
+  {
+    "id": "sp-2MuWTIM3b0YEAskbeeFE1i",
+    "title": "Master Of Puppets",
+    "artist": "Metallica",
+    "year": 1986,
+    "pack": "rock",
+    "query": "Metallica Master Of Puppets",
+    "spotifyUri": "spotify:track:2MuWTIM3b0YEAskbeeFE1i",
+    "popularity": 89
+  },
+  {
+    "id": "sp-4gMgiXfqyzZLMhsksGmbQV",
+    "title": "Another Brick in the Wall, Pt. 2",
+    "artist": "Pink Floyd",
+    "year": 1979,
+    "pack": "rock",
+    "query": "Pink Floyd Another Brick in the Wall, Pt. 2",
+    "spotifyUri": "spotify:track:4gMgiXfqyzZLMhsksGmbQV",
+    "popularity": 94
+  },
+  {
+    "id": "sp-3TO7bbrUKrOSPGRTB5MeCz",
+    "title": "Time",
+    "artist": "Pink Floyd",
+    "year": 1973,
+    "pack": "rock",
+    "query": "Pink Floyd Time",
+    "spotifyUri": "spotify:track:3TO7bbrUKrOSPGRTB5MeCz",
+    "popularity": 91
+  },
+  {
+    "id": "sp-63T7DJ1AFDD6Bn8VzG6JE8",
+    "title": "Paint It, Black",
+    "artist": "The Rolling Stones",
+    "year": 1966,
+    "pack": "rock",
+    "query": "The Rolling Stones Paint It, Black",
+    "spotifyUri": "spotify:track:63T7DJ1AFDD6Bn8VzG6JE8",
+    "popularity": 94
+  },
+  {
+    "id": "sp-2PzU4IB8Dr6mxV3lHuaG34",
+    "title": "(I Can't Get No) Satisfaction - Mono",
+    "artist": "The Rolling Stones",
+    "year": 1965,
+    "pack": "rock",
+    "query": "The Rolling Stones (I Can't Get No) Satisfaction - Mono",
+    "spotifyUri": "spotify:track:2PzU4IB8Dr6mxV3lHuaG34",
+    "popularity": 91
+  },
+  {
+    "id": "sp-1Og8U5KRel9D51h4bmznlE",
+    "title": "With Or Without You",
+    "artist": "U2",
+    "year": 1987,
+    "pack": "rock",
+    "query": "U2 With Or Without You",
+    "spotifyUri": "spotify:track:1Og8U5KRel9D51h4bmznlE",
+    "popularity": 93
+  },
+  {
+    "id": "sp-6wpGqhRvJGNNXwWlPmkMyO",
+    "title": "I Still Haven't Found What I'm Looking For",
+    "artist": "U2",
+    "year": 1987,
+    "pack": "rock",
+    "query": "U2 I Still Haven't Found What I'm Looking For",
+    "spotifyUri": "spotify:track:6wpGqhRvJGNNXwWlPmkMyO",
+    "popularity": 90
+  },
+  {
+    "id": "sp-48UPSzbZjgc449aqz8bxox",
+    "title": "Californication",
+    "artist": "Red Hot Chili Peppers",
+    "year": 1999,
+    "pack": "rock",
+    "query": "Red Hot Chili Peppers Californication",
+    "spotifyUri": "spotify:track:48UPSzbZjgc449aqz8bxox",
+    "popularity": 93
+  },
+  {
+    "id": "sp-64BbK9SFKH2jk86U3dGj2P",
+    "title": "Otherside",
+    "artist": "Red Hot Chili Peppers",
+    "year": 1999,
+    "pack": "rock",
+    "query": "Red Hot Chili Peppers Otherside",
+    "spotifyUri": "spotify:track:64BbK9SFKH2jk86U3dGj2P",
+    "popularity": 90
+  },
+  {
+    "id": "sp-5UWwZ5lm5PKu6eKsHAGxOk",
+    "title": "Everlong",
+    "artist": "Foo Fighters",
+    "year": 1997,
+    "pack": "rock",
+    "query": "Foo Fighters Everlong",
+    "spotifyUri": "spotify:track:5UWwZ5lm5PKu6eKsHAGxOk",
+    "popularity": 93
+  },
+  {
+    "id": "sp-7x8dCjCr0x6x2lXKujYD34",
+    "title": "The Pretender",
+    "artist": "Foo Fighters",
+    "year": 2007,
+    "pack": "rock",
+    "query": "Foo Fighters The Pretender",
+    "spotifyUri": "spotify:track:7x8dCjCr0x6x2lXKujYD34",
+    "popularity": 90
+  },
+  {
+    "id": "sp-6nTiIhLmQ3FWhvrGafw2zj",
+    "title": "American Idiot",
+    "artist": "Green Day",
+    "year": 2004,
+    "pack": "rock",
+    "query": "Green Day American Idiot",
+    "spotifyUri": "spotify:track:6nTiIhLmQ3FWhvrGafw2zj",
+    "popularity": 92
+  },
+  {
+    "id": "sp-6L89mwZXSOwYl76YXfX13s",
+    "title": "Basket Case",
+    "artist": "Green Day",
+    "year": 1994,
+    "pack": "rock",
+    "query": "Green Day Basket Case",
+    "spotifyUri": "spotify:track:6L89mwZXSOwYl76YXfX13s",
+    "popularity": 89
+  },
+  {
+    "id": "sp-60a0Rd6pjrkxjPbaKzXjfq",
+    "title": "In the End",
+    "artist": "Linkin Park",
+    "year": 2000,
+    "pack": "rock",
+    "query": "Linkin Park In the End",
+    "spotifyUri": "spotify:track:60a0Rd6pjrkxjPbaKzXjfq",
+    "popularity": 92
+  },
+  {
+    "id": "sp-2nLtzopw4rPReszdYBJU6h",
+    "title": "Numb",
+    "artist": "Linkin Park",
+    "year": 2003,
+    "pack": "rock",
+    "query": "Linkin Park Numb",
+    "spotifyUri": "spotify:track:2nLtzopw4rPReszdYBJU6h",
+    "popularity": 89
+  },
+  {
+    "id": "sp-225xvV8r1yKMHErSWivnow",
+    "title": "I Don't Want to Miss a Thing - From \"Armageddon\" Soundtrack",
+    "artist": "Aerosmith",
+    "year": 1998,
+    "pack": "rock",
+    "query": "Aerosmith I Don't Want to Miss a Thing - From \"Armageddon\" Soundtrack",
+    "spotifyUri": "spotify:track:225xvV8r1yKMHErSWivnow",
+    "popularity": 92
+  },
+  {
+    "id": "sp-5Ih9gbqyxCzTJ43nuSuKnC",
+    "title": "Dream On",
+    "artist": "Aerosmith",
+    "year": 1973,
+    "pack": "rock",
+    "query": "Aerosmith Dream On",
+    "spotifyUri": "spotify:track:5Ih9gbqyxCzTJ43nuSuKnC",
+    "popularity": 89
+  },
+  {
+    "id": "sp-37Tmv4NnfQeb0ZgUC4fOJj",
+    "title": "Sultans Of Swing",
+    "artist": "Dire Straits",
+    "year": 1978,
+    "pack": "rock",
+    "query": "Dire Straits Sultans Of Swing",
+    "spotifyUri": "spotify:track:37Tmv4NnfQeb0ZgUC4fOJj",
+    "popularity": 91
+  },
+  {
+    "id": "sp-4HsDteZZtgIHaRhT0swsQj",
+    "title": "Money For Nothing",
+    "artist": "Dire Straits",
+    "year": 2005,
+    "pack": "rock",
+    "query": "Dire Straits Money For Nothing",
+    "spotifyUri": "spotify:track:4HsDteZZtgIHaRhT0swsQj",
+    "popularity": 85
+  },
+  {
+    "id": "sp-5MC3xdlx9DFop1Y4J1yDbE",
+    "title": "New Kid in Town",
+    "artist": "Eagles",
+    "year": 1976,
+    "pack": "rock",
+    "query": "Eagles New Kid in Town",
+    "spotifyUri": "spotify:track:5MC3xdlx9DFop1Y4J1yDbE",
+    "popularity": 76
+  },
+  {
+    "id": "sp-6bDwdh0GHaRykJMnb8EavZ",
+    "title": "Hotel California",
+    "artist": "The Eagles Tribute Band",
+    "year": 2010,
+    "pack": "rock",
+    "query": "The Eagles Tribute Band Hotel California",
+    "spotifyUri": "spotify:track:6bDwdh0GHaRykJMnb8EavZ",
+    "popularity": 68
+  },
+  {
+    "id": "sp-7FwBtcecmlpc1sLySPXeGE",
+    "title": "Dancing In the Dark",
+    "artist": "Bruce Springsteen",
+    "year": 1984,
+    "pack": "rock",
+    "query": "Bruce Springsteen Dancing In the Dark",
+    "spotifyUri": "spotify:track:7FwBtcecmlpc1sLySPXeGE",
+    "popularity": 91
+  },
+  {
+    "id": "sp-0dOg1ySSI7NkpAe89Zo0b9",
+    "title": "Born in the U.S.A.",
+    "artist": "Bruce Springsteen",
+    "year": 1984,
+    "pack": "rock",
+    "query": "Bruce Springsteen Born in the U.S.A.",
+    "spotifyUri": "spotify:track:0dOg1ySSI7NkpAe89Zo0b9",
+    "popularity": 88
+  },
+  {
+    "id": "sp-1qPbGZqppFwLwcBC1JQ6Vr",
+    "title": "Wonderwall",
+    "artist": "Oasis",
+    "year": 1995,
+    "pack": "rock",
+    "query": "Oasis Wonderwall",
+    "spotifyUri": "spotify:track:1qPbGZqppFwLwcBC1JQ6Vr",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0SlpFHdk4UHBDzCEoXzy14",
+    "title": "Stop Crying Your Heart Out",
+    "artist": "Oasis",
+    "year": 2002,
+    "pack": "rock",
+    "query": "Oasis Stop Crying Your Heart Out",
+    "spotifyUri": "spotify:track:0SlpFHdk4UHBDzCEoXzy14",
+    "popularity": 87
+  },
+  {
+    "id": "sp-2JhJOPGvtqMpj5RQC8cIYf",
+    "title": "Perfect Strangers",
+    "artist": "Deep Purple",
+    "year": 1984,
+    "pack": "rock",
+    "query": "Deep Purple Perfect Strangers",
+    "spotifyUri": "spotify:track:2JhJOPGvtqMpj5RQC8cIYf",
+    "popularity": 81
+  },
+  {
+    "id": "sp-67iOpi6S3hV7PWjgxMfBll",
+    "title": "Child In Time",
+    "artist": "Deep Purple",
+    "year": 2023,
+    "pack": "rock",
+    "query": "Deep Purple Child In Time",
+    "spotifyUri": "spotify:track:67iOpi6S3hV7PWjgxMfBll",
+    "popularity": 78
+  },
+  {
+    "id": "sp-3ovjw5HZZv43SxTwApooCM",
+    "title": "Wind Of Change",
+    "artist": "Scorpions",
+    "year": 1990,
+    "pack": "rock",
+    "query": "Scorpions Wind Of Change",
+    "spotifyUri": "spotify:track:3ovjw5HZZv43SxTwApooCM",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0RdUX4WE0fO30VnlUbDVL6",
+    "title": "Still Loving You",
+    "artist": "Scorpions",
+    "year": 2011,
+    "pack": "rock",
+    "query": "Scorpions Still Loving You",
+    "spotifyUri": "spotify:track:0RdUX4WE0fO30VnlUbDVL6",
+    "popularity": 87
+  },
+  {
+    "id": "sp-07q0QVgO56EorrSGHC48y3",
+    "title": "I Was Made For Lovin' You",
+    "artist": "KISS",
+    "year": 1979,
+    "pack": "rock",
+    "query": "KISS I Was Made For Lovin' You",
+    "spotifyUri": "spotify:track:07q0QVgO56EorrSGHC48y3",
+    "popularity": 89
+  },
+  {
+    "id": "sp-0UHB9METy4VCXNgkcGqHqS",
+    "title": "Kiss It Better",
+    "artist": "Rihanna",
+    "year": 2016,
+    "pack": "rock",
+    "query": "Rihanna Kiss It Better",
+    "spotifyUri": "spotify:track:0UHB9METy4VCXNgkcGqHqS",
+    "popularity": 86
+  },
+  {
+    "id": "sp-77NNZQSqzLNqh2A9JhLRkg",
+    "title": "Don't Stop Believin'",
+    "artist": "Journey",
+    "year": 2011,
+    "pack": "rock",
+    "query": "Journey Don't Stop Believin'",
+    "spotifyUri": "spotify:track:77NNZQSqzLNqh2A9JhLRkg",
+    "popularity": 89
+  },
+  {
+    "id": "sp-64WgQHTnpzfaK7KzSy5wvk",
+    "title": "Journey",
+    "artist": "Sam Garrett",
+    "year": 2021,
+    "pack": "rock",
+    "query": "Sam Garrett Journey",
+    "spotifyUri": "spotify:track:64WgQHTnpzfaK7KzSy5wvk",
+    "popularity": 77
+  },
+  {
+    "id": "sp-2AgZc3SoWrcyqcEE4skcvl",
+    "title": "European Girl",
+    "artist": "Sara Abad",
+    "year": 2026,
+    "pack": "rock",
+    "query": "Sara Abad European Girl",
+    "spotifyUri": "spotify:track:2AgZc3SoWrcyqcEE4skcvl",
+    "popularity": 89
+  },
+  {
+    "id": "sp-3MrRksHupTVEQ7YbA0FsZK",
+    "title": "The Final Countdown",
+    "artist": "Europe",
+    "year": 1986,
+    "pack": "rock",
+    "query": "Europe The Final Countdown",
+    "spotifyUri": "spotify:track:3MrRksHupTVEQ7YbA0FsZK",
+    "popularity": 86
+  },
+  {
+    "id": "sp-6Fba9RZtC6vTY814JToDtP",
+    "title": "Jump",
+    "artist": "Van Halen",
+    "year": 1998,
+    "pack": "rock",
+    "query": "Van Halen Jump",
+    "spotifyUri": "spotify:track:6Fba9RZtC6vTY814JToDtP",
+    "popularity": 88
+  },
+  {
+    "id": "sp-3lW0MLws0srqqR3DRRPLZp",
+    "title": "Eruption",
+    "artist": "Van Halen",
+    "year": 1996,
+    "pack": "rock",
+    "query": "Van Halen Eruption",
+    "spotifyUri": "spotify:track:3lW0MLws0srqqR3DRRPLZp",
+    "popularity": 70
+  },
+  {
+    "id": "sp-1JSTJqkT5qHq8MDJnJbRE1",
+    "title": "Every Breath You Take",
+    "artist": "The Police",
+    "year": 2020,
+    "pack": "rock",
+    "query": "The Police Every Breath You Take",
+    "spotifyUri": "spotify:track:1JSTJqkT5qHq8MDJnJbRE1",
+    "popularity": 88
+  },
+  {
+    "id": "sp-3EYOJ48Et32uATr9ZmLnAo",
+    "title": "Roxanne",
+    "artist": "The Police",
+    "year": 1978,
+    "pack": "rock",
+    "query": "The Police Roxanne",
+    "spotifyUri": "spotify:track:3EYOJ48Et32uATr9ZmLnAo",
+    "popularity": 85
+  },
+  {
+    "id": "sp-7vcDJCAO356RYkCfiUozmE",
+    "title": "Maldito duende",
+    "artist": "Heroes Del Silencio",
+    "year": 1990,
+    "pack": "rock_espanol",
+    "query": "Heroes Del Silencio Maldito duende",
+    "spotifyUri": "spotify:track:7vcDJCAO356RYkCfiUozmE",
+    "popularity": 96
+  },
+  {
+    "id": "sp-7BYqVvoXpQFhs4jJ0qqNZt",
+    "title": "Entre dos tierras",
+    "artist": "Heroes Del Silencio",
+    "year": 1990,
+    "pack": "rock_espanol",
+    "query": "Heroes Del Silencio Entre dos tierras",
+    "spotifyUri": "spotify:track:7BYqVvoXpQFhs4jJ0qqNZt",
+    "popularity": 93
+  },
+  {
+    "id": "sp-4kJP8Z888wREJ8bRMWNMuk",
+    "title": "La vereda de la puerta de atrás",
+    "artist": "Extremoduro",
+    "year": 2002,
+    "pack": "rock_espanol",
+    "query": "Extremoduro La vereda de la puerta de atrás",
+    "spotifyUri": "spotify:track:4kJP8Z888wREJ8bRMWNMuk",
+    "popularity": 96
+  },
+  {
+    "id": "sp-2x59pa3xDf8hHZ4N3f5fGQ",
+    "title": "Si te vas...",
+    "artist": "Extremoduro",
+    "year": 2011,
+    "pack": "rock_espanol",
+    "query": "Extremoduro Si te vas...",
+    "spotifyUri": "spotify:track:2x59pa3xDf8hHZ4N3f5fGQ",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0eVborSuxUeSg0meWYd9dZ",
+    "title": "Soldadito marinero",
+    "artist": "Fito y Fitipaldis",
+    "year": 2004,
+    "pack": "rock_espanol",
+    "query": "Fito y Fitipaldis Soldadito marinero",
+    "spotifyUri": "spotify:track:0eVborSuxUeSg0meWYd9dZ",
+    "popularity": 96
+  },
+  {
+    "id": "sp-24UStI5AYA7g5ufFDh3LH0",
+    "title": "Por la boca vive el pez",
+    "artist": "Fito y Fitipaldis",
+    "year": 2006,
+    "pack": "rock_espanol",
+    "query": "Fito y Fitipaldis Por la boca vive el pez",
+    "spotifyUri": "spotify:track:24UStI5AYA7g5ufFDh3LH0",
+    "popularity": 93
+  },
+  {
+    "id": "sp-16taQAqrrfqCwbkbKFr2OH",
+    "title": "La luna me sabe a poco",
+    "artist": "Marea",
+    "year": 2002,
+    "pack": "rock_espanol",
+    "query": "Marea La luna me sabe a poco",
+    "spotifyUri": "spotify:track:16taQAqrrfqCwbkbKFr2OH",
+    "popularity": 95
+  },
+  {
+    "id": "sp-17LM7c7F3XMXSkXJKEN7CG",
+    "title": "El hijo de la Inés",
+    "artist": "Marea",
+    "year": 2004,
+    "pack": "rock_espanol",
+    "query": "Marea El hijo de la Inés",
+    "spotifyUri": "spotify:track:17LM7c7F3XMXSkXJKEN7CG",
+    "popularity": 92
+  },
+  {
+    "id": "sp-3VNxbWlw9oVvxSnSbeiCBb",
+    "title": "Cadillac solitario",
+    "artist": "Loquillo",
+    "year": 1989,
+    "pack": "rock_espanol",
+    "query": "Loquillo Cadillac solitario",
+    "spotifyUri": "spotify:track:3VNxbWlw9oVvxSnSbeiCBb",
+    "popularity": 95
+  },
+  {
+    "id": "sp-24w139jhWNnuQjnlhlzLvi",
+    "title": "Feo Fuerte y Formal",
+    "artist": "Loquillo Y Los Trogloditas",
+    "year": 2001,
+    "pack": "rock_espanol",
+    "query": "Loquillo Y Los Trogloditas Feo Fuerte y Formal",
+    "spotifyUri": "spotify:track:24w139jhWNnuQjnlhlzLvi",
+    "popularity": 92
+  },
+  {
+    "id": "sp-6eOT73H5zfEwTCe1Y0FDCc",
+    "title": "Sin documentos",
+    "artist": "Los Rodriguez",
+    "year": 1993,
+    "pack": "rock_espanol",
+    "query": "Los Rodriguez Sin documentos",
+    "spotifyUri": "spotify:track:6eOT73H5zfEwTCe1Y0FDCc",
+    "popularity": 95
+  },
+  {
+    "id": "sp-1ZGs4W7LBJy68hRPTsvMFc",
+    "title": "Para no olvidar",
+    "artist": "Los Rodriguez",
+    "year": 1995,
+    "pack": "rock_espanol",
+    "query": "Los Rodriguez Para no olvidar",
+    "spotifyUri": "spotify:track:1ZGs4W7LBJy68hRPTsvMFc",
+    "popularity": 92
+  },
+  {
+    "id": "sp-1p7m9H4H8s0Y7SgRm7j3ED",
+    "title": "Flaca",
+    "artist": "Andrés Calamaro",
+    "year": 1997,
+    "pack": "rock_espanol",
+    "query": "Andrés Calamaro Flaca",
+    "spotifyUri": "spotify:track:1p7m9H4H8s0Y7SgRm7j3ED",
+    "popularity": 94
+  },
+  {
+    "id": "sp-0fHTVPRRKmWaRuIwrsNTMp",
+    "title": "La parte de adelante",
+    "artist": "Andrés Calamaro",
+    "year": 1999,
+    "pack": "rock_espanol",
+    "query": "Andrés Calamaro La parte de adelante",
+    "spotifyUri": "spotify:track:0fHTVPRRKmWaRuIwrsNTMp",
+    "popularity": 91
+  },
+  {
+    "id": "sp-3EPd9riN2R8Zjl6GkrxxGl",
+    "title": "El roce de tu cuerpo",
+    "artist": "Platero Y Tu",
+    "year": 1992,
+    "pack": "rock_espanol",
+    "query": "Platero Y Tu El roce de tu cuerpo",
+    "spotifyUri": "spotify:track:3EPd9riN2R8Zjl6GkrxxGl",
+    "popularity": 94
+  },
+  {
+    "id": "sp-2Gt5oL4aEufZvJy9KjEkxi",
+    "title": "Cigarrito",
+    "artist": "Platero Y Tu",
+    "year": 2000,
+    "pack": "rock_espanol",
+    "query": "Platero Y Tu Cigarrito",
+    "spotifyUri": "spotify:track:2Gt5oL4aEufZvJy9KjEkxi",
+    "popularity": 91
+  },
+  {
+    "id": "sp-5fuiYDXvDMVqsa3o8B8KLR",
+    "title": "No Hay Tregua",
+    "artist": "Barricada",
+    "year": 1990,
+    "pack": "rock_espanol",
+    "query": "Barricada No Hay Tregua",
+    "spotifyUri": "spotify:track:5fuiYDXvDMVqsa3o8B8KLR",
+    "popularity": 94
+  },
+  {
+    "id": "sp-0FJBWXOa9tYcJCxv1YxP9H",
+    "title": "En Blanco Y Negro",
+    "artist": "Barricada",
+    "year": 1991,
+    "pack": "rock_espanol",
+    "query": "Barricada En Blanco Y Negro",
+    "spotifyUri": "spotify:track:0FJBWXOa9tYcJCxv1YxP9H",
+    "popularity": 91
+  },
+  {
+    "id": "sp-4UjqoyfmarLo3Ub3LE19eC",
+    "title": "El Vals del Obrero",
+    "artist": "Ska-P",
+    "year": 1996,
+    "pack": "rock_espanol",
+    "query": "Ska-P El Vals del Obrero",
+    "spotifyUri": "spotify:track:4UjqoyfmarLo3Ub3LE19eC",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0DjSa6czo5ywsf6iCtZW5A",
+    "title": "Cannabis",
+    "artist": "Ska-P",
+    "year": 1996,
+    "pack": "rock_espanol",
+    "query": "Ska-P Cannabis",
+    "spotifyUri": "spotify:track:0DjSa6czo5ywsf6iCtZW5A",
+    "popularity": 90
+  },
+  {
+    "id": "sp-02dphTJYUQ9pmdNC52iyOz",
+    "title": "Fiesta Pagana",
+    "artist": "Mägo de Oz",
+    "year": 2000,
+    "pack": "rock_espanol",
+    "query": "Mägo de Oz Fiesta Pagana",
+    "spotifyUri": "spotify:track:02dphTJYUQ9pmdNC52iyOz",
+    "popularity": 93
+  },
+  {
+    "id": "sp-19vhfSUgVJO2enJ6XidUGO",
+    "title": "Molinos De Viento",
+    "artist": "Mägo de Oz",
+    "year": 1998,
+    "pack": "rock_espanol",
+    "query": "Mägo de Oz Molinos De Viento",
+    "spotifyUri": "spotify:track:19vhfSUgVJO2enJ6XidUGO",
+    "popularity": 90
+  },
+  {
+    "id": "sp-3JOXwHPhtdRU3kYKcf64Gj",
+    "title": "Pero a tu lado",
+    "artist": "Los Secretos",
+    "year": 1995,
+    "pack": "rock_espanol",
+    "query": "Los Secretos Pero a tu lado",
+    "spotifyUri": "spotify:track:3JOXwHPhtdRU3kYKcf64Gj",
+    "popularity": 93
+  },
+  {
+    "id": "sp-74anwTmdyvA3f8RUtCQqKD",
+    "title": "Déjame",
+    "artist": "Los Secretos",
+    "year": 1981,
+    "pack": "rock_espanol",
+    "query": "Los Secretos Déjame",
+    "spotifyUri": "spotify:track:74anwTmdyvA3f8RUtCQqKD",
+    "popularity": 90
+  },
+  {
+    "id": "sp-7J0niAY0FLzGiCVJUREl88",
+    "title": "Escuela de Calor",
+    "artist": "Radio Futura",
+    "year": 1984,
+    "pack": "rock_espanol",
+    "query": "Radio Futura Escuela de Calor",
+    "spotifyUri": "spotify:track:7J0niAY0FLzGiCVJUREl88",
+    "popularity": 92
+  },
+  {
+    "id": "sp-4oCGALJSQZxLnsnPPgShln",
+    "title": "Veneno en la Piel",
+    "artist": "Radio Futura",
+    "year": 1990,
+    "pack": "rock_espanol",
+    "query": "Radio Futura Veneno en la Piel",
+    "spotifyUri": "spotify:track:4oCGALJSQZxLnsnPPgShln",
+    "popularity": 89
+  },
+  {
+    "id": "sp-4chpfrjIqrOPshlDU4ZrKe",
+    "title": "Chica de ayer",
+    "artist": "Nacha Pop",
+    "year": 1980,
+    "pack": "rock_espanol",
+    "query": "Nacha Pop Chica de ayer",
+    "spotifyUri": "spotify:track:4chpfrjIqrOPshlDU4ZrKe",
+    "popularity": 92
+  },
+  {
+    "id": "sp-4nheObMzE4K8AIxIICoLgd",
+    "title": "Lucha De Gigantes",
+    "artist": "Nacha Pop",
+    "year": 1987,
+    "pack": "rock_espanol",
+    "query": "Nacha Pop Lucha De Gigantes",
+    "spotifyUri": "spotify:track:4nheObMzE4K8AIxIICoLgd",
+    "popularity": 89
+  },
+  {
+    "id": "sp-5gJKsGij5oGt5H5RSFYXPa",
+    "title": "Tequila",
+    "artist": "The Champs",
+    "year": 2000,
+    "pack": "rock_espanol",
+    "query": "The Champs Tequila",
+    "spotifyUri": "spotify:track:5gJKsGij5oGt5H5RSFYXPa",
+    "popularity": 92
+  },
+  {
+    "id": "sp-0M2tanh26PWePnaGVV3h3y",
+    "title": "Salta!!!",
+    "artist": "Tequila",
+    "year": 1981,
+    "pack": "rock_espanol",
+    "query": "Tequila Salta!!!",
+    "spotifyUri": "spotify:track:0M2tanh26PWePnaGVV3h3y",
+    "popularity": 86
+  },
+  {
+    "id": "sp-3M1H1CWjrSq7nxABHc8EXv",
+    "title": "Lobo-hombre en París",
+    "artist": "La Unión",
+    "year": 1984,
+    "pack": "rock_espanol",
+    "query": "La Unión Lobo-hombre en París",
+    "spotifyUri": "spotify:track:3M1H1CWjrSq7nxABHc8EXv",
+    "popularity": 91
+  },
+  {
+    "id": "sp-0Q4YAw2un2cl4g8fvom2Xe",
+    "title": "Vuelve el amor",
+    "artist": "La Unión",
+    "year": 2002,
+    "pack": "rock_espanol",
+    "query": "La Unión Vuelve el amor",
+    "spotifyUri": "spotify:track:0Q4YAw2un2cl4g8fvom2Xe",
+    "popularity": 88
+  },
+  {
+    "id": "sp-36PL1fiYUnX7pJQRY1qwVw",
+    "title": "Bailaré sobre tu tumba",
+    "artist": "Siniestro Total",
+    "year": 1985,
+    "pack": "rock_espanol",
+    "query": "Siniestro Total Bailaré sobre tu tumba",
+    "spotifyUri": "spotify:track:36PL1fiYUnX7pJQRY1qwVw",
+    "popularity": 91
+  },
+  {
+    "id": "sp-06qAJO3kjSyFzPS2gTcLEc",
+    "title": "Miña terra galega (Sweet Home Alabama)",
+    "artist": "Siniestro Total",
+    "year": 1984,
+    "pack": "rock_espanol",
+    "query": "Siniestro Total Miña terra galega (Sweet Home Alabama)",
+    "spotifyUri": "spotify:track:06qAJO3kjSyFzPS2gTcLEc",
+    "popularity": 88
+  },
+  {
+    "id": "sp-7hzH29HeyzqELvUqat2LDk",
+    "title": "No Puedo Vivir Sin Ti",
+    "artist": "Los Ronaldos",
+    "year": 2007,
+    "pack": "rock_espanol",
+    "query": "Los Ronaldos No Puedo Vivir Sin Ti",
+    "spotifyUri": "spotify:track:7hzH29HeyzqELvUqat2LDk",
+    "popularity": 91
+  },
+  {
+    "id": "sp-29OKK8URiORBpRsimvzsmm",
+    "title": "Adiós papá",
+    "artist": "Los Ronaldos",
+    "year": 1988,
+    "pack": "rock_espanol",
+    "query": "Los Ronaldos Adiós papá",
+    "spotifyUri": "spotify:track:29OKK8URiORBpRsimvzsmm",
+    "popularity": 88
+  },
+  {
+    "id": "sp-7ifOnwJC0oH7cfbJQbUye1",
+    "title": "20 de abril",
+    "artist": "Celtas Cortos",
+    "year": 1991,
+    "pack": "rock_espanol",
+    "query": "Celtas Cortos 20 de abril",
+    "spotifyUri": "spotify:track:7ifOnwJC0oH7cfbJQbUye1",
+    "popularity": 90
+  },
+  {
+    "id": "sp-6dMKB6nyxcg8hllDzPCvRc",
+    "title": "La senda del tiempo",
+    "artist": "Celtas Cortos",
+    "year": 1990,
+    "pack": "rock_espanol",
+    "query": "Celtas Cortos La senda del tiempo",
+    "spotifyUri": "spotify:track:6dMKB6nyxcg8hllDzPCvRc",
+    "popularity": 87
+  },
+  {
+    "id": "sp-22D8T98R2LL6PEC0LGrmYt",
+    "title": "Let Me Out",
+    "artist": "Dover",
+    "year": 2006,
+    "pack": "rock_espanol",
+    "query": "Dover Let Me Out",
+    "spotifyUri": "spotify:track:22D8T98R2LL6PEC0LGrmYt",
+    "popularity": 90
+  },
+  {
+    "id": "sp-3UjAWSR23jvgBR4gsE5DXV",
+    "title": "Devil Came to Me",
+    "artist": "Dover",
+    "year": 1997,
+    "pack": "rock_espanol",
+    "query": "Dover Devil Came to Me",
+    "spotifyUri": "spotify:track:3UjAWSR23jvgBR4gsE5DXV",
+    "popularity": 87
+  },
+  {
+    "id": "sp-4it4NYn9wNqGV54joA6oN0",
+    "title": "De Música Ligera",
+    "artist": "Soda Stereo",
+    "year": 2006,
+    "pack": "rock_espanol",
+    "query": "Soda Stereo De Música Ligera",
+    "spotifyUri": "spotify:track:4it4NYn9wNqGV54joA6oN0",
+    "popularity": 90
+  },
+  {
+    "id": "sp-5wjiZSbxaLyLpGimpwqh1H",
+    "title": "En la Ciudad de la Furia",
+    "artist": "Soda Stereo",
+    "year": 2001,
+    "pack": "rock_espanol",
+    "query": "Soda Stereo En la Ciudad de la Furia",
+    "spotifyUri": "spotify:track:5wjiZSbxaLyLpGimpwqh1H",
+    "popularity": 87
+  },
+  {
+    "id": "sp-78DVpEWwmJFC25KGz8fJuE",
+    "title": "Clavado en Un Bar",
+    "artist": "Maná",
+    "year": 1997,
+    "pack": "rock_espanol",
+    "query": "Maná Clavado en Un Bar",
+    "spotifyUri": "spotify:track:78DVpEWwmJFC25KGz8fJuE",
+    "popularity": 89
+  },
+  {
+    "id": "sp-0mvocLIWUnT10znvIXwHGr",
+    "title": "En El Muelle de San Blas",
+    "artist": "Maná",
+    "year": 1997,
+    "pack": "rock_espanol",
+    "query": "Maná En El Muelle de San Blas",
+    "spotifyUri": "spotify:track:0mvocLIWUnT10znvIXwHGr",
+    "popularity": 86
+  },
+  {
+    "id": "sp-6Pur3hWy6Nzc27ilmsp5HA",
+    "title": "Lamento Boliviano",
+    "artist": "Los Enanitos Verdes",
+    "year": 1994,
+    "pack": "rock_espanol",
+    "query": "Los Enanitos Verdes Lamento Boliviano",
+    "spotifyUri": "spotify:track:6Pur3hWy6Nzc27ilmsp5HA",
+    "popularity": 89
+  },
+  {
+    "id": "sp-1lAFWiaVhJhvQ5Gtzp6vSu",
+    "title": "Tu Cárcel - En Vivo",
+    "artist": "Los Enanitos Verdes",
+    "year": 2004,
+    "pack": "rock_espanol",
+    "query": "Los Enanitos Verdes Tu Cárcel - En Vivo",
+    "spotifyUri": "spotify:track:1lAFWiaVhJhvQ5Gtzp6vSu",
+    "popularity": 86
+  },
+  {
+    "id": "sp-4eJikwHYHJ3yMg1tvS1Mom",
+    "title": "Chiquilla",
+    "artist": "Seguridad Social",
+    "year": 1991,
+    "pack": "rock_espanol",
+    "query": "Seguridad Social Chiquilla",
+    "spotifyUri": "spotify:track:4eJikwHYHJ3yMg1tvS1Mom",
+    "popularity": 89
+  },
+  {
+    "id": "sp-3f2k0XTc2ZXG17jEMDu8pp",
+    "title": "Quiero tener tu presencia",
+    "artist": "Seguridad Social",
+    "year": 1993,
+    "pack": "rock_espanol",
+    "query": "Seguridad Social Quiero tener tu presencia",
+    "spotifyUri": "spotify:track:3f2k0XTc2ZXG17jEMDu8pp",
+    "popularity": 86
+  },
+  {
+    "id": "sp-7M65iLprqQ9UJNqer4g6AM",
+    "title": "Llamando a la tierra - Serenade From the Stars",
+    "artist": "M-Clan",
+    "year": 1999,
+    "pack": "rock_espanol",
+    "query": "M-Clan Llamando a la tierra - Serenade From the Stars",
+    "spotifyUri": "spotify:track:7M65iLprqQ9UJNqer4g6AM",
+    "popularity": 88
+  },
+  {
+    "id": "sp-0yUsNnKCxe7r68qzEjbOaB",
+    "title": "Carolina",
+    "artist": "M-Clan",
+    "year": 2018,
+    "pack": "rock_espanol",
+    "query": "M-Clan Carolina",
+    "spotifyUri": "spotify:track:0yUsNnKCxe7r68qzEjbOaB",
+    "popularity": 85
+  },
+  {
+    "id": "sp-2uPMsTEKx79gJ8rB3AcT0v",
+    "title": "Daddy Yankee: Bzrp Music Sessions, Vol. 0/66",
+    "artist": "Bizarrap",
+    "year": 2025,
+    "pack": "reggaeton_latino",
+    "query": "Bizarrap Daddy Yankee: Bzrp Music Sessions, Vol. 0/66",
+    "spotifyUri": "spotify:track:2uPMsTEKx79gJ8rB3AcT0v",
+    "popularity": 96
+  },
+  {
+    "id": "sp-0mOmaf2ZmkCyE5D8HBq52S",
+    "title": "POKITO",
+    "artist": "Daddy Yankee",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "Daddy Yankee POKITO",
+    "spotifyUri": "spotify:track:0mOmaf2ZmkCyE5D8HBq52S",
+    "popularity": 93
+  },
+  {
+    "id": "sp-69Ej1xrGjOcHvIMtMKxK0G",
+    "title": "Dile",
+    "artist": "Don Omar",
+    "year": 2003,
+    "pack": "reggaeton_latino",
+    "query": "Don Omar Dile",
+    "spotifyUri": "spotify:track:69Ej1xrGjOcHvIMtMKxK0G",
+    "popularity": 96
+  },
+  {
+    "id": "sp-2a1o6ZejUi8U3wzzOtCOYw",
+    "title": "Danza Kuduro",
+    "artist": "Don Omar",
+    "year": 2010,
+    "pack": "reggaeton_latino",
+    "query": "Don Omar Danza Kuduro",
+    "spotifyUri": "spotify:track:2a1o6ZejUi8U3wzzOtCOYw",
+    "popularity": 93
+  },
+  {
+    "id": "sp-614NVFo5csQqRnryl4jXs2",
+    "title": "El Teléfono",
+    "artist": "Héctor \"El Father\"",
+    "year": 2006,
+    "pack": "reggaeton_latino",
+    "query": "Héctor \"El Father\" El Teléfono",
+    "spotifyUri": "spotify:track:614NVFo5csQqRnryl4jXs2",
+    "popularity": 96
+  },
+  {
+    "id": "sp-1kQqiC1rS1FiuVpeBKN0QN",
+    "title": "Rakata",
+    "artist": "Wisin & Yandel",
+    "year": 2005,
+    "pack": "reggaeton_latino",
+    "query": "Wisin & Yandel Rakata",
+    "spotifyUri": "spotify:track:1kQqiC1rS1FiuVpeBKN0QN",
+    "popularity": 93
+  },
+  {
+    "id": "sp-2lTm559tuIvatlT1u0JYG2",
+    "title": "BAILE INoLVIDABLE",
+    "artist": "Bad Bunny",
+    "year": 2025,
+    "pack": "reggaeton_latino",
+    "query": "Bad Bunny BAILE INoLVIDABLE",
+    "spotifyUri": "spotify:track:2lTm559tuIvatlT1u0JYG2",
+    "popularity": 95
+  },
+  {
+    "id": "sp-5TFD2bmFKGhoCRbX61nXY5",
+    "title": "NUEVAYoL",
+    "artist": "Bad Bunny",
+    "year": 2025,
+    "pack": "reggaeton_latino",
+    "query": "Bad Bunny NUEVAYoL",
+    "spotifyUri": "spotify:track:5TFD2bmFKGhoCRbX61nXY5",
+    "popularity": 92
+  },
+  {
+    "id": "sp-4uziEsK1yiqdauKVDPsmVG",
+    "title": "Rojo",
+    "artist": "J Balvin",
+    "year": 2020,
+    "pack": "reggaeton_latino",
+    "query": "J Balvin Rojo",
+    "spotifyUri": "spotify:track:4uziEsK1yiqdauKVDPsmVG",
+    "popularity": 95
+  },
+  {
+    "id": "sp-04YMLAsyIAe1sLb6RO5YcC",
+    "title": "J Balvin: Bzrp Music Sessions, Vol. 62/66",
+    "artist": "Bizarrap",
+    "year": 2025,
+    "pack": "reggaeton_latino",
+    "query": "Bizarrap J Balvin: Bzrp Music Sessions, Vol. 62/66",
+    "spotifyUri": "spotify:track:04YMLAsyIAe1sLb6RO5YcC",
+    "popularity": 92
+  },
+  {
+    "id": "sp-6DUdDIRgLqCGq1DwkNWQTN",
+    "title": "Borro Cassette",
+    "artist": "Maluma",
+    "year": 2015,
+    "pack": "reggaeton_latino",
+    "query": "Maluma Borro Cassette",
+    "spotifyUri": "spotify:track:6DUdDIRgLqCGq1DwkNWQTN",
+    "popularity": 95
+  },
+  {
+    "id": "sp-1iEwyiSLAunPR6uouANE0O",
+    "title": "El Perdedor",
+    "artist": "Maluma",
+    "year": 2015,
+    "pack": "reggaeton_latino",
+    "query": "Maluma El Perdedor",
+    "spotifyUri": "spotify:track:1iEwyiSLAunPR6uouANE0O",
+    "popularity": 92
+  },
+  {
+    "id": "sp-3h5T5JypYU7huFiVYhv1dr",
+    "title": "BbY WOW",
+    "artist": "KAROL G",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "KAROL G BbY WOW",
+    "spotifyUri": "spotify:track:3h5T5JypYU7huFiVYhv1dr",
+    "popularity": 94
+  },
+  {
+    "id": "sp-6WatFBLVB0x077xWeoVc2k",
+    "title": "Si Antes Te Hubiera Conocido",
+    "artist": "KAROL G",
+    "year": 2024,
+    "pack": "reggaeton_latino",
+    "query": "KAROL G Si Antes Te Hubiera Conocido",
+    "spotifyUri": "spotify:track:6WatFBLVB0x077xWeoVc2k",
+    "popularity": 91
+  },
+  {
+    "id": "sp-5CeDoSrPFGkXnShucHydZv",
+    "title": "Malas Ideas",
+    "artist": "Ozuna",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "Ozuna Malas Ideas",
+    "spotifyUri": "spotify:track:5CeDoSrPFGkXnShucHydZv",
+    "popularity": 94
+  },
+  {
+    "id": "sp-0Biqb9UJEsimAKNSxTuJYM",
+    "title": "Llegó la Navidad",
+    "artist": "Ozuna",
+    "year": 2018,
+    "pack": "reggaeton_latino",
+    "query": "Ozuna Llegó la Navidad",
+    "spotifyUri": "spotify:track:0Biqb9UJEsimAKNSxTuJYM",
+    "popularity": 91
+  },
+  {
+    "id": "sp-3umS4y3uQDkqekNjVpiRUs",
+    "title": "El Amante",
+    "artist": "Nicky Jam",
+    "year": 2017,
+    "pack": "reggaeton_latino",
+    "query": "Nicky Jam El Amante",
+    "spotifyUri": "spotify:track:3umS4y3uQDkqekNjVpiRUs",
+    "popularity": 94
+  },
+  {
+    "id": "sp-5Fim1gaXBgsiFfsQAfQSDS",
+    "title": "Hasta el Amanecer",
+    "artist": "Nicky Jam",
+    "year": 2017,
+    "pack": "reggaeton_latino",
+    "query": "Nicky Jam Hasta el Amanecer",
+    "spotifyUri": "spotify:track:5Fim1gaXBgsiFfsQAfQSDS",
+    "popularity": 91
+  },
+  {
+    "id": "sp-0wXfqhvBXsTy0Uj8FvJDnH",
+    "title": "Me Despido",
+    "artist": "Luis Fonsi",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "Luis Fonsi Me Despido",
+    "spotifyUri": "spotify:track:0wXfqhvBXsTy0Uj8FvJDnH",
+    "popularity": 93
+  },
+  {
+    "id": "sp-6habFhsOp2NvshLv26DqMb",
+    "title": "Despacito",
+    "artist": "Luis Fonsi",
+    "year": 2019,
+    "pack": "reggaeton_latino",
+    "query": "Luis Fonsi Despacito",
+    "spotifyUri": "spotify:track:6habFhsOp2NvshLv26DqMb",
+    "popularity": 90
+  },
+  {
+    "id": "sp-1G7dT2vBltjqflkUEHwRoX",
+    "title": "Hayami Hana",
+    "artist": "Rauw Alejandro",
+    "year": 2023,
+    "pack": "reggaeton_latino",
+    "query": "Rauw Alejandro Hayami Hana",
+    "spotifyUri": "spotify:track:1G7dT2vBltjqflkUEHwRoX",
+    "popularity": 90
+  },
+  {
+    "id": "sp-5bQLsyTrUaMQRfr6whwGe5",
+    "title": "Aquel Nap ZzZz",
+    "artist": "Rauw Alejandro",
+    "year": 2021,
+    "pack": "reggaeton_latino",
+    "query": "Rauw Alejandro Aquel Nap ZzZz",
+    "spotifyUri": "spotify:track:5bQLsyTrUaMQRfr6whwGe5",
+    "popularity": 87
+  },
+  {
+    "id": "sp-7bywjHOc0wSjGGbj04XbVi",
+    "title": "LUNA",
+    "artist": "Feid",
+    "year": 2023,
+    "pack": "reggaeton_latino",
+    "query": "Feid LUNA",
+    "spotifyUri": "spotify:track:7bywjHOc0wSjGGbj04XbVi",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0CYTGMBYkwUxrj1MWDLrC5",
+    "title": "CHORRITO PA LAS ANIMAS",
+    "artist": "Feid",
+    "year": 2022,
+    "pack": "reggaeton_latino",
+    "query": "Feid CHORRITO PA LAS ANIMAS",
+    "spotifyUri": "spotify:track:0CYTGMBYkwUxrj1MWDLrC5",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0b3Bkp0UfCkNqquAUmoP5m",
+    "title": "LA GRACIOSA",
+    "artist": "Quevedo",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "Quevedo LA GRACIOSA",
+    "spotifyUri": "spotify:track:0b3Bkp0UfCkNqquAUmoP5m",
+    "popularity": 92
+  },
+  {
+    "id": "sp-0rBmgEXrNfd0Qa9xEDvn6X",
+    "title": "SOY MEJOR 2.0",
+    "artist": "Kristina",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "Kristina SOY MEJOR 2.0",
+    "spotifyUri": "spotify:track:0rBmgEXrNfd0Qa9xEDvn6X",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2tTmW7RDtMQtBk7m2rYeSw",
+    "title": "Quevedo: Bzrp Music Sessions, Vol. 52/66",
+    "artist": "Bizarrap",
+    "year": 2022,
+    "pack": "reggaeton_latino",
+    "query": "Bizarrap Quevedo: Bzrp Music Sessions, Vol. 52/66",
+    "spotifyUri": "spotify:track:2tTmW7RDtMQtBk7m2rYeSw",
+    "popularity": 89
+  },
+  {
+    "id": "sp-4nrPB8O7Y7wsOCJdgXkthe",
+    "title": "Shakira: Bzrp Music Sessions, Vol. 53/66",
+    "artist": "Bizarrap",
+    "year": 2023,
+    "pack": "reggaeton_latino",
+    "query": "Bizarrap Shakira: Bzrp Music Sessions, Vol. 53/66",
+    "spotifyUri": "spotify:track:4nrPB8O7Y7wsOCJdgXkthe",
+    "popularity": 86
+  },
+  {
+    "id": "sp-0kosUz0jePvjiz4ctmR6wL",
+    "title": "Dai Dai",
+    "artist": "Shakira",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "Shakira Dai Dai",
+    "spotifyUri": "spotify:track:0kosUz0jePvjiz4ctmR6wL",
+    "popularity": 92
+  },
+  {
+    "id": "sp-5UIyNcyxW33PXKyf86GJW9",
+    "title": "AGUA",
+    "artist": "Maluma",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "Maluma AGUA",
+    "spotifyUri": "spotify:track:5UIyNcyxW33PXKyf86GJW9",
+    "popularity": 89
+  },
+  {
+    "id": "sp-4QNpBfC0zvjKqPJcyqBy9W",
+    "title": "Give Me Everything (feat. Nayer)",
+    "artist": "Pitbull",
+    "year": 2011,
+    "pack": "reggaeton_latino",
+    "query": "Pitbull Give Me Everything (feat. Nayer)",
+    "spotifyUri": "spotify:track:4QNpBfC0zvjKqPJcyqBy9W",
+    "popularity": 91
+  },
+  {
+    "id": "sp-3C0nOe05EIt1390bVABLyN",
+    "title": "On The Floor",
+    "artist": "Jennifer Lopez",
+    "year": 2011,
+    "pack": "reggaeton_latino",
+    "query": "Jennifer Lopez On The Floor",
+    "spotifyUri": "spotify:track:3C0nOe05EIt1390bVABLyN",
+    "popularity": 88
+  },
+  {
+    "id": "sp-7qCAVkHWZkF44OzOUKf8Cr",
+    "title": "El Perdón (with Enrique Iglesias)",
+    "artist": "Nicky Jam",
+    "year": 2017,
+    "pack": "reggaeton_latino",
+    "query": "Nicky Jam El Perdón (with Enrique Iglesias)",
+    "spotifyUri": "spotify:track:7qCAVkHWZkF44OzOUKf8Cr",
+    "popularity": 88
+  },
+  {
+    "id": "sp-4PHX6bpHDxiR9RGzAKWcyk",
+    "title": "Cuando Me Enamoro",
+    "artist": "Enrique Iglesias",
+    "year": 2010,
+    "pack": "reggaeton_latino",
+    "query": "Enrique Iglesias Cuando Me Enamoro",
+    "spotifyUri": "spotify:track:4PHX6bpHDxiR9RGzAKWcyk",
+    "popularity": 85
+  },
+  {
+    "id": "sp-4MKYJVjJekjrQqiptLeD8F",
+    "title": "Marc Anthony",
+    "artist": "Anuel AA",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "Anuel AA Marc Anthony",
+    "spotifyUri": "spotify:track:4MKYJVjJekjrQqiptLeD8F",
+    "popularity": 91
+  },
+  {
+    "id": "sp-3QHMxEOAGD51PDlbFPHLyJ",
+    "title": "Vivir Mi Vida",
+    "artist": "Marc Anthony",
+    "year": 2013,
+    "pack": "reggaeton_latino",
+    "query": "Marc Anthony Vivir Mi Vida",
+    "spotifyUri": "spotify:track:3QHMxEOAGD51PDlbFPHLyJ",
+    "popularity": 88
+  },
+  {
+    "id": "sp-0JcNysfWVWaMS7R6vzGB2k",
+    "title": "Robarte un Beso",
+    "artist": "Carlos Vives",
+    "year": 2017,
+    "pack": "reggaeton_latino",
+    "query": "Carlos Vives Robarte un Beso",
+    "spotifyUri": "spotify:track:0JcNysfWVWaMS7R6vzGB2k",
+    "popularity": 90
+  },
+  {
+    "id": "sp-6Al0Kpd4VrRZ0Z4kTThNPa",
+    "title": "Volví a Nacer",
+    "artist": "Carlos Vives",
+    "year": 2013,
+    "pack": "reggaeton_latino",
+    "query": "Carlos Vives Volví a Nacer",
+    "spotifyUri": "spotify:track:6Al0Kpd4VrRZ0Z4kTThNPa",
+    "popularity": 87
+  },
+  {
+    "id": "sp-129lYDVKnWtlJc2PZJviuA",
+    "title": "A Dios Le Pido",
+    "artist": "Juanes",
+    "year": 2002,
+    "pack": "reggaeton_latino",
+    "query": "Juanes A Dios Le Pido",
+    "spotifyUri": "spotify:track:129lYDVKnWtlJc2PZJviuA",
+    "popularity": 90
+  },
+  {
+    "id": "sp-2EM9zpAc7PVeoAydmbfVIL",
+    "title": "La Camisa Negra",
+    "artist": "Juanes",
+    "year": 2004,
+    "pack": "reggaeton_latino",
+    "query": "Juanes La Camisa Negra",
+    "spotifyUri": "spotify:track:2EM9zpAc7PVeoAydmbfVIL",
+    "popularity": 87
+  },
+  {
+    "id": "sp-6r46lnXFbE9fr2d3KNaGbe",
+    "title": "Imitadora",
+    "artist": "Romeo Santos",
+    "year": 2017,
+    "pack": "reggaeton_latino",
+    "query": "Romeo Santos Imitadora",
+    "spotifyUri": "spotify:track:6r46lnXFbE9fr2d3KNaGbe",
+    "popularity": 90
+  },
+  {
+    "id": "sp-5SudOD9R1Of6CsJVWZy6CQ",
+    "title": "Dardos",
+    "artist": "Romeo Santos",
+    "year": 2025,
+    "pack": "reggaeton_latino",
+    "query": "Romeo Santos Dardos",
+    "spotifyUri": "spotify:track:5SudOD9R1Of6CsJVWZy6CQ",
+    "popularity": 87
+  },
+  {
+    "id": "sp-65H6t1WQBim6q93yM8fEwn",
+    "title": "Obsesion",
+    "artist": "Aventura",
+    "year": 2002,
+    "pack": "reggaeton_latino",
+    "query": "Aventura Obsesion",
+    "spotifyUri": "spotify:track:65H6t1WQBim6q93yM8fEwn",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2Bhmj4XK33InfhqKPxcJ1v",
+    "title": "Dile al Amor",
+    "artist": "Aventura",
+    "year": 2009,
+    "pack": "reggaeton_latino",
+    "query": "Aventura Dile al Amor",
+    "spotifyUri": "spotify:track:2Bhmj4XK33InfhqKPxcJ1v",
+    "popularity": 86
+  },
+  {
+    "id": "sp-1MB8kTH7VKvAMfL9SHgJmG",
+    "title": "Vagabundo",
+    "artist": "Sebastian Yatra",
+    "year": 2023,
+    "pack": "reggaeton_latino",
+    "query": "Sebastian Yatra Vagabundo",
+    "spotifyUri": "spotify:track:1MB8kTH7VKvAMfL9SHgJmG",
+    "popularity": 89
+  },
+  {
+    "id": "sp-0Be7sopyKMv8Y8npsUkax2",
+    "title": "Tacones Rojos",
+    "artist": "Sebastian Yatra",
+    "year": 2021,
+    "pack": "reggaeton_latino",
+    "query": "Sebastian Yatra Tacones Rojos",
+    "spotifyUri": "spotify:track:0Be7sopyKMv8Y8npsUkax2",
+    "popularity": 86
+  },
+  {
+    "id": "sp-5YJ4BVvTFmVCxUyhKejHfR",
+    "title": "Pa' Que Retozen",
+    "artist": "Tego Calderón",
+    "year": 2003,
+    "pack": "reggaeton_latino",
+    "query": "Tego Calderón Pa' Que Retozen",
+    "spotifyUri": "spotify:track:5YJ4BVvTFmVCxUyhKejHfR",
+    "popularity": 89
+  },
+  {
+    "id": "sp-388YhDYxPvaDIZQHWqpB4E",
+    "title": "Punto y Aparte",
+    "artist": "Tego Calderón",
+    "year": 2009,
+    "pack": "reggaeton_latino",
+    "query": "Tego Calderón Punto y Aparte",
+    "spotifyUri": "spotify:track:388YhDYxPvaDIZQHWqpB4E",
+    "popularity": 86
+  },
+  {
+    "id": "sp-3DaqQ9fD4CAWrGCN3pWiso",
+    "title": "Neblina",
+    "artist": "Anuel AA",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "Anuel AA Neblina",
+    "spotifyUri": "spotify:track:3DaqQ9fD4CAWrGCN3pWiso",
+    "popularity": 88
+  },
+  {
+    "id": "sp-0quNm8c3QIzX86qnIXp5in",
+    "title": "Sexo Nama",
+    "artist": "Anuel AA",
+    "year": 2026,
+    "pack": "reggaeton_latino",
+    "query": "Anuel AA Sexo Nama",
+    "spotifyUri": "spotify:track:0quNm8c3QIzX86qnIXp5in",
+    "popularity": 85
+  },
+  {
+    "id": "sp-7lQ8MOhq6IN2w8EYcFNSUk",
+    "title": "Without Me",
+    "artist": "Eminem",
+    "year": 2002,
+    "pack": "hiphop_rap",
+    "query": "Eminem Without Me",
+    "spotifyUri": "spotify:track:7lQ8MOhq6IN2w8EYcFNSUk",
+    "popularity": 96
+  },
+  {
+    "id": "sp-15JINEqzVMv3SvJTAXAKED",
+    "title": "Love The Way You Lie",
+    "artist": "Eminem",
+    "year": 2010,
+    "pack": "hiphop_rap",
+    "query": "Eminem Love The Way You Lie",
+    "spotifyUri": "spotify:track:15JINEqzVMv3SvJTAXAKED",
+    "popularity": 93
+  },
+  {
+    "id": "sp-503OTo2dSqe7qk76rgsbep",
+    "title": "Still D.R.E.",
+    "artist": "Dr. Dre",
+    "year": 1999,
+    "pack": "hiphop_rap",
+    "query": "Dr. Dre Still D.R.E.",
+    "spotifyUri": "spotify:track:503OTo2dSqe7qk76rgsbep",
+    "popularity": 96
+  },
+  {
+    "id": "sp-4LwU4Vp6od3Sb08CsP99GC",
+    "title": "The Next Episode",
+    "artist": "Dr. Dre",
+    "year": 1999,
+    "pack": "hiphop_rap",
+    "query": "Dr. Dre The Next Episode",
+    "spotifyUri": "spotify:track:4LwU4Vp6od3Sb08CsP99GC",
+    "popularity": 93
+  },
+  {
+    "id": "sp-2NBQmPrOEEjA8VbeWOQGxO",
+    "title": "Drop It Like It's Hot",
+    "artist": "Snoop Dogg",
+    "year": 2004,
+    "pack": "hiphop_rap",
+    "query": "Snoop Dogg Drop It Like It's Hot",
+    "spotifyUri": "spotify:track:2NBQmPrOEEjA8VbeWOQGxO",
+    "popularity": 93
+  },
+  {
+    "id": "sp-7iL6o9tox1zgHpKUfh9vuC",
+    "title": "In Da Club",
+    "artist": "50 Cent",
+    "year": 2003,
+    "pack": "hiphop_rap",
+    "query": "50 Cent In Da Club",
+    "spotifyUri": "spotify:track:7iL6o9tox1zgHpKUfh9vuC",
+    "popularity": 90
+  },
+  {
+    "id": "sp-4VQNCzfZ3MdHEwwErNXpBo",
+    "title": "All Eyez On Me (ft. Big Syke)",
+    "artist": "2Pac",
+    "year": 1996,
+    "pack": "hiphop_rap",
+    "query": "2Pac All Eyez On Me (ft. Big Syke)",
+    "spotifyUri": "spotify:track:4VQNCzfZ3MdHEwwErNXpBo",
+    "popularity": 92
+  },
+  {
+    "id": "sp-4AE7Lj39VnSZNOmGH2iZaq",
+    "title": "Do For Love",
+    "artist": "2Pac",
+    "year": 1997,
+    "pack": "hiphop_rap",
+    "query": "2Pac Do For Love",
+    "spotifyUri": "spotify:track:4AE7Lj39VnSZNOmGH2iZaq",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2AP7m2dBb8ULTx4Gc1rdMc",
+    "title": "Juicy",
+    "artist": "The Notorious B.I.G.",
+    "year": 2007,
+    "pack": "hiphop_rap",
+    "query": "The Notorious B.I.G. Juicy",
+    "spotifyUri": "spotify:track:2AP7m2dBb8ULTx4Gc1rdMc",
+    "popularity": 89
+  },
+  {
+    "id": "sp-5STdMlrBf6pqWiNE7WqxSi",
+    "title": "Many Men (Wish Death)",
+    "artist": "50 Cent",
+    "year": 2003,
+    "pack": "hiphop_rap",
+    "query": "50 Cent Many Men (Wish Death)",
+    "spotifyUri": "spotify:track:5STdMlrBf6pqWiNE7WqxSi",
+    "popularity": 92
+  },
+  {
+    "id": "sp-70FCugJxa7XW04Np6iYJdI",
+    "title": "21 Questions",
+    "artist": "50 Cent",
+    "year": 2003,
+    "pack": "hiphop_rap",
+    "query": "50 Cent 21 Questions",
+    "spotifyUri": "spotify:track:70FCugJxa7XW04Np6iYJdI",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2igwFfvr1OAGX9SKDCPBwO",
+    "title": "Empire State Of Mind",
+    "artist": "JAŸ-Z",
+    "year": 2009,
+    "pack": "hiphop_rap",
+    "query": "JAŸ-Z Empire State Of Mind",
+    "spotifyUri": "spotify:track:2igwFfvr1OAGX9SKDCPBwO",
+    "popularity": 91
+  },
+  {
+    "id": "sp-1auxYwYrFRqZP7t3s7w4um",
+    "title": "Ni**as In Paris",
+    "artist": "JAŸ-Z",
+    "year": 2011,
+    "pack": "hiphop_rap",
+    "query": "JAŸ-Z Ni**as In Paris",
+    "spotifyUri": "spotify:track:1auxYwYrFRqZP7t3s7w4um",
+    "popularity": 88
+  },
+  {
+    "id": "sp-3DK6m7It6Pw857FcQftMds",
+    "title": "Runaway",
+    "artist": "Kanye West",
+    "year": 2010,
+    "pack": "hiphop_rap",
+    "query": "Kanye West Runaway",
+    "spotifyUri": "spotify:track:3DK6m7It6Pw857FcQftMds",
+    "popularity": 94
+  },
+  {
+    "id": "sp-0mEdbdeRFQwBhN4xfyIeUM",
+    "title": "Can't Tell Me Nothing",
+    "artist": "Kanye West",
+    "year": 2007,
+    "pack": "hiphop_rap",
+    "query": "Kanye West Can't Tell Me Nothing",
+    "spotifyUri": "spotify:track:0mEdbdeRFQwBhN4xfyIeUM",
+    "popularity": 91
+  },
+  {
+    "id": "sp-6AI3ezQ4o3HUoP6Dhudph3",
+    "title": "Not Like Us",
+    "artist": "Kendrick Lamar",
+    "year": 2024,
+    "pack": "hiphop_rap",
+    "query": "Kendrick Lamar Not Like Us",
+    "spotifyUri": "spotify:track:6AI3ezQ4o3HUoP6Dhudph3",
+    "popularity": 94
+  },
+  {
+    "id": "sp-3GCdLUSnKSMJhs4Tj6CV3s",
+    "title": "All The Stars (with SZA) - From \"Black Panther: The Album\"",
+    "artist": "Kendrick Lamar",
+    "year": 2018,
+    "pack": "hiphop_rap",
+    "query": "Kendrick Lamar All The Stars (with SZA) - From \"Black Panther: The Album\"",
+    "spotifyUri": "spotify:track:3GCdLUSnKSMJhs4Tj6CV3s",
+    "popularity": 91
+  },
+  {
+    "id": "sp-6DCZcSspjsKoFjzjrWoCdn",
+    "title": "God's Plan",
+    "artist": "Drake",
+    "year": 2018,
+    "pack": "hiphop_rap",
+    "query": "Drake God's Plan",
+    "spotifyUri": "spotify:track:6DCZcSspjsKoFjzjrWoCdn",
+    "popularity": 93
+  },
+  {
+    "id": "sp-1zi7xx7UVEFkmKfv06H8x0",
+    "title": "One Dance",
+    "artist": "Drake",
+    "year": 2016,
+    "pack": "hiphop_rap",
+    "query": "Drake One Dance",
+    "spotifyUri": "spotify:track:1zi7xx7UVEFkmKfv06H8x0",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0I3q5fE6wg7LIfHGngUTnV",
+    "title": "Ms. Jackson",
+    "artist": "Outkast",
+    "year": 2000,
+    "pack": "hiphop_rap",
+    "query": "Outkast Ms. Jackson",
+    "spotifyUri": "spotify:track:0I3q5fE6wg7LIfHGngUTnV",
+    "popularity": 93
+  },
+  {
+    "id": "sp-2PpruBYCo4H7WOBJ7Q2EwM",
+    "title": "Hey Ya!",
+    "artist": "Outkast",
+    "year": 2003,
+    "pack": "hiphop_rap",
+    "query": "Outkast Hey Ya!",
+    "spotifyUri": "spotify:track:2PpruBYCo4H7WOBJ7Q2EwM",
+    "popularity": 90
+  },
+  {
+    "id": "sp-1oTHteQbmJw15rPxPVXUTv",
+    "title": "Insane in the Brain",
+    "artist": "Cypress Hill",
+    "year": 1993,
+    "pack": "hiphop_rap",
+    "query": "Cypress Hill Insane in the Brain",
+    "spotifyUri": "spotify:track:1oTHteQbmJw15rPxPVXUTv",
+    "popularity": 93
+  },
+  {
+    "id": "sp-2gABnPYOMsyxThmsOQ4uWK",
+    "title": "Tequila Sunrise (feat. Barron Ricks)",
+    "artist": "Cypress Hill",
+    "year": 2014,
+    "pack": "hiphop_rap",
+    "query": "Cypress Hill Tequila Sunrise (feat. Barron Ricks)",
+    "spotifyUri": "spotify:track:2gABnPYOMsyxThmsOQ4uWK",
+    "popularity": 90
+  },
+  {
+    "id": "sp-41onDks2UPbyjer5fMeUWf",
+    "title": "Christmas In Hollis",
+    "artist": "Run–D.M.C.",
+    "year": 1988,
+    "pack": "hiphop_rap",
+    "query": "Run–D.M.C. Christmas In Hollis",
+    "spotifyUri": "spotify:track:41onDks2UPbyjer5fMeUWf",
+    "popularity": 92
+  },
+  {
+    "id": "sp-0CtkjgZpkgnW7U6WmHsakD",
+    "title": "It's Like That",
+    "artist": "Run–D.M.C.",
+    "year": 1984,
+    "pack": "hiphop_rap",
+    "query": "Run–D.M.C. It's Like That",
+    "spotifyUri": "spotify:track:0CtkjgZpkgnW7U6WmHsakD",
+    "popularity": 89
+  },
+  {
+    "id": "sp-0Puj4YlTm6xNzDDADXHMI9",
+    "title": "Sabotage",
+    "artist": "Beastie Boys",
+    "year": 1994,
+    "pack": "hiphop_rap",
+    "query": "Beastie Boys Sabotage",
+    "spotifyUri": "spotify:track:0Puj4YlTm6xNzDDADXHMI9",
+    "popularity": 92
+  },
+  {
+    "id": "sp-5NLuC70kZQv8q34QyQa1DP",
+    "title": "Fight For Your Right",
+    "artist": "Beastie Boys",
+    "year": 1986,
+    "pack": "hiphop_rap",
+    "query": "Beastie Boys Fight For Your Right",
+    "spotifyUri": "spotify:track:5NLuC70kZQv8q34QyQa1DP",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2qOm7ukLyHUXWyR4ZWLwxA",
+    "title": "It Was A Good Day",
+    "artist": "Ice Cube",
+    "year": 1992,
+    "pack": "hiphop_rap",
+    "query": "Ice Cube It Was A Good Day",
+    "spotifyUri": "spotify:track:2qOm7ukLyHUXWyR4ZWLwxA",
+    "popularity": 92
+  },
+  {
+    "id": "sp-2Ih217RCGAmyQR68Nn7Cqo",
+    "title": "You Know How We Do It",
+    "artist": "Ice Cube",
+    "year": 1993,
+    "pack": "hiphop_rap",
+    "query": "Ice Cube You Know How We Do It",
+    "spotifyUri": "spotify:track:2Ih217RCGAmyQR68Nn7Cqo",
+    "popularity": 89
+  },
+  {
+    "id": "sp-7q6DggdaJKYc2tr2XgrKP7",
+    "title": "Wu Tang Clan",
+    "artist": "Tiakola",
+    "year": 2026,
+    "pack": "hiphop_rap",
+    "query": "Tiakola Wu Tang Clan",
+    "spotifyUri": "spotify:track:7q6DggdaJKYc2tr2XgrKP7",
+    "popularity": 91
+  },
+  {
+    "id": "sp-119c93MHjrDLJTApCVGpvx",
+    "title": "C.R.E.A.M. (Cash Rules Everything Around Me)",
+    "artist": "Wu-Tang Clan",
+    "year": 1993,
+    "pack": "hiphop_rap",
+    "query": "Wu-Tang Clan C.R.E.A.M. (Cash Rules Everything Around Me)",
+    "spotifyUri": "spotify:track:119c93MHjrDLJTApCVGpvx",
+    "popularity": 88
+  },
+  {
+    "id": "sp-0trHOzAhNpGCsGBEu7dOJo",
+    "title": "N.Y. State of Mind",
+    "artist": "Nas",
+    "year": 1994,
+    "pack": "hiphop_rap",
+    "query": "Nas N.Y. State of Mind",
+    "spotifyUri": "spotify:track:0trHOzAhNpGCsGBEu7dOJo",
+    "popularity": 91
+  },
+  {
+    "id": "sp-4Xybmu6G9wXgIst1eY3XhA",
+    "title": "Nasío pa la Alegria",
+    "artist": "Estopa",
+    "year": 2001,
+    "pack": "hiphop_rap",
+    "query": "Estopa Nasío pa la Alegria",
+    "spotifyUri": "spotify:track:4Xybmu6G9wXgIst1eY3XhA",
+    "popularity": 88
+  },
+  {
+    "id": "sp-3jagJCUbdqhDSPuxP8cAqF",
+    "title": "Work It",
+    "artist": "Missy Elliott",
+    "year": 2002,
+    "pack": "hiphop_rap",
+    "query": "Missy Elliott Work It",
+    "spotifyUri": "spotify:track:3jagJCUbdqhDSPuxP8cAqF",
+    "popularity": 91
+  },
+  {
+    "id": "sp-6zsk6uF3MxfIeHPlubKBvR",
+    "title": "Get Ur Freak On",
+    "artist": "Missy Elliott",
+    "year": 2001,
+    "pack": "hiphop_rap",
+    "query": "Missy Elliott Get Ur Freak On",
+    "spotifyUri": "spotify:track:6zsk6uF3MxfIeHPlubKBvR",
+    "popularity": 88
+  },
+  {
+    "id": "sp-4kLLWz7srcuLKA7Et40PQR",
+    "title": "I Gotta Feeling",
+    "artist": "Black Eyed Peas",
+    "year": 2009,
+    "pack": "hiphop_rap",
+    "query": "Black Eyed Peas I Gotta Feeling",
+    "spotifyUri": "spotify:track:4kLLWz7srcuLKA7Et40PQR",
+    "popularity": 90
+  },
+  {
+    "id": "sp-2ygMBIctKIAfbEBcT9065L",
+    "title": "Pump It",
+    "artist": "Black Eyed Peas",
+    "year": 2005,
+    "pack": "hiphop_rap",
+    "query": "Black Eyed Peas Pump It",
+    "spotifyUri": "spotify:track:2ygMBIctKIAfbEBcT9065L",
+    "popularity": 87
+  },
+  {
+    "id": "sp-3bidbhpOYeV4knp8AIu8Xn",
+    "title": "Can't Hold Us (feat. Ray Dalton)",
+    "artist": "Macklemore",
+    "year": 2012,
+    "pack": "hiphop_rap",
+    "query": "Macklemore Can't Hold Us (feat. Ray Dalton)",
+    "spotifyUri": "spotify:track:3bidbhpOYeV4knp8AIu8Xn",
+    "popularity": 90
+  },
+  {
+    "id": "sp-1CmUZGtH29Kx36C1Hleqlz",
+    "title": "Thrift Shop (feat. Wanz)",
+    "artist": "Macklemore & Ryan Lewis",
+    "year": 2012,
+    "pack": "hiphop_rap",
+    "query": "Macklemore & Ryan Lewis Thrift Shop (feat. Wanz)",
+    "spotifyUri": "spotify:track:1CmUZGtH29Kx36C1Hleqlz",
+    "popularity": 87
+  },
+  {
+    "id": "sp-30YpKShBDGUAGfUx2BfVIb",
+    "title": "Burn This Shit Down (from GTAVI: The Album)",
+    "artist": "Travis Scott",
+    "year": 2026,
+    "pack": "hiphop_rap",
+    "query": "Travis Scott Burn This Shit Down (from GTAVI: The Album)",
+    "spotifyUri": "spotify:track:30YpKShBDGUAGfUx2BfVIb",
+    "popularity": 90
+  },
+  {
+    "id": "sp-42VsgItocQwOQC3XWZ8JNA",
+    "title": "FE!N (feat. Playboi Carti)",
+    "artist": "Travis Scott",
+    "year": 2023,
+    "pack": "hiphop_rap",
+    "query": "Travis Scott FE!N (feat. Playboi Carti)",
+    "spotifyUri": "spotify:track:42VsgItocQwOQC3XWZ8JNA",
+    "popularity": 87
+  },
+  {
+    "id": "sp-3KkXRkHbMCARz0aVfEt68P",
+    "title": "Sunflower - Spider-Man: Into the Spider-Verse",
+    "artist": "Post Malone",
+    "year": 2018,
+    "pack": "hiphop_rap",
+    "query": "Post Malone Sunflower - Spider-Man: Into the Spider-Verse",
+    "spotifyUri": "spotify:track:3KkXRkHbMCARz0aVfEt68P",
+    "popularity": 89
+  },
+  {
+    "id": "sp-21jGcNKet2qwijlDFuPiPb",
+    "title": "Circles",
+    "artist": "Post Malone",
+    "year": 2019,
+    "pack": "hiphop_rap",
+    "query": "Post Malone Circles",
+    "spotifyUri": "spotify:track:21jGcNKet2qwijlDFuPiPb",
+    "popularity": 86
+  },
+  {
+    "id": "sp-2XHzzp1j4IfTNp1FTn7YFg",
+    "title": "Love Me",
+    "artist": "Lil Wayne",
+    "year": 2013,
+    "pack": "hiphop_rap",
+    "query": "Lil Wayne Love Me",
+    "spotifyUri": "spotify:track:2XHzzp1j4IfTNp1FTn7YFg",
+    "popularity": 89
+  },
+  {
+    "id": "sp-5hUYsaOyMY32yjRXeuQwGj",
+    "title": "Mirror",
+    "artist": "Lil Wayne",
+    "year": 2011,
+    "pack": "hiphop_rap",
+    "query": "Lil Wayne Mirror",
+    "spotifyUri": "spotify:track:5hUYsaOyMY32yjRXeuQwGj",
+    "popularity": 86
+  },
+  {
+    "id": "sp-0ARK753YaiJbpLUk7z5yIM",
+    "title": "Dilemma",
+    "artist": "Nelly",
+    "year": 2002,
+    "pack": "hiphop_rap",
+    "query": "Nelly Dilemma",
+    "spotifyUri": "spotify:track:0ARK753YaiJbpLUk7z5yIM",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2aI21FnmY7TJVKeMaoQZ0t",
+    "title": "Say It Right",
+    "artist": "Nelly Furtado",
+    "year": 2006,
+    "pack": "hiphop_rap",
+    "query": "Nelly Furtado Say It Right",
+    "spotifyUri": "spotify:track:2aI21FnmY7TJVKeMaoQZ0t",
+    "popularity": 86
+  },
+  {
+    "id": "sp-3oZzrzcq5QYmTXIiIXhBcx",
+    "title": "Cantando",
+    "artist": "Violadores Del Verso",
+    "year": 2006,
+    "pack": "hiphop_rap",
+    "query": "Violadores Del Verso Cantando",
+    "spotifyUri": "spotify:track:3oZzrzcq5QYmTXIiIXhBcx",
+    "popularity": 88
+  },
+  {
+    "id": "sp-4c2EOL7hqNSW9iy5zNtlPQ",
+    "title": "Vicios y Virtudes",
+    "artist": "Violadores Del Verso",
+    "year": 2001,
+    "pack": "hiphop_rap",
+    "query": "Violadores Del Verso Vicios y Virtudes",
+    "spotifyUri": "spotify:track:4c2EOL7hqNSW9iy5zNtlPQ",
+    "popularity": 85
+  },
+  {
+    "id": "sp-7xZKJEQ2HXskIGB9f1edVP",
+    "title": "Tiranosaurius Rex",
+    "artist": "Kase.O",
+    "year": 2020,
+    "pack": "hiphop_rap",
+    "query": "Kase.O Tiranosaurius Rex",
+    "spotifyUri": "spotify:track:7xZKJEQ2HXskIGB9f1edVP",
+    "popularity": 85
+  },
+  {
+    "id": "sp-0DiWol3AO6WpXZgp0goxAV",
+    "title": "One More Time",
+    "artist": "Daft Punk",
+    "year": 2001,
+    "pack": "electronica_dance",
+    "query": "Daft Punk One More Time",
+    "spotifyUri": "spotify:track:0DiWol3AO6WpXZgp0goxAV",
+    "popularity": 96
+  },
+  {
+    "id": "sp-2LD2gT7gwAurzdQDQtILds",
+    "title": "Veridis Quo",
+    "artist": "Daft Punk",
+    "year": 2001,
+    "pack": "electronica_dance",
+    "query": "Daft Punk Veridis Quo",
+    "spotifyUri": "spotify:track:2LD2gT7gwAurzdQDQtILds",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0ct6r3EGTcMLPtrXHDvVjc",
+    "title": "The Nights",
+    "artist": "Avicii",
+    "year": 2014,
+    "pack": "electronica_dance",
+    "query": "Avicii The Nights",
+    "spotifyUri": "spotify:track:0ct6r3EGTcMLPtrXHDvVjc",
+    "popularity": 96
+  },
+  {
+    "id": "sp-0nrRP2bk19rLc0orkWPQk2",
+    "title": "Wake Me Up",
+    "artist": "Avicii",
+    "year": 2013,
+    "pack": "electronica_dance",
+    "query": "Avicii Wake Me Up",
+    "spotifyUri": "spotify:track:0nrRP2bk19rLc0orkWPQk2",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0TDLuuLlV54CkRRUOahJb4",
+    "title": "Titanium (feat. Sia)",
+    "artist": "David Guetta",
+    "year": 2012,
+    "pack": "electronica_dance",
+    "query": "David Guetta Titanium (feat. Sia)",
+    "spotifyUri": "spotify:track:0TDLuuLlV54CkRRUOahJb4",
+    "popularity": 96
+  },
+  {
+    "id": "sp-4uUG5RXrOk84mYEfFvj3cK",
+    "title": "I'm Good (Blue)",
+    "artist": "David Guetta",
+    "year": 2022,
+    "pack": "electronica_dance",
+    "query": "David Guetta I'm Good (Blue)",
+    "spotifyUri": "spotify:track:4uUG5RXrOk84mYEfFvj3cK",
+    "popularity": 93
+  },
+  {
+    "id": "sp-6YUTL4dYpB9xZO5qExPf05",
+    "title": "Summer",
+    "artist": "Calvin Harris",
+    "year": 2014,
+    "pack": "electronica_dance",
+    "query": "Calvin Harris Summer",
+    "spotifyUri": "spotify:track:6YUTL4dYpB9xZO5qExPf05",
+    "popularity": 92
+  },
+  {
+    "id": "sp-7MmG8p0F9N3C4AXdK6o6Eb",
+    "title": "Outside (feat. Ellie Goulding)",
+    "artist": "Calvin Harris",
+    "year": 2014,
+    "pack": "electronica_dance",
+    "query": "Calvin Harris Outside (feat. Ellie Goulding)",
+    "spotifyUri": "spotify:track:7MmG8p0F9N3C4AXdK6o6Eb",
+    "popularity": 89
+  },
+  {
+    "id": "sp-5Vz9XUiw2emOIRLobTMEkD",
+    "title": "Happiness Is So Sad",
+    "artist": "Swedish House Mafia",
+    "year": 2026,
+    "pack": "electronica_dance",
+    "query": "Swedish House Mafia Happiness Is So Sad",
+    "spotifyUri": "spotify:track:5Vz9XUiw2emOIRLobTMEkD",
+    "popularity": 92
+  },
+  {
+    "id": "sp-63n9dwwNe02TZ6N4D7ItJ6",
+    "title": "Greyhound",
+    "artist": "Swedish House Mafia",
+    "year": 2012,
+    "pack": "electronica_dance",
+    "query": "Swedish House Mafia Greyhound",
+    "spotifyUri": "spotify:track:63n9dwwNe02TZ6N4D7ItJ6",
+    "popularity": 89
+  },
+  {
+    "id": "sp-6TnnyFi6wLxV74NFpgNX0r",
+    "title": "Adagio for Strings",
+    "artist": "Tiësto",
+    "year": 2004,
+    "pack": "electronica_dance",
+    "query": "Tiësto Adagio for Strings",
+    "spotifyUri": "spotify:track:6TnnyFi6wLxV74NFpgNX0r",
+    "popularity": 95
+  },
+  {
+    "id": "sp-6f3Slt0GbA2bPZlz0aIFXN",
+    "title": "The Business",
+    "artist": "Tiësto",
+    "year": 2020,
+    "pack": "electronica_dance",
+    "query": "Tiësto The Business",
+    "spotifyUri": "spotify:track:6f3Slt0GbA2bPZlz0aIFXN",
+    "popularity": 89
+  },
+  {
+    "id": "sp-0A9mHc7oYUoCECqByV8cQR",
+    "title": "Animals",
+    "artist": "Martin Garrix",
+    "year": 2013,
+    "pack": "electronica_dance",
+    "query": "Martin Garrix Animals",
+    "spotifyUri": "spotify:track:0A9mHc7oYUoCECqByV8cQR",
+    "popularity": 94
+  },
+  {
+    "id": "sp-0qGaIVgJ1dzxyu03EEHv2a",
+    "title": "Not Giving Up On Us",
+    "artist": "Martin Garrix",
+    "year": 2026,
+    "pack": "electronica_dance",
+    "query": "Martin Garrix Not Giving Up On Us",
+    "spotifyUri": "spotify:track:0qGaIVgJ1dzxyu03EEHv2a",
+    "popularity": 91
+  },
+  {
+    "id": "sp-1I8tHoNBFTuoJAlh4hfVVE",
+    "title": "Firestone",
+    "artist": "Kygo",
+    "year": 2016,
+    "pack": "electronica_dance",
+    "query": "Kygo Firestone",
+    "spotifyUri": "spotify:track:1I8tHoNBFTuoJAlh4hfVVE",
+    "popularity": 94
+  },
+  {
+    "id": "sp-5masKPHeAOVNgxdLebIcK7",
+    "title": "Stole the Show",
+    "artist": "Kygo",
+    "year": 2016,
+    "pack": "electronica_dance",
+    "query": "Kygo Stole the Show",
+    "spotifyUri": "spotify:track:5masKPHeAOVNgxdLebIcK7",
+    "popularity": 91
+  },
+  {
+    "id": "sp-7BqHUALzNBTanL6OvsqmC1",
+    "title": "Happier",
+    "artist": "Marshmello",
+    "year": 2018,
+    "pack": "electronica_dance",
+    "query": "Marshmello Happier",
+    "spotifyUri": "spotify:track:7BqHUALzNBTanL6OvsqmC1",
+    "popularity": 94
+  },
+  {
+    "id": "sp-51FvjPEGKq2zByeeEQ43V9",
+    "title": "El Merengue",
+    "artist": "Marshmello",
+    "year": 2023,
+    "pack": "electronica_dance",
+    "query": "Marshmello El Merengue",
+    "spotifyUri": "spotify:track:51FvjPEGKq2zByeeEQ43V9",
+    "popularity": 91
+  },
+  {
+    "id": "sp-6VRhkROS2SZHGlp0pxndbJ",
+    "title": "Bangarang (feat. Sirah)",
+    "artist": "Skrillex",
+    "year": 2011,
+    "pack": "electronica_dance",
+    "query": "Skrillex Bangarang (feat. Sirah)",
+    "spotifyUri": "spotify:track:6VRhkROS2SZHGlp0pxndbJ",
+    "popularity": 93
+  },
+  {
+    "id": "sp-6AbVJjzv7thIvmMCuhZrmK",
+    "title": "Make It Bun Dem",
+    "artist": "Skrillex",
+    "year": 2012,
+    "pack": "electronica_dance",
+    "query": "Skrillex Make It Bun Dem",
+    "spotifyUri": "spotify:track:6AbVJjzv7thIvmMCuhZrmK",
+    "popularity": 90
+  },
+  {
+    "id": "sp-48vDCZIRmrFO33fH4QU4ij",
+    "title": "Smack My Bitch Up",
+    "artist": "The Prodigy",
+    "year": 1997,
+    "pack": "electronica_dance",
+    "query": "The Prodigy Smack My Bitch Up",
+    "spotifyUri": "spotify:track:48vDCZIRmrFO33fH4QU4ij",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0Ja4hLKiUSw01E01pJ1yGr",
+    "title": "Breathe",
+    "artist": "The Prodigy",
+    "year": 1997,
+    "pack": "electronica_dance",
+    "query": "The Prodigy Breathe",
+    "spotifyUri": "spotify:track:0Ja4hLKiUSw01E01pJ1yGr",
+    "popularity": 90
+  },
+  {
+    "id": "sp-2cNjgoSh1TBHFQIhfzRJUE",
+    "title": "Go",
+    "artist": "The Chemical Brothers",
+    "year": 2015,
+    "pack": "electronica_dance",
+    "query": "The Chemical Brothers Go",
+    "spotifyUri": "spotify:track:2cNjgoSh1TBHFQIhfzRJUE",
+    "popularity": 93
+  },
+  {
+    "id": "sp-7kXmJwrZGIhDaLT9sNo3ut",
+    "title": "Hey Boy Hey Girl",
+    "artist": "The Chemical Brothers",
+    "year": 1999,
+    "pack": "electronica_dance",
+    "query": "The Chemical Brothers Hey Boy Hey Girl",
+    "spotifyUri": "spotify:track:7kXmJwrZGIhDaLT9sNo3ut",
+    "popularity": 90
+  },
+  {
+    "id": "sp-6EXi6ZqTITKGtVBKqbphjL",
+    "title": "Porcelain",
+    "artist": "Moby",
+    "year": 1999,
+    "pack": "electronica_dance",
+    "query": "Moby Porcelain",
+    "spotifyUri": "spotify:track:6EXi6ZqTITKGtVBKqbphjL",
+    "popularity": 92
+  },
+  {
+    "id": "sp-0NNCkIadCP6VnV7LeGL1zx",
+    "title": "Natural Blues",
+    "artist": "Moby",
+    "year": 1999,
+    "pack": "electronica_dance",
+    "query": "Moby Natural Blues",
+    "spotifyUri": "spotify:track:0NNCkIadCP6VnV7LeGL1zx",
+    "popularity": 89
+  },
+  {
+    "id": "sp-37lT24C2K7UQdeFnW0wYw6",
+    "title": "Insomnia",
+    "artist": "Faithless",
+    "year": 1996,
+    "pack": "electronica_dance",
+    "query": "Faithless Insomnia",
+    "spotifyUri": "spotify:track:37lT24C2K7UQdeFnW0wYw6",
+    "popularity": 92
+  },
+  {
+    "id": "sp-2Lb9ww5vZAnveWnrFQfAKR",
+    "title": "New Religion",
+    "artist": "Bebe Rexha",
+    "year": 2026,
+    "pack": "electronica_dance",
+    "query": "Bebe Rexha New Religion",
+    "spotifyUri": "spotify:track:2Lb9ww5vZAnveWnrFQfAKR",
+    "popularity": 86
+  },
+  {
+    "id": "sp-6Sy9BUbgFse0n0LPA5lwy5",
+    "title": "Sandstorm",
+    "artist": "Darude",
+    "year": 1999,
+    "pack": "electronica_dance",
+    "query": "Darude Sandstorm",
+    "spotifyUri": "spotify:track:6Sy9BUbgFse0n0LPA5lwy5",
+    "popularity": 92
+  },
+  {
+    "id": "sp-5BZx0wikkFZF2BnaIo2qTy",
+    "title": "Feel the Beat",
+    "artist": "Darude",
+    "year": 2000,
+    "pack": "electronica_dance",
+    "query": "Darude Feel the Beat",
+    "spotifyUri": "spotify:track:5BZx0wikkFZF2BnaIo2qTy",
+    "popularity": 77
+  },
+  {
+    "id": "sp-4GewRLEiI4BDTQsoH8BRVV",
+    "title": "Blue (Da Ba Dee) - Gabry Ponte Ice Pop Radio",
+    "artist": "Eiffel 65",
+    "year": 1998,
+    "pack": "electronica_dance",
+    "query": "Eiffel 65 Blue (Da Ba Dee) - Gabry Ponte Ice Pop Radio",
+    "spotifyUri": "spotify:track:4GewRLEiI4BDTQsoH8BRVV",
+    "popularity": 88
+  },
+  {
+    "id": "sp-1CgbwsrNDlFrRuk2ebQ7zr",
+    "title": "9Pm (Till I Come)",
+    "artist": "ATB",
+    "year": 1999,
+    "pack": "electronica_dance",
+    "query": "ATB 9Pm (Till I Come)",
+    "spotifyUri": "spotify:track:1CgbwsrNDlFrRuk2ebQ7zr",
+    "popularity": 82
+  },
+  {
+    "id": "sp-5UCPOJs8VJARoIX6acKRuJ",
+    "title": "The Rhythm Of The Night",
+    "artist": "Corona",
+    "year": 1995,
+    "pack": "electronica_dance",
+    "query": "Corona The Rhythm Of The Night",
+    "spotifyUri": "spotify:track:5UCPOJs8VJARoIX6acKRuJ",
+    "popularity": 88
+  },
+  {
+    "id": "sp-5uFYYOyT3EclOVhiFzPJSz",
+    "title": "Rhythm Is a Dancer",
+    "artist": "SNAP!",
+    "year": 1992,
+    "pack": "electronica_dance",
+    "query": "SNAP! Rhythm Is a Dancer",
+    "spotifyUri": "spotify:track:5uFYYOyT3EclOVhiFzPJSz",
+    "popularity": 85
+  },
+  {
+    "id": "sp-0JRIAQxVxyT039SPB0bBtO",
+    "title": "Coronamos Rmx",
+    "artist": "TarantoOficial",
+    "year": 2026,
+    "pack": "electronica_dance",
+    "query": "TarantoOficial Coronamos Rmx",
+    "spotifyUri": "spotify:track:0JRIAQxVxyT039SPB0bBtO",
+    "popularity": 91
+  },
+  {
+    "id": "sp-73bmd0twcKTTNfOThIZ7rq",
+    "title": "Coronamos",
+    "artist": "TarantoOficial",
+    "year": 2026,
+    "pack": "electronica_dance",
+    "query": "TarantoOficial Coronamos",
+    "spotifyUri": "spotify:track:73bmd0twcKTTNfOThIZ7rq",
+    "popularity": 88
+  },
+  {
+    "id": "sp-2d2jqLlDPOx4z1Ff1tlM2E",
+    "title": "GALACTICOS",
+    "artist": "Bigg Danny",
+    "year": 2026,
+    "pack": "electronica_dance",
+    "query": "Bigg Danny GALACTICOS",
+    "spotifyUri": "spotify:track:2d2jqLlDPOx4z1Ff1tlM2E",
+    "popularity": 90
+  },
+  {
+    "id": "sp-3u5N55tHf7hXATSQrjBh2q",
+    "title": "Freed From Desire",
+    "artist": "Gala",
+    "year": 1997,
+    "pack": "electronica_dance",
+    "query": "Gala Freed From Desire",
+    "spotifyUri": "spotify:track:3u5N55tHf7hXATSQrjBh2q",
+    "popularity": 87
+  },
+  {
+    "id": "sp-5YJtMNWKe55yr49cyJgxva",
+    "title": "Everytime We Touch",
+    "artist": "Cascada",
+    "year": 2010,
+    "pack": "electronica_dance",
+    "query": "Cascada Everytime We Touch",
+    "spotifyUri": "spotify:track:5YJtMNWKe55yr49cyJgxva",
+    "popularity": 90
+  },
+  {
+    "id": "sp-7pKe9aetI14JCwKBZAEe6a",
+    "title": "Cascada",
+    "artist": "Duki",
+    "year": 2021,
+    "pack": "electronica_dance",
+    "query": "Duki Cascada",
+    "spotifyUri": "spotify:track:7pKe9aetI14JCwKBZAEe6a",
+    "popularity": 87
+  },
+  {
+    "id": "sp-6kTwzV93qpcovlRPmBOXmn",
+    "title": "World Hold On (Children Of The Sky) - FISHER Rework",
+    "artist": "Bob Sinclar",
+    "year": 2022,
+    "pack": "electronica_dance",
+    "query": "Bob Sinclar World Hold On (Children Of The Sky) - FISHER Rework",
+    "spotifyUri": "spotify:track:6kTwzV93qpcovlRPmBOXmn",
+    "popularity": 87
+  },
+  {
+    "id": "sp-5qiIxojpo8YTFgOOcDuOaB",
+    "title": "Rock This Party (Everybody Dance Now)",
+    "artist": "Bob Sinclar",
+    "year": 2006,
+    "pack": "electronica_dance",
+    "query": "Bob Sinclar Rock This Party (Everybody Dance Now)",
+    "spotifyUri": "spotify:track:5qiIxojpo8YTFgOOcDuOaB",
+    "popularity": 84
+  },
+  {
+    "id": "sp-3v2oAQomhOcYCPPHafS3KV",
+    "title": "Opus",
+    "artist": "Eric Prydz",
+    "year": 2016,
+    "pack": "electronica_dance",
+    "query": "Eric Prydz Opus",
+    "spotifyUri": "spotify:track:3v2oAQomhOcYCPPHafS3KV",
+    "popularity": 89
+  },
+  {
+    "id": "sp-1As4KC3YYpu89aBt7EqL2m",
+    "title": "Call on Me",
+    "artist": "Eric Prydz",
+    "year": 2004,
+    "pack": "electronica_dance",
+    "query": "Eric Prydz Call on Me",
+    "spotifyUri": "spotify:track:1As4KC3YYpu89aBt7EqL2m",
+    "popularity": 80
+  },
+  {
+    "id": "sp-51ODNNDZm21HU7wI7cccRr",
+    "title": "Latch",
+    "artist": "Disclosure",
+    "year": 2013,
+    "pack": "electronica_dance",
+    "query": "Disclosure Latch",
+    "spotifyUri": "spotify:track:51ODNNDZm21HU7wI7cccRr",
+    "popularity": 89
+  },
+  {
+    "id": "sp-3whmx5Ptrqzx2c101FJFi3",
+    "title": "Help Me Lose My Mind",
+    "artist": "Disclosure",
+    "year": 2013,
+    "pack": "electronica_dance",
+    "query": "Disclosure Help Me Lose My Mind",
+    "spotifyUri": "spotify:track:3whmx5Ptrqzx2c101FJFi3",
+    "popularity": 80
+  },
+  {
+    "id": "sp-4UKJUbcuStnnxLeJmVJsSc",
+    "title": "Lean On",
+    "artist": "Major Lazer",
+    "year": 2015,
+    "pack": "electronica_dance",
+    "query": "Major Lazer Lean On",
+    "spotifyUri": "spotify:track:4UKJUbcuStnnxLeJmVJsSc",
+    "popularity": 89
+  },
+  {
+    "id": "sp-1pjvlYOMIg1NhGQbM6iwrY",
+    "title": "Light It Up",
+    "artist": "Major Lazer",
+    "year": 2015,
+    "pack": "electronica_dance",
+    "query": "Major Lazer Light It Up",
+    "spotifyUri": "spotify:track:1pjvlYOMIg1NhGQbM6iwrY",
+    "popularity": 86
+  },
+  {
+    "id": "sp-60wwxj6Dd9NJlirf84wr2c",
+    "title": "Clarity",
+    "artist": "Zedd",
+    "year": 2012,
+    "pack": "electronica_dance",
+    "query": "Zedd Clarity",
+    "spotifyUri": "spotify:track:60wwxj6Dd9NJlirf84wr2c",
+    "popularity": 88
+  },
+  {
+    "id": "sp-09IStsImFySgyp0pIQdqAc",
+    "title": "The Middle",
+    "artist": "Zedd",
+    "year": 2018,
+    "pack": "electronica_dance",
+    "query": "Zedd The Middle",
+    "spotifyUri": "spotify:track:09IStsImFySgyp0pIQdqAc",
+    "popularity": 85
+  },
+  {
+    "id": "sp-5ubvP9oKmxLUVq506fgLhk",
+    "title": "Stayin Alive",
+    "artist": "Bee Gees",
+    "year": 1979,
+    "pack": "disco_funk",
+    "query": "Bee Gees Stayin Alive",
+    "spotifyUri": "spotify:track:5ubvP9oKmxLUVq506fgLhk",
+    "popularity": 96
+  },
+  {
+    "id": "sp-2JoZzpdeP2G6Csfdq5aLXP",
+    "title": "How Deep Is Your Love",
+    "artist": "Bee Gees",
+    "year": 1979,
+    "pack": "disco_funk",
+    "query": "Bee Gees How Deep Is Your Love",
+    "spotifyUri": "spotify:track:2JoZzpdeP2G6Csfdq5aLXP",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0Tq7v8YAmwdnAYBwyR1pZ4",
+    "title": "Earth, Wind & Fire",
+    "artist": "BOYNEXTDOOR",
+    "year": 2024,
+    "pack": "disco_funk",
+    "query": "BOYNEXTDOOR Earth, Wind & Fire",
+    "spotifyUri": "spotify:track:0Tq7v8YAmwdnAYBwyR1pZ4",
+    "popularity": 96
+  },
+  {
+    "id": "sp-2grjqo0Frpf2okIBiifQKs",
+    "title": "September",
+    "artist": "Earth, Wind & Fire",
+    "year": 1978,
+    "pack": "disco_funk",
+    "query": "Earth, Wind & Fire September",
+    "spotifyUri": "spotify:track:2grjqo0Frpf2okIBiifQKs",
+    "popularity": 93
+  },
+  {
+    "id": "sp-3K7Q9PHUWPTaknlbFPThn2",
+    "title": "Celebration",
+    "artist": "Kool & The Gang",
+    "year": 1980,
+    "pack": "disco_funk",
+    "query": "Kool & The Gang Celebration",
+    "spotifyUri": "spotify:track:3K7Q9PHUWPTaknlbFPThn2",
+    "popularity": 96
+  },
+  {
+    "id": "sp-4Cv6ongCvJy9JfSkWVnb5D",
+    "title": "Get Down On It",
+    "artist": "Kool & The Gang",
+    "year": 1981,
+    "pack": "disco_funk",
+    "query": "Kool & The Gang Get Down On It",
+    "spotifyUri": "spotify:track:4Cv6ongCvJy9JfSkWVnb5D",
+    "popularity": 93
+  },
+  {
+    "id": "sp-5BKKy9fIJL5uM9fz1SnqyP",
+    "title": "Chicago",
+    "artist": "Michael Jackson",
+    "year": 2014,
+    "pack": "disco_funk",
+    "query": "Michael Jackson Chicago",
+    "spotifyUri": "spotify:track:5BKKy9fIJL5uM9fz1SnqyP",
+    "popularity": 95
+  },
+  {
+    "id": "sp-0ayDGpeamuHKkx4H8qhJcX",
+    "title": "Chica Baila",
+    "artist": "Donaty",
+    "year": 2026,
+    "pack": "disco_funk",
+    "query": "Donaty Chica Baila",
+    "spotifyUri": "spotify:track:0ayDGpeamuHKkx4H8qhJcX",
+    "popularity": 92
+  },
+  {
+    "id": "sp-1vCBk33l9HaWp5FOnhSGxk",
+    "title": "I Feel Love",
+    "artist": "Donna Summer",
+    "year": 1977,
+    "pack": "disco_funk",
+    "query": "Donna Summer I Feel Love",
+    "spotifyUri": "spotify:track:1vCBk33l9HaWp5FOnhSGxk",
+    "popularity": 95
+  },
+  {
+    "id": "sp-2zMJN9JvDlvGP4jB03l1Bz",
+    "title": "Hot Stuff",
+    "artist": "Donna Summer",
+    "year": 1979,
+    "pack": "disco_funk",
+    "query": "Donna Summer Hot Stuff",
+    "spotifyUri": "spotify:track:2zMJN9JvDlvGP4jB03l1Bz",
+    "popularity": 92
+  },
+  {
+    "id": "sp-7rIovIsXE6kMn629b7kDig",
+    "title": "I Will Survive",
+    "artist": "Gloria Gaynor",
+    "year": 1978,
+    "pack": "disco_funk",
+    "query": "Gloria Gaynor I Will Survive",
+    "spotifyUri": "spotify:track:7rIovIsXE6kMn629b7kDig",
+    "popularity": 95
+  },
+  {
+    "id": "sp-6YcoGxmsTgxasQ4WHRcIjd",
+    "title": "I Am What I Am",
+    "artist": "Gloria Gaynor",
+    "year": 2013,
+    "pack": "disco_funk",
+    "query": "Gloria Gaynor I Am What I Am",
+    "spotifyUri": "spotify:track:6YcoGxmsTgxasQ4WHRcIjd",
+    "popularity": 86
+  },
+  {
+    "id": "sp-3PR0Y4RokWNXUOxg7qQPi1",
+    "title": "YMCA",
+    "artist": "Village People",
+    "year": 1980,
+    "pack": "disco_funk",
+    "query": "Village People YMCA",
+    "spotifyUri": "spotify:track:3PR0Y4RokWNXUOxg7qQPi1",
+    "popularity": 94
+  },
+  {
+    "id": "sp-6bsmFnY2fYksNwQ9G2Q0k9",
+    "title": "In The Navy",
+    "artist": "Village People",
+    "year": 1979,
+    "pack": "disco_funk",
+    "query": "Village People In The Navy",
+    "spotifyUri": "spotify:track:6bsmFnY2fYksNwQ9G2Q0k9",
+    "popularity": 91
+  },
+  {
+    "id": "sp-3yDhZq8f17SmumVmEyCaRN",
+    "title": "Give It Up",
+    "artist": "KC & The Sunshine Band",
+    "year": 2016,
+    "pack": "disco_funk",
+    "query": "KC & The Sunshine Band Give It Up",
+    "spotifyUri": "spotify:track:3yDhZq8f17SmumVmEyCaRN",
+    "popularity": 94
+  },
+  {
+    "id": "sp-4zoZQvmST8gliv9S9L8lUw",
+    "title": "Please Don't Go",
+    "artist": "KC & The Sunshine Band",
+    "year": 1979,
+    "pack": "disco_funk",
+    "query": "KC & The Sunshine Band Please Don't Go",
+    "spotifyUri": "spotify:track:4zoZQvmST8gliv9S9L8lUw",
+    "popularity": 91
+  },
+  {
+    "id": "sp-0Dm43YLUlGdePpSbI1ct8h",
+    "title": "Part-Time Lover",
+    "artist": "Stevie Wonder",
+    "year": 1985,
+    "pack": "disco_funk",
+    "query": "Stevie Wonder Part-Time Lover",
+    "spotifyUri": "spotify:track:0Dm43YLUlGdePpSbI1ct8h",
+    "popularity": 91
+  },
+  {
+    "id": "sp-3NlLmKBJozwoi0k03Feb1N",
+    "title": "Isn't She Lovely",
+    "artist": "Stevie Wonder",
+    "year": 2002,
+    "pack": "disco_funk",
+    "query": "Stevie Wonder Isn't She Lovely",
+    "spotifyUri": "spotify:track:3NlLmKBJozwoi0k03Feb1N",
+    "popularity": 88
+  },
+  {
+    "id": "sp-2LZdFnXIXuky0S0Jhdl4Qz",
+    "title": "I Got You (I Feel Good)",
+    "artist": "James Brown",
+    "year": 2003,
+    "pack": "disco_funk",
+    "query": "James Brown I Got You (I Feel Good)",
+    "spotifyUri": "spotify:track:2LZdFnXIXuky0S0Jhdl4Qz",
+    "popularity": 93
+  },
+  {
+    "id": "sp-2xTv6Qqa8BhbdHr3Z3Cs6s",
+    "title": "Sex Machine",
+    "artist": "James Brown",
+    "year": 2021,
+    "pack": "disco_funk",
+    "query": "James Brown Sex Machine",
+    "spotifyUri": "spotify:track:2xTv6Qqa8BhbdHr3Z3Cs6s",
+    "popularity": 90
+  },
+  {
+    "id": "sp-07p0kLnvfQQ2bLujHyzSGK",
+    "title": "Rechazame",
+    "artist": "Prince Royce",
+    "year": 2010,
+    "pack": "disco_funk",
+    "query": "Prince Royce Rechazame",
+    "spotifyUri": "spotify:track:07p0kLnvfQQ2bLujHyzSGK",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0u4N6w5lBw5xMrzJitRWUo",
+    "title": "Corazón Sin Cara",
+    "artist": "Prince Royce",
+    "year": 2010,
+    "pack": "disco_funk",
+    "query": "Prince Royce Corazón Sin Cara",
+    "spotifyUri": "spotify:track:0u4N6w5lBw5xMrzJitRWUo",
+    "popularity": 87
+  },
+  {
+    "id": "sp-2dCmGcEOQrMQhMMS8Vj7Ca",
+    "title": "Super Freak",
+    "artist": "Rick James",
+    "year": 1981,
+    "pack": "disco_funk",
+    "query": "Rick James Super Freak",
+    "spotifyUri": "spotify:track:2dCmGcEOQrMQhMMS8Vj7Ca",
+    "popularity": 93
+  },
+  {
+    "id": "sp-13v3siPyvy5TTEZYmGPPse",
+    "title": "Give It To Me Baby",
+    "artist": "Rick James",
+    "year": 1981,
+    "pack": "disco_funk",
+    "query": "Rick James Give It To Me Baby",
+    "spotifyUri": "spotify:track:13v3siPyvy5TTEZYmGPPse",
+    "popularity": 90
+  },
+  {
+    "id": "sp-3pbtBomO4Zt5gGiqsYeiBH",
+    "title": "Upside Down",
+    "artist": "Diana Ross",
+    "year": 1980,
+    "pack": "disco_funk",
+    "query": "Diana Ross Upside Down",
+    "spotifyUri": "spotify:track:3pbtBomO4Zt5gGiqsYeiBH",
+    "popularity": 92
+  },
+  {
+    "id": "sp-3SnGymj6ijE2iuUfWxLo1q",
+    "title": "I'm Coming Out",
+    "artist": "Diana Ross",
+    "year": 1980,
+    "pack": "disco_funk",
+    "query": "Diana Ross I'm Coming Out",
+    "spotifyUri": "spotify:track:3SnGymj6ijE2iuUfWxLo1q",
+    "popularity": 89
+  },
+  {
+    "id": "sp-3IQFZgYuTXP1ukus0z77ol",
+    "title": "We Are Family",
+    "artist": "Sister Sledge",
+    "year": 2017,
+    "pack": "disco_funk",
+    "query": "Sister Sledge We Are Family",
+    "spotifyUri": "spotify:track:3IQFZgYuTXP1ukus0z77ol",
+    "popularity": 92
+  },
+  {
+    "id": "sp-6th7K3C0mmxk5AlT4x4oro",
+    "title": "Frankie",
+    "artist": "Sister Sledge",
+    "year": 1985,
+    "pack": "disco_funk",
+    "query": "Sister Sledge Frankie",
+    "spotifyUri": "spotify:track:6th7K3C0mmxk5AlT4x4oro",
+    "popularity": 77
+  },
+  {
+    "id": "sp-3WMbD1OyfKuwWDWMNbPQ4g",
+    "title": "Daddy Cool",
+    "artist": "Boney M.",
+    "year": 1976,
+    "pack": "disco_funk",
+    "query": "Boney M. Daddy Cool",
+    "spotifyUri": "spotify:track:3WMbD1OyfKuwWDWMNbPQ4g",
+    "popularity": 92
+  },
+  {
+    "id": "sp-78His8pbKjbDQF7aX5asgv",
+    "title": "Rivers of Babylon",
+    "artist": "Boney M.",
+    "year": 1978,
+    "pack": "disco_funk",
+    "query": "Boney M. Rivers of Babylon",
+    "spotifyUri": "spotify:track:78His8pbKjbDQF7aX5asgv",
+    "popularity": 89
+  },
+  {
+    "id": "sp-5dXJ1SoksFkgdx3yxIoYNO",
+    "title": "You're The First, The Last, My Everything",
+    "artist": "Barry White",
+    "year": 1974,
+    "pack": "disco_funk",
+    "query": "Barry White You're The First, The Last, My Everything",
+    "spotifyUri": "spotify:track:5dXJ1SoksFkgdx3yxIoYNO",
+    "popularity": 91
+  },
+  {
+    "id": "sp-3mWpUEBYnv9SIFWfixSJFx",
+    "title": "Can't Get Enough Of Your Love, Babe",
+    "artist": "Barry White",
+    "year": 1974,
+    "pack": "disco_funk",
+    "query": "Barry White Can't Get Enough Of Your Love, Babe",
+    "spotifyUri": "spotify:track:3mWpUEBYnv9SIFWfixSJFx",
+    "popularity": 88
+  },
+  {
+    "id": "sp-2fiRJjWb9uk21Gva6oHpKs",
+    "title": "Cosmic Girl",
+    "artist": "Jamiroquai",
+    "year": 1987,
+    "pack": "disco_funk",
+    "query": "Jamiroquai Cosmic Girl",
+    "spotifyUri": "spotify:track:2fiRJjWb9uk21Gva6oHpKs",
+    "popularity": 88
+  },
+  {
+    "id": "sp-7hhclvecTpNxNNRCk7NUoc",
+    "title": "Little L",
+    "artist": "Jamiroquai",
+    "year": 2001,
+    "pack": "disco_funk",
+    "query": "Jamiroquai Little L",
+    "spotifyUri": "spotify:track:7hhclvecTpNxNNRCk7NUoc",
+    "popularity": 85
+  },
+  {
+    "id": "sp-2XVQdI3m0giGxNrwUhV3yP",
+    "title": "Funkytown",
+    "artist": "Lipps Inc.",
+    "year": 1979,
+    "pack": "disco_funk",
+    "query": "Lipps Inc. Funkytown",
+    "spotifyUri": "spotify:track:2XVQdI3m0giGxNrwUhV3yP",
+    "popularity": 91
+  },
+  {
+    "id": "sp-5aVvVMwfFwu5JSoMFZojDE",
+    "title": "Designer Music",
+    "artist": "Lipps Inc.",
+    "year": 1992,
+    "pack": "disco_funk",
+    "query": "Lipps Inc. Designer Music",
+    "spotifyUri": "spotify:track:5aVvVMwfFwu5JSoMFZojDE",
+    "popularity": 85
+  },
+  {
+    "id": "sp-5uuJruktM9fMdN9Va0DUMl",
+    "title": "Play That Funky Music",
+    "artist": "Wild Cherry",
+    "year": 1976,
+    "pack": "disco_funk",
+    "query": "Wild Cherry Play That Funky Music",
+    "spotifyUri": "spotify:track:5uuJruktM9fMdN9Va0DUMl",
+    "popularity": 90
+  },
+  {
+    "id": "sp-1c2bGBMxSj0vFJmyzARFjW",
+    "title": "Wild Cherry",
+    "artist": "Király Viktor",
+    "year": 2026,
+    "pack": "disco_funk",
+    "query": "Király Viktor Wild Cherry",
+    "spotifyUri": "spotify:track:1c2bGBMxSj0vFJmyzARFjW",
+    "popularity": 87
+  },
+  {
+    "id": "sp-5jUA1njy3h6ynHLvPdEVHt",
+    "title": "Disco Inferno",
+    "artist": "The Trammps",
+    "year": 1976,
+    "pack": "disco_funk",
+    "query": "The Trammps Disco Inferno",
+    "spotifyUri": "spotify:track:5jUA1njy3h6ynHLvPdEVHt",
+    "popularity": 90
+  },
+  {
+    "id": "sp-30qGwfY1Vuc4Xbdswn3cjF",
+    "title": "Rubber Band",
+    "artist": "The Trammps",
+    "year": 1975,
+    "pack": "disco_funk",
+    "query": "The Trammps Rubber Band",
+    "spotifyUri": "spotify:track:30qGwfY1Vuc4Xbdswn3cjF",
+    "popularity": 84
+  },
+  {
+    "id": "sp-1JQ6Xm1JrvHfvAqhl5pwaA",
+    "title": "Easy",
+    "artist": "Commodores",
+    "year": 1977,
+    "pack": "disco_funk",
+    "query": "Commodores Easy",
+    "spotifyUri": "spotify:track:1JQ6Xm1JrvHfvAqhl5pwaA",
+    "popularity": 90
+  },
+  {
+    "id": "sp-23IK8TF2MSiLnuEjaYPfVV",
+    "title": "Nightshift",
+    "artist": "Commodores",
+    "year": 1985,
+    "pack": "disco_funk",
+    "query": "Commodores Nightshift",
+    "spotifyUri": "spotify:track:23IK8TF2MSiLnuEjaYPfVV",
+    "popularity": 87
+  },
+  {
+    "id": "sp-3rKYiySCDMUKTw5kGVVhaa",
+    "title": "Marvin Gaye (feat. Meghan Trainor)",
+    "artist": "Charlie Puth",
+    "year": 2015,
+    "pack": "disco_funk",
+    "query": "Charlie Puth Marvin Gaye (feat. Meghan Trainor)",
+    "spotifyUri": "spotify:track:3rKYiySCDMUKTw5kGVVhaa",
+    "popularity": 89
+  },
+  {
+    "id": "sp-7tqhbajSfrz2F7E1Z75ASX",
+    "title": "Ain't No Mountain High Enough",
+    "artist": "Marvin Gaye",
+    "year": 1967,
+    "pack": "disco_funk",
+    "query": "Marvin Gaye Ain't No Mountain High Enough",
+    "spotifyUri": "spotify:track:7tqhbajSfrz2F7E1Z75ASX",
+    "popularity": 86
+  },
+  {
+    "id": "sp-5LxvwujISqiB8vpRYv887S",
+    "title": "I Want You Back",
+    "artist": "The Jackson 5",
+    "year": 1969,
+    "pack": "disco_funk",
+    "query": "The Jackson 5 I Want You Back",
+    "spotifyUri": "spotify:track:5LxvwujISqiB8vpRYv887S",
+    "popularity": 89
+  },
+  {
+    "id": "sp-6cZrsaNb4Zo9E5KHk7gcz5",
+    "title": "Who's Lovin' You",
+    "artist": "The Jackson 5",
+    "year": 1969,
+    "pack": "disco_funk",
+    "query": "The Jackson 5 Who's Lovin' You",
+    "spotifyUri": "spotify:track:6cZrsaNb4Zo9E5KHk7gcz5",
+    "popularity": 86
+  },
+  {
+    "id": "sp-5WJU527RQNyMLuKecjsL8V",
+    "title": "Maggot Brain",
+    "artist": "Funkadelic",
+    "year": 1971,
+    "pack": "disco_funk",
+    "query": "Funkadelic Maggot Brain",
+    "spotifyUri": "spotify:track:5WJU527RQNyMLuKecjsL8V",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2KD8aFAUQU5Ee5p8vk8vG6",
+    "title": "(Not Just) Knee Deep - Original",
+    "artist": "Funkadelic",
+    "year": 1978,
+    "pack": "disco_funk",
+    "query": "Funkadelic (Not Just) Knee Deep - Original",
+    "spotifyUri": "spotify:track:2KD8aFAUQU5Ee5p8vk8vG6",
+    "popularity": 86
+  },
+  {
+    "id": "sp-2olWbpoUPRlQ7Pa20aI6fR",
+    "title": "Parliament",
+    "artist": "Ennuiq",
+    "year": 2026,
+    "pack": "disco_funk",
+    "query": "Ennuiq Parliament",
+    "spotifyUri": "spotify:track:2olWbpoUPRlQ7Pa20aI6fR",
+    "popularity": 88
+  },
+  {
+    "id": "sp-1v1PV2wERHiMPesMWX0qmO",
+    "title": "Flash Light",
+    "artist": "Parliament",
+    "year": 1977,
+    "pack": "disco_funk",
+    "query": "Parliament Flash Light",
+    "spotifyUri": "spotify:track:1v1PV2wERHiMPesMWX0qmO",
+    "popularity": 85
+  },
+  {
+    "id": "sp-3NfxSdJnVdon1axzloJgba",
+    "title": "I Say a Little Prayer",
+    "artist": "Aretha Franklin",
+    "year": 1968,
+    "pack": "rnb_soul",
+    "query": "Aretha Franklin I Say a Little Prayer",
+    "spotifyUri": "spotify:track:3NfxSdJnVdon1axzloJgba",
+    "popularity": 96
+  },
+  {
+    "id": "sp-7s25THrKz86DM225dOYwnr",
+    "title": "Respect",
+    "artist": "Aretha Franklin",
+    "year": 1967,
+    "pack": "rnb_soul",
+    "query": "Aretha Franklin Respect",
+    "spotifyUri": "spotify:track:7s25THrKz86DM225dOYwnr",
+    "popularity": 93
+  },
+  {
+    "id": "sp-3zBhihYUHBmGd2bcQIobrF",
+    "title": "(Sittin' On) the Dock of the Bay - Mono",
+    "artist": "Otis Redding",
+    "year": 1968,
+    "pack": "rnb_soul",
+    "query": "Otis Redding (Sittin' On) the Dock of the Bay - Mono",
+    "spotifyUri": "spotify:track:3zBhihYUHBmGd2bcQIobrF",
+    "popularity": 96
+  },
+  {
+    "id": "sp-4skknrc3sJqaPTtUr2cwFq",
+    "title": "These Arms of Mine",
+    "artist": "Otis Redding",
+    "year": 1964,
+    "pack": "rnb_soul",
+    "query": "Otis Redding These Arms of Mine",
+    "spotifyUri": "spotify:track:4skknrc3sJqaPTtUr2cwFq",
+    "popularity": 93
+  },
+  {
+    "id": "sp-6e6Kxot9nHyZ4I8GgmGKII",
+    "title": "Nothing Can Change This Love",
+    "artist": "Sam Cooke",
+    "year": 1963,
+    "pack": "rnb_soul",
+    "query": "Sam Cooke Nothing Can Change This Love",
+    "spotifyUri": "spotify:track:6e6Kxot9nHyZ4I8GgmGKII",
+    "popularity": 96
+  },
+  {
+    "id": "sp-0YfOnJWqmAKaUvEL1QcNop",
+    "title": "A Change Is Gonna Come",
+    "artist": "Sam Cooke",
+    "year": 1964,
+    "pack": "rnb_soul",
+    "query": "Sam Cooke A Change Is Gonna Come",
+    "spotifyUri": "spotify:track:0YfOnJWqmAKaUvEL1QcNop",
+    "popularity": 93
+  },
+  {
+    "id": "sp-49fzPkBb3aOUWYRKaTWVhm",
+    "title": "Hit the Road Jack",
+    "artist": "Ray Charles",
+    "year": 2012,
+    "pack": "rnb_soul",
+    "query": "Ray Charles Hit the Road Jack",
+    "spotifyUri": "spotify:track:49fzPkBb3aOUWYRKaTWVhm",
+    "popularity": 95
+  },
+  {
+    "id": "sp-2xar08Fq5xra2KKZs5Bw9j",
+    "title": "I've Got a Woman",
+    "artist": "Ray Charles",
+    "year": 1957,
+    "pack": "rnb_soul",
+    "query": "Ray Charles I've Got a Woman",
+    "spotifyUri": "spotify:track:2xar08Fq5xra2KKZs5Bw9j",
+    "popularity": 92
+  },
+  {
+    "id": "sp-63xdwScd1Ai1GigAwQxE8y",
+    "title": "Let's Stay Together",
+    "artist": "Al Green",
+    "year": 1972,
+    "pack": "rnb_soul",
+    "query": "Al Green Let's Stay Together",
+    "spotifyUri": "spotify:track:63xdwScd1Ai1GigAwQxE8y",
+    "popularity": 95
+  },
+  {
+    "id": "sp-6lUXneXZ9jc3HSMHgd8oqh",
+    "title": "How Can You Mend a Broken Heart",
+    "artist": "Al Green",
+    "year": 1972,
+    "pack": "rnb_soul",
+    "query": "Al Green How Can You Mend a Broken Heart",
+    "spotifyUri": "spotify:track:6lUXneXZ9jc3HSMHgd8oqh",
+    "popularity": 92
+  },
+  {
+    "id": "sp-5fdNHVZHbWB1AaXk4RBGVD",
+    "title": "Just the Two of Us",
+    "artist": "Grover Washington, Jr.",
+    "year": 1980,
+    "pack": "rnb_soul",
+    "query": "Grover Washington, Jr. Just the Two of Us",
+    "spotifyUri": "spotify:track:5fdNHVZHbWB1AaXk4RBGVD",
+    "popularity": 95
+  },
+  {
+    "id": "sp-1k1Bqnv2R0uJXQN4u6LKYt",
+    "title": "Ain't No Sunshine",
+    "artist": "Bill Withers",
+    "year": 1971,
+    "pack": "rnb_soul",
+    "query": "Bill Withers Ain't No Sunshine",
+    "spotifyUri": "spotify:track:1k1Bqnv2R0uJXQN4u6LKYt",
+    "popularity": 92
+  },
+  {
+    "id": "sp-6Rqn2GFlmvmV4w9Ala0I1e",
+    "title": "Feeling Good",
+    "artist": "Nina Simone",
+    "year": 1965,
+    "pack": "rnb_soul",
+    "query": "Nina Simone Feeling Good",
+    "spotifyUri": "spotify:track:6Rqn2GFlmvmV4w9Ala0I1e",
+    "popularity": 94
+  },
+  {
+    "id": "sp-5xRP5iyVdGglqlY4Vcjhkx",
+    "title": "Sinnerman",
+    "artist": "Nina Simone",
+    "year": 1965,
+    "pack": "rnb_soul",
+    "query": "Nina Simone Sinnerman",
+    "spotifyUri": "spotify:track:5xRP5iyVdGglqlY4Vcjhkx",
+    "popularity": 91
+  },
+  {
+    "id": "sp-4Hhv2vrOTy89HFRcjU3QOx",
+    "title": "At Last",
+    "artist": "Etta James",
+    "year": 1960,
+    "pack": "rnb_soul",
+    "query": "Etta James At Last",
+    "spotifyUri": "spotify:track:4Hhv2vrOTy89HFRcjU3QOx",
+    "popularity": 94
+  },
+  {
+    "id": "sp-1kPBT8S2wJFNAyBMnGVZgL",
+    "title": "I'd Rather Go Blind",
+    "artist": "Etta James",
+    "year": 1968,
+    "pack": "rnb_soul",
+    "query": "Etta James I'd Rather Go Blind",
+    "spotifyUri": "spotify:track:1kPBT8S2wJFNAyBMnGVZgL",
+    "popularity": 91
+  },
+  {
+    "id": "sp-30FURVTCpbKyykjSEQzGkH",
+    "title": "Back To Black",
+    "artist": "Amy Winehouse",
+    "year": 2006,
+    "pack": "rnb_soul",
+    "query": "Amy Winehouse Back To Black",
+    "spotifyUri": "spotify:track:30FURVTCpbKyykjSEQzGkH",
+    "popularity": 94
+  },
+  {
+    "id": "sp-1L5tZi0izXsi5Kk5OJf4W0",
+    "title": "Rehab",
+    "artist": "Amy Winehouse",
+    "year": 2006,
+    "pack": "rnb_soul",
+    "query": "Amy Winehouse Rehab",
+    "spotifyUri": "spotify:track:1L5tZi0izXsi5Kk5OJf4W0",
+    "popularity": 91
+  },
+  {
+    "id": "sp-3XVBdLihbNbxUwZosxcGuJ",
+    "title": "If I Ain't Got You",
+    "artist": "Alicia Keys",
+    "year": 2003,
+    "pack": "rnb_soul",
+    "query": "Alicia Keys If I Ain't Got You",
+    "spotifyUri": "spotify:track:3XVBdLihbNbxUwZosxcGuJ",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0KQx6HOpJueiSkztcS0r7D",
+    "title": "Fallin'",
+    "artist": "Alicia Keys",
+    "year": 2001,
+    "pack": "rnb_soul",
+    "query": "Alicia Keys Fallin'",
+    "spotifyUri": "spotify:track:0KQx6HOpJueiSkztcS0r7D",
+    "popularity": 87
+  },
+  {
+    "id": "sp-3U4isOIWM3VvDubwSI3y7a",
+    "title": "All of Me",
+    "artist": "John Legend",
+    "year": 2013,
+    "pack": "rnb_soul",
+    "query": "John Legend All of Me",
+    "spotifyUri": "spotify:track:3U4isOIWM3VvDubwSI3y7a",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0cWu20JAhNQuDZfGYHYwRJ",
+    "title": "Here It Is",
+    "artist": "John Legend",
+    "year": 2026,
+    "pack": "rnb_soul",
+    "query": "John Legend Here It Is",
+    "spotifyUri": "spotify:track:0cWu20JAhNQuDZfGYHYwRJ",
+    "popularity": 90
+  },
+  {
+    "id": "sp-4356Typ82hUiFAynbLYbPn",
+    "title": "DJ Got Us Fallin' In Love (feat. Pitbull)",
+    "artist": "USHER",
+    "year": 2010,
+    "pack": "rnb_soul",
+    "query": "USHER DJ Got Us Fallin' In Love (feat. Pitbull)",
+    "spotifyUri": "spotify:track:4356Typ82hUiFAynbLYbPn",
+    "popularity": 93
+  },
+  {
+    "id": "sp-5rb9QrpfcKFHM1EUbSIurX",
+    "title": "Yeah! (feat. Lil Jon & Ludacris)",
+    "artist": "USHER",
+    "year": 2004,
+    "pack": "rnb_soul",
+    "query": "USHER Yeah! (feat. Lil Jon & Ludacris)",
+    "spotifyUri": "spotify:track:5rb9QrpfcKFHM1EUbSIurX",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0GX5oOKtU0nnx5OkhenW2i",
+    "title": "Closer",
+    "artist": "Ne-Yo",
+    "year": 2008,
+    "pack": "rnb_soul",
+    "query": "Ne-Yo Closer",
+    "spotifyUri": "spotify:track:0GX5oOKtU0nnx5OkhenW2i",
+    "popularity": 92
+  },
+  {
+    "id": "sp-6brl7bwOHmGFkNw3MBqssT",
+    "title": "So Sick",
+    "artist": "Ne-Yo",
+    "year": 2006,
+    "pack": "rnb_soul",
+    "query": "Ne-Yo So Sick",
+    "spotifyUri": "spotify:track:6brl7bwOHmGFkNw3MBqssT",
+    "popularity": 89
+  },
+  {
+    "id": "sp-1MFPffey46xE0e2PQLSAup",
+    "title": "TLC",
+    "artist": "Cruzzi",
+    "year": 2020,
+    "pack": "rnb_soul",
+    "query": "Cruzzi TLC",
+    "spotifyUri": "spotify:track:1MFPffey46xE0e2PQLSAup",
+    "popularity": 92
+  },
+  {
+    "id": "sp-1KGi9sZVMeszgZOWivFpxs",
+    "title": "No Scrubs",
+    "artist": "TLC",
+    "year": 1999,
+    "pack": "rnb_soul",
+    "query": "TLC No Scrubs",
+    "spotifyUri": "spotify:track:1KGi9sZVMeszgZOWivFpxs",
+    "popularity": 89
+  },
+  {
+    "id": "sp-7H6ev70Weq6DdpZyyTmUXk",
+    "title": "Say My Name",
+    "artist": "Destiny's Child",
+    "year": 1999,
+    "pack": "rnb_soul",
+    "query": "Destiny's Child Say My Name",
+    "spotifyUri": "spotify:track:7H6ev70Weq6DdpZyyTmUXk",
+    "popularity": 92
+  },
+  {
+    "id": "sp-2Mpj1Ul5OFPyyP4wB62Rvi",
+    "title": "Survivor",
+    "artist": "Destiny's Child",
+    "year": 2001,
+    "pack": "rnb_soul",
+    "query": "Destiny's Child Survivor",
+    "spotifyUri": "spotify:track:2Mpj1Ul5OFPyyP4wB62Rvi",
+    "popularity": 89
+  },
+  {
+    "id": "sp-0Q0IVlqMV64kNLlwjPj0Hl",
+    "title": "Killing Me Softly With His Song",
+    "artist": "Fugees",
+    "year": 1996,
+    "pack": "rnb_soul",
+    "query": "Fugees Killing Me Softly With His Song",
+    "spotifyUri": "spotify:track:0Q0IVlqMV64kNLlwjPj0Hl",
+    "popularity": 91
+  },
+  {
+    "id": "sp-0uEp9E98JB5awlA084uaIg",
+    "title": "Doo Wop (That Thing)",
+    "artist": "Ms. Lauryn Hill",
+    "year": 1998,
+    "pack": "rnb_soul",
+    "query": "Ms. Lauryn Hill Doo Wop (That Thing)",
+    "spotifyUri": "spotify:track:0uEp9E98JB5awlA084uaIg",
+    "popularity": 88
+  },
+  {
+    "id": "sp-0bYg9bo50gSsH3LtXe2SQn",
+    "title": "All I Want for Christmas Is You",
+    "artist": "Mariah Carey",
+    "year": 1994,
+    "pack": "rnb_soul",
+    "query": "Mariah Carey All I Want for Christmas Is You",
+    "spotifyUri": "spotify:track:0bYg9bo50gSsH3LtXe2SQn",
+    "popularity": 91
+  },
+  {
+    "id": "sp-5EGPf0nqO7vEIwsOX6Er98",
+    "title": "Obsessed",
+    "artist": "Mariah Carey",
+    "year": 2009,
+    "pack": "rnb_soul",
+    "query": "Mariah Carey Obsessed",
+    "spotifyUri": "spotify:track:5EGPf0nqO7vEIwsOX6Er98",
+    "popularity": 85
+  },
+  {
+    "id": "sp-65krtHkaYLPr0mEbjL61UP",
+    "title": "Kiss of Life",
+    "artist": "Sade",
+    "year": 1994,
+    "pack": "rnb_soul",
+    "query": "Sade Kiss of Life",
+    "spotifyUri": "spotify:track:65krtHkaYLPr0mEbjL61UP",
+    "popularity": 88
+  },
+  {
+    "id": "sp-4PEGwWH4tL6H7dGl4uVSPg",
+    "title": "Like a Tattoo",
+    "artist": "Sade",
+    "year": 1992,
+    "pack": "rnb_soul",
+    "query": "Sade Like a Tattoo",
+    "spotifyUri": "spotify:track:4PEGwWH4tL6H7dGl4uVSPg",
+    "popularity": 85
+  },
+  {
+    "id": "sp-6HPLeKiNm92RbykX2BDTUB",
+    "title": "Stuck On You",
+    "artist": "Lionel Richie",
+    "year": 1983,
+    "pack": "rnb_soul",
+    "query": "Lionel Richie Stuck On You",
+    "spotifyUri": "spotify:track:6HPLeKiNm92RbykX2BDTUB",
+    "popularity": 87
+  },
+  {
+    "id": "sp-6HMvJcdw6qLsyV1b5x29sa",
+    "title": "Hello",
+    "artist": "Lionel Richie",
+    "year": 1983,
+    "pack": "rnb_soul",
+    "query": "Lionel Richie Hello",
+    "spotifyUri": "spotify:track:6HMvJcdw6qLsyV1b5x29sa",
+    "popularity": 84
+  },
+  {
+    "id": "sp-3xKsf9qdS1CyvXSMEid6g8",
+    "title": "Pink + White",
+    "artist": "Frank Ocean",
+    "year": 2016,
+    "pack": "rnb_soul",
+    "query": "Frank Ocean Pink + White",
+    "spotifyUri": "spotify:track:3xKsf9qdS1CyvXSMEid6g8",
+    "popularity": 90
+  },
+  {
+    "id": "sp-7DfFc7a6Rwfi3YQMRbDMau",
+    "title": "Thinkin Bout You",
+    "artist": "Frank Ocean",
+    "year": 2012,
+    "pack": "rnb_soul",
+    "query": "Frank Ocean Thinkin Bout You",
+    "spotifyUri": "spotify:track:7DfFc7a6Rwfi3YQMRbDMau",
+    "popularity": 87
+  },
+  {
+    "id": "sp-4HCOHRCSQelz2GPX8iTamO",
+    "title": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+    "artist": "Justice",
+    "year": 2026,
+    "pack": "rnb_soul",
+    "query": "Justice Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+    "spotifyUri": "spotify:track:4HCOHRCSQelz2GPX8iTamO",
+    "popularity": 90
+  },
+  {
+    "id": "sp-4iZ4pt7kvcaH6Yo8UoZ4s2",
+    "title": "Snooze",
+    "artist": "SZA",
+    "year": 2022,
+    "pack": "rnb_soul",
+    "query": "SZA Snooze",
+    "spotifyUri": "spotify:track:4iZ4pt7kvcaH6Yo8UoZ4s2",
+    "popularity": 84
+  },
+  {
+    "id": "sp-745H5CctFr12Mo7cqa1BMH",
+    "title": "My Girl",
+    "artist": "The Temptations",
+    "year": 1965,
+    "pack": "rnb_soul",
+    "query": "The Temptations My Girl",
+    "spotifyUri": "spotify:track:745H5CctFr12Mo7cqa1BMH",
+    "popularity": 89
+  },
+  {
+    "id": "sp-7iMDtQVTT4gxlX12SHkzdq",
+    "title": "Treat Her Like A Lady",
+    "artist": "The Temptations",
+    "year": 1984,
+    "pack": "rnb_soul",
+    "query": "The Temptations Treat Her Like A Lady",
+    "spotifyUri": "spotify:track:7iMDtQVTT4gxlX12SHkzdq",
+    "popularity": 80
+  },
+  {
+    "id": "sp-6Pkj4nv5K53i64cLVgkVyY",
+    "title": "Reach Out I'll Be There",
+    "artist": "Four Tops",
+    "year": 1967,
+    "pack": "rnb_soul",
+    "query": "Four Tops Reach Out I'll Be There",
+    "spotifyUri": "spotify:track:6Pkj4nv5K53i64cLVgkVyY",
+    "popularity": 89
+  },
+  {
+    "id": "sp-6b6IMqP565TbtFFZg9iFf3",
+    "title": "I Can't Help Myself (Sugar Pie, Honey Bunch)",
+    "artist": "Four Tops",
+    "year": 1965,
+    "pack": "rnb_soul",
+    "query": "Four Tops I Can't Help Myself (Sugar Pie, Honey Bunch)",
+    "spotifyUri": "spotify:track:6b6IMqP565TbtFFZg9iFf3",
+    "popularity": 86
+  },
+  {
+    "id": "sp-4XsH9zBWPOCdXoH9ZDdS8r",
+    "title": "Superfly",
+    "artist": "Curtis Mayfield",
+    "year": 1972,
+    "pack": "rnb_soul",
+    "query": "Curtis Mayfield Superfly",
+    "spotifyUri": "spotify:track:4XsH9zBWPOCdXoH9ZDdS8r",
+    "popularity": 86
+  },
+  {
+    "id": "sp-2cK7SJ2O3CqDRHeixvFKgh",
+    "title": "Move On Up",
+    "artist": "Curtis Mayfield",
+    "year": 2020,
+    "pack": "rnb_soul",
+    "query": "Curtis Mayfield Move On Up",
+    "spotifyUri": "spotify:track:2cK7SJ2O3CqDRHeixvFKgh",
+    "popularity": 80
+  },
+  {
+    "id": "sp-3nFJbZCHP4d9vduKjJLdBL",
+    "title": "Never Too Much",
+    "artist": "Luther Vandross",
+    "year": 1981,
+    "pack": "rnb_soul",
+    "query": "Luther Vandross Never Too Much",
+    "spotifyUri": "spotify:track:3nFJbZCHP4d9vduKjJLdBL",
+    "popularity": 88
+  },
+  {
+    "id": "sp-6D4vhXwVrO2OCgZvqEjsuA",
+    "title": "Endless Love (with Mariah Carey)",
+    "artist": "Luther Vandross",
+    "year": 1994,
+    "pack": "rnb_soul",
+    "query": "Luther Vandross Endless Love (with Mariah Carey)",
+    "spotifyUri": "spotify:track:6D4vhXwVrO2OCgZvqEjsuA",
+    "popularity": 85
+  },
+  {
+    "id": "sp-4K8yiIFLmDABCiSNRqqkP1",
+    "title": "Duel of the Fates",
+    "artist": "John Williams",
+    "year": 1999,
+    "pack": "bandas_sonoras",
+    "query": "John Williams Duel of the Fates",
+    "spotifyUri": "spotify:track:4K8yiIFLmDABCiSNRqqkP1",
+    "popularity": 96
+  },
+  {
+    "id": "sp-1xLL0IOmaa0fqKoaDgAncG",
+    "title": "Interstellar (Original Score)",
+    "artist": "Imperial Orchestra",
+    "year": 2022,
+    "pack": "bandas_sonoras",
+    "query": "Imperial Orchestra Interstellar (Original Score)",
+    "spotifyUri": "spotify:track:1xLL0IOmaa0fqKoaDgAncG",
+    "popularity": 96
+  },
+  {
+    "id": "sp-3r2fhVslpEJOmmHujRwcfL",
+    "title": "One Day - From \"Pirates of the Caribbean: At World's End\"/Score",
+    "artist": "Hans Zimmer",
+    "year": 2007,
+    "pack": "bandas_sonoras",
+    "query": "Hans Zimmer One Day - From \"Pirates of the Caribbean: At World's End\"/Score",
+    "spotifyUri": "spotify:track:3r2fhVslpEJOmmHujRwcfL",
+    "popularity": 96
+  },
+  {
+    "id": "sp-4ypudCmFDkvLrj5DY6VJzj",
+    "title": "The Mission",
+    "artist": "Ennio Morricone",
+    "year": 1986,
+    "pack": "bandas_sonoras",
+    "query": "Ennio Morricone The Mission",
+    "spotifyUri": "spotify:track:4ypudCmFDkvLrj5DY6VJzj",
+    "popularity": 95
+  },
+  {
+    "id": "sp-5LFzj73ZwSep0377OQj4bp",
+    "title": "Circle of Life",
+    "artist": "Elton John",
+    "year": 1994,
+    "pack": "bandas_sonoras",
+    "query": "Elton John Circle of Life",
+    "spotifyUri": "spotify:track:5LFzj73ZwSep0377OQj4bp",
+    "popularity": 95
+  },
+  {
+    "id": "sp-33LC84JgLvK2KuW43MfaNq",
+    "title": "My Heart Will Go On - Love Theme from \"Titanic\"",
+    "artist": "Céline Dion",
+    "year": 1997,
+    "pack": "bandas_sonoras",
+    "query": "Céline Dion My Heart Will Go On - Love Theme from \"Titanic\"",
+    "spotifyUri": "spotify:track:33LC84JgLvK2KuW43MfaNq",
+    "popularity": 95
+  },
+  {
+    "id": "sp-2KH16WveTQWT6KOG9Rg6e2",
+    "title": "Eye of the Tiger",
+    "artist": "Survivor",
+    "year": 1982,
+    "pack": "bandas_sonoras",
+    "query": "Survivor Eye of the Tiger",
+    "spotifyUri": "spotify:track:2KH16WveTQWT6KOG9Rg6e2",
+    "popularity": 94
+  },
+  {
+    "id": "sp-3m0y8qLoznUYi73SUBP8GI",
+    "title": "Ghostbusters",
+    "artist": "Ray Parker Jr.",
+    "year": 1993,
+    "pack": "bandas_sonoras",
+    "query": "Ray Parker Jr. Ghostbusters",
+    "spotifyUri": "spotify:track:3m0y8qLoznUYi73SUBP8GI",
+    "popularity": 94
+  },
+  {
+    "id": "sp-34x6hEJgGAOQvmlMql5Ige",
+    "title": "Danger Zone - From \"Top Gun\" Original Soundtrack",
+    "artist": "Kenny Loggins",
+    "year": 1997,
+    "pack": "bandas_sonoras",
+    "query": "Kenny Loggins Danger Zone - From \"Top Gun\" Original Soundtrack",
+    "spotifyUri": "spotify:track:34x6hEJgGAOQvmlMql5Ige",
+    "popularity": 94
+  },
+  {
+    "id": "sp-2olVm1lHicpveMAo4AUDRB",
+    "title": "The Power Of Love",
+    "artist": "Huey Lewis & The News",
+    "year": 1985,
+    "pack": "bandas_sonoras",
+    "query": "Huey Lewis & The News The Power Of Love",
+    "spotifyUri": "spotify:track:2olVm1lHicpveMAo4AUDRB",
+    "popularity": 93
+  },
+  {
+    "id": "sp-6W7ztLBiRzBN46ZaPAcQ0F",
+    "title": "(I've Had) The Time Of My Life - From \"Dirty Dancing\" Soundtrack",
+    "artist": "Bill Medley",
+    "year": 1987,
+    "pack": "bandas_sonoras",
+    "query": "Bill Medley (I've Had) The Time Of My Life - From \"Dirty Dancing\" Soundtrack",
+    "spotifyUri": "spotify:track:6W7ztLBiRzBN46ZaPAcQ0F",
+    "popularity": 93
+  },
+  {
+    "id": "sp-3cfOd4CMv2snFaKAnMdnvK",
+    "title": "All Star",
+    "artist": "Smash Mouth",
+    "year": 1999,
+    "pack": "bandas_sonoras",
+    "query": "Smash Mouth All Star",
+    "spotifyUri": "spotify:track:3cfOd4CMv2snFaKAnMdnvK",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0l0CvurVUrr2w3Jj1hOVFc",
+    "title": "NO",
+    "artist": "Meghan Trainor",
+    "year": 2017,
+    "pack": "bandas_sonoras",
+    "query": "Meghan Trainor NO",
+    "spotifyUri": "spotify:track:0l0CvurVUrr2w3Jj1hOVFc",
+    "popularity": 86
+  },
+  {
+    "id": "sp-60nZcImufyMA1MKQY3dcCH",
+    "title": "Happy - From \"Despicable Me 2\"",
+    "artist": "Pharrell Williams",
+    "year": 2014,
+    "pack": "bandas_sonoras",
+    "query": "Pharrell Williams Happy - From \"Despicable Me 2\"",
+    "spotifyUri": "spotify:track:60nZcImufyMA1MKQY3dcCH",
+    "popularity": 92
+  },
+  {
+    "id": "sp-2VxeLyX666F8uXCJ0dZF8B",
+    "title": "Shallow",
+    "artist": "Lady Gaga",
+    "year": 2018,
+    "pack": "bandas_sonoras",
+    "query": "Lady Gaga Shallow",
+    "spotifyUri": "spotify:track:2VxeLyX666F8uXCJ0dZF8B",
+    "popularity": 92
+  },
+  {
+    "id": "sp-52xJxFP6TqMuO4Yt0eOkMz",
+    "title": "We Don't Talk About Bruno",
+    "artist": "Carolina Gaitán - La Gaita",
+    "year": 2021,
+    "pack": "bandas_sonoras",
+    "query": "Carolina Gaitán - La Gaita We Don't Talk About Bruno",
+    "spotifyUri": "spotify:track:52xJxFP6TqMuO4Yt0eOkMz",
+    "popularity": 91
+  },
+  {
+    "id": "sp-6GxhckZeqoWNF9n9XS91HS",
+    "title": "Chariots Of Fire",
+    "artist": "Vangelis",
+    "year": 1981,
+    "pack": "bandas_sonoras",
+    "query": "Vangelis Chariots Of Fire",
+    "spotifyUri": "spotify:track:6GxhckZeqoWNF9n9XS91HS",
+    "popularity": 91
+  },
+  {
+    "id": "sp-15MJ5NThPjj6xhPcts8MiY",
+    "title": "Take My Breath Away - Love Theme from \"Top Gun\"",
+    "artist": "Berlin",
+    "year": 1986,
+    "pack": "bandas_sonoras",
+    "query": "Berlin Take My Breath Away - Love Theme from \"Top Gun\"",
+    "spotifyUri": "spotify:track:15MJ5NThPjj6xhPcts8MiY",
+    "popularity": 91
+  },
+  {
+    "id": "sp-5Y8Rj0s6wuM5DlQdllYiWl",
+    "title": "Don't You (Forget About Me)",
+    "artist": "Simple Minds",
+    "year": 2025,
+    "pack": "bandas_sonoras",
+    "query": "Simple Minds Don't You (Forget About Me)",
+    "spotifyUri": "spotify:track:5Y8Rj0s6wuM5DlQdllYiWl",
+    "popularity": 90
+  },
+  {
+    "id": "sp-4Y8vb1uy9IjM2V1hqvrAid",
+    "title": "You'll Be In My Heart",
+    "artist": "Phil Collins",
+    "year": 1999,
+    "pack": "bandas_sonoras",
+    "query": "Phil Collins You'll Be In My Heart",
+    "spotifyUri": "spotify:track:4Y8vb1uy9IjM2V1hqvrAid",
+    "popularity": 90
+  },
+  {
+    "id": "sp-2stkLJ0JNcXkIRDNF3ld6c",
+    "title": "You've Got a Friend in Me",
+    "artist": "Randy Newman",
+    "year": 1995,
+    "pack": "bandas_sonoras",
+    "query": "Randy Newman You've Got a Friend in Me",
+    "spotifyUri": "spotify:track:2stkLJ0JNcXkIRDNF3ld6c",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0juPSJLFnLFim7BK6VzTes",
+    "title": "The Pink Panther Theme - From \"The Pink Panther\"",
+    "artist": "Henry Mancini",
+    "year": 1963,
+    "pack": "bandas_sonoras",
+    "query": "Henry Mancini The Pink Panther Theme - From \"The Pink Panther\"",
+    "spotifyUri": "spotify:track:0juPSJLFnLFim7BK6VzTes",
+    "popularity": 89
+  },
+  {
+    "id": "sp-0VlxbRzdOyA56BviBK9vkc",
+    "title": "Mission: Impossible",
+    "artist": "Lalo Schifrin",
+    "year": 1967,
+    "pack": "bandas_sonoras",
+    "query": "Lalo Schifrin Mission: Impossible",
+    "spotifyUri": "spotify:track:0VlxbRzdOyA56BviBK9vkc",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2kgqupahrJpYB4r1poTXEY",
+    "title": "Axel F",
+    "artist": "Harold Faltermeyer",
+    "year": 1988,
+    "pack": "bandas_sonoras",
+    "query": "Harold Faltermeyer Axel F",
+    "spotifyUri": "spotify:track:2kgqupahrJpYB4r1poTXEY",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2Ii4Yw4phq3dYpcrH15BSQ",
+    "title": "Cuarteto Sessions #3",
+    "artist": "Q' Lokura",
+    "year": 2023,
+    "pack": "bandas_sonoras",
+    "query": "Q' Lokura Cuarteto Sessions #3",
+    "spotifyUri": "spotify:track:2Ii4Yw4phq3dYpcrH15BSQ",
+    "popularity": 79
+  },
+  {
+    "id": "sp-0rc1HCVoReqzzXF9jssqZk",
+    "title": "Special (feat. SZA)",
+    "artist": "Lizzo",
+    "year": 2023,
+    "pack": "bandas_sonoras",
+    "query": "Lizzo Special (feat. SZA)",
+    "spotifyUri": "spotify:track:0rc1HCVoReqzzXF9jssqZk",
+    "popularity": 82
+  },
+  {
+    "id": "sp-1slthWjsnxzavQXRRKv36q",
+    "title": "Stand Tall (feat. Madison Reyes, Charlie Gillespie, Owen Patrick Joyner & Jeremy Shada)",
+    "artist": "Julie and the Phantoms Cast",
+    "year": 2020,
+    "pack": "bandas_sonoras",
+    "query": "Julie and the Phantoms Cast Stand Tall (feat. Madison Reyes, Charlie Gillespie, Owen Patrick Joyner & Jeremy Shada)",
+    "spotifyUri": "spotify:track:1slthWjsnxzavQXRRKv36q",
+    "popularity": 73
+  },
+  {
+    "id": "sp-6VObnIkLVruX4UVyxWhlqm",
+    "title": "Skyfall",
+    "artist": "Adele",
+    "year": 2012,
+    "pack": "bandas_sonoras",
+    "query": "Adele Skyfall",
+    "spotifyUri": "spotify:track:6VObnIkLVruX4UVyxWhlqm",
+    "popularity": 87
+  },
+  {
+    "id": "sp-73SpzrcaHk0RQPFP73vqVR",
+    "title": "No Time To Die",
+    "artist": "Billie Eilish",
+    "year": 2020,
+    "pack": "bandas_sonoras",
+    "query": "Billie Eilish No Time To Die",
+    "spotifyUri": "spotify:track:73SpzrcaHk0RQPFP73vqVR",
+    "popularity": 87
+  },
+  {
+    "id": "sp-5Z01UMMf7V1o0MzF86s6WJ",
+    "title": "Lose Yourself",
+    "artist": "Eminem",
+    "year": 2004,
+    "pack": "bandas_sonoras",
+    "query": "Eminem Lose Yourself",
+    "spotifyUri": "spotify:track:5Z01UMMf7V1o0MzF86s6WJ",
+    "popularity": 87
+  },
+  {
+    "id": "sp-2JzZzZUQj3Qff7wapcbKjc",
+    "title": "See You Again (feat. Charlie Puth)",
+    "artist": "Wiz Khalifa",
+    "year": 2015,
+    "pack": "bandas_sonoras",
+    "query": "Wiz Khalifa See You Again (feat. Charlie Puth)",
+    "spotifyUri": "spotify:track:2JzZzZUQj3Qff7wapcbKjc",
+    "popularity": 86
+  },
+  {
+    "id": "sp-6JV2JOEocMgcZxYSZelKcc",
+    "title": "CAN'T STOP THE FEELING! (from DreamWorks Animation's \"TROLLS\")",
+    "artist": "Justin Timberlake",
+    "year": 2016,
+    "pack": "bandas_sonoras",
+    "query": "Justin Timberlake CAN'T STOP THE FEELING! (from DreamWorks Animation's \"TROLLS\")",
+    "spotifyUri": "spotify:track:6JV2JOEocMgcZxYSZelKcc",
+    "popularity": 86
+  },
+  {
+    "id": "sp-73WYnu7Jrw96yLC7eJgmvm",
+    "title": "Try Everything",
+    "artist": "Mikkel Storleer Eriksen",
+    "year": 2016,
+    "pack": "bandas_sonoras",
+    "query": "Mikkel Storleer Eriksen Try Everything",
+    "spotifyUri": "spotify:track:73WYnu7Jrw96yLC7eJgmvm",
+    "popularity": 86
+  },
+  {
+    "id": "sp-3pCgIUkmRHKydu9HE03QKY",
+    "title": "Remember Me (Dúo)",
+    "artist": "Miguel",
+    "year": 2017,
+    "pack": "bandas_sonoras",
+    "query": "Miguel Remember Me (Dúo)",
+    "spotifyUri": "spotify:track:3pCgIUkmRHKydu9HE03QKY",
+    "popularity": 86
+  },
+  {
+    "id": "sp-3KzemxaWSSiYtnzOokd0Rs",
+    "title": "How Far I'll Go",
+    "artist": "Auli'i Cravalho",
+    "year": 2016,
+    "pack": "bandas_sonoras",
+    "query": "Auli'i Cravalho How Far I'll Go",
+    "spotifyUri": "spotify:track:3KzemxaWSSiYtnzOokd0Rs",
+    "popularity": 86
+  },
+  {
+    "id": "sp-4tS8xQfyPGc7f4lJ1JP6BX",
+    "title": "A Whole New World (Aladdin's Theme)",
+    "artist": "Peabo Bryson",
+    "year": 1992,
+    "pack": "bandas_sonoras",
+    "query": "Peabo Bryson A Whole New World (Aladdin's Theme)",
+    "spotifyUri": "spotify:track:4tS8xQfyPGc7f4lJ1JP6BX",
+    "popularity": 86
+  },
+  {
+    "id": "sp-2rJFFUEl1LURkV0b0OARXx",
+    "title": "Beauty and the Beast",
+    "artist": "Angela Lansbury",
+    "year": 1991,
+    "pack": "bandas_sonoras",
+    "query": "Angela Lansbury Beauty and the Beast",
+    "spotifyUri": "spotify:track:2rJFFUEl1LURkV0b0OARXx",
+    "popularity": 86
+  },
+  {
+    "id": "sp-4qqfI5oNO53a6W7nWfutKH",
+    "title": "Under the Sea",
+    "artist": "Samuel E. Wright",
+    "year": 1997,
+    "pack": "bandas_sonoras",
+    "query": "Samuel E. Wright Under the Sea",
+    "spotifyUri": "spotify:track:4qqfI5oNO53a6W7nWfutKH",
+    "popularity": 86
+  },
+  {
+    "id": "sp-6zW80jVqLtgSF1yCtGHiiD",
+    "title": "The Shire",
+    "artist": "Howard Shore",
+    "year": 2001,
+    "pack": "bandas_sonoras",
+    "query": "Howard Shore The Shire",
+    "spotifyUri": "spotify:track:6zW80jVqLtgSF1yCtGHiiD",
+    "popularity": 86
+  },
+  {
+    "id": "sp-2kgJYQKyQ1CK5GWcCUGwwh",
+    "title": "Game Of Thrones",
+    "artist": "Ramin Djawadi",
+    "year": 2011,
+    "pack": "bandas_sonoras",
+    "query": "Ramin Djawadi Game Of Thrones",
+    "spotifyUri": "spotify:track:2kgJYQKyQ1CK5GWcCUGwwh",
+    "popularity": 86
+  },
+  {
+    "id": "sp-1ipM6x72sFUJvNkmZxedl2",
+    "title": "Theme - From \"The Simpsons\"",
+    "artist": "Danny Elfman",
+    "year": 2022,
+    "pack": "bandas_sonoras",
+    "query": "Danny Elfman Theme - From \"The Simpsons\"",
+    "spotifyUri": "spotify:track:1ipM6x72sFUJvNkmZxedl2",
+    "popularity": 86
+  },
+  {
+    "id": "sp-5SXsXjVJCWeJuf7FHvgBYR",
+    "title": "The Avengers",
+    "artist": "Alan Silvestri",
+    "year": 2012,
+    "pack": "bandas_sonoras",
+    "query": "Alan Silvestri The Avengers",
+    "spotifyUri": "spotify:track:5SXsXjVJCWeJuf7FHvgBYR",
+    "popularity": 86
+  },
+  {
+    "id": "sp-3gFQOMoUwlR6aUZj81gCzu",
+    "title": "One Summer Day",
+    "artist": "Joe Hisaishi",
+    "year": 2001,
+    "pack": "bandas_sonoras",
+    "query": "Joe Hisaishi One Summer Day",
+    "spotifyUri": "spotify:track:3gFQOMoUwlR6aUZj81gCzu",
+    "popularity": 86
+  },
+  {
+    "id": "sp-14rZjW3RioG7WesZhYESso",
+    "title": "Comptine d'un autre été, l'après-midi",
+    "artist": "Yann Tiersen",
+    "year": 2001,
+    "pack": "bandas_sonoras",
+    "query": "Yann Tiersen Comptine d'un autre été, l'après-midi",
+    "spotifyUri": "spotify:track:14rZjW3RioG7WesZhYESso",
+    "popularity": 86
+  },
+  {
+    "id": "sp-3WoSJF85H0qywD4qLp4HDd",
+    "title": "The Godfather Waltz (Main Title)",
+    "artist": "Nino Rota",
+    "year": 1972,
+    "pack": "bandas_sonoras",
+    "query": "Nino Rota The Godfather Waltz (Main Title)",
+    "spotifyUri": "spotify:track:3WoSJF85H0qywD4qLp4HDd",
+    "popularity": 86
+  },
+  {
+    "id": "sp-6FT83pFXKhDlXDsNJFAHWz",
+    "title": "You Never Can Tell",
+    "artist": "Chuck Berry",
+    "year": 1964,
+    "pack": "bandas_sonoras",
+    "query": "Chuck Berry You Never Can Tell",
+    "spotifyUri": "spotify:track:6FT83pFXKhDlXDsNJFAHWz",
+    "popularity": 86
+  },
+  {
+    "id": "sp-6wmb6Mi0XcPEALiyCGWi2N",
+    "title": "Misirlou",
+    "artist": "Dick Dale & His Del-Tones",
+    "year": 1958,
+    "pack": "bandas_sonoras",
+    "query": "Dick Dale & His Del-Tones Misirlou",
+    "spotifyUri": "spotify:track:6wmb6Mi0XcPEALiyCGWi2N",
+    "popularity": 86
+  },
+  {
+    "id": "sp-3Vby4nGmtbDo7HDJamOWkT",
+    "title": "Stuck In The Middle With You",
+    "artist": "Stealers Wheel",
+    "year": 1972,
+    "pack": "bandas_sonoras",
+    "query": "Stealers Wheel Stuck In The Middle With You",
+    "spotifyUri": "spotify:track:3Vby4nGmtbDo7HDJamOWkT",
+    "popularity": 86
+  },
+  {
+    "id": "sp-0iOZM63lendWRTTeKhZBSC",
+    "title": "Mrs. Robinson - From \"The Graduate\" Soundtrack",
+    "artist": "Simon & Garfunkel",
+    "year": 1968,
+    "pack": "bandas_sonoras",
+    "query": "Simon & Garfunkel Mrs. Robinson - From \"The Graduate\" Soundtrack",
+    "spotifyUri": "spotify:track:0iOZM63lendWRTTeKhZBSC",
+    "popularity": 86
+  },
+  {
+    "id": "sp-3k3QGyFyA5qrT5BLqeU1Ss",
+    "title": "Stayin' Alive",
+    "artist": "N-Trance",
+    "year": 1995,
+    "pack": "bandas_sonoras",
+    "query": "N-Trance Stayin' Alive",
+    "spotifyUri": "spotify:track:3k3QGyFyA5qrT5BLqeU1Ss",
+    "popularity": 80
+  },
+  {
+    "id": "sp-5XeFesFbtLpXzIVDNQP22n",
+    "title": "I Wanna Be Yours",
+    "artist": "Arctic Monkeys",
+    "year": 2013,
+    "pack": "indie_alternativo",
+    "query": "Arctic Monkeys I Wanna Be Yours",
+    "spotifyUri": "spotify:track:5XeFesFbtLpXzIVDNQP22n",
+    "popularity": 96
+  },
+  {
+    "id": "sp-5FVd6KXrgO9B3JPmC8OPst",
+    "title": "Do I Wanna Know?",
+    "artist": "Arctic Monkeys",
+    "year": 2013,
+    "pack": "indie_alternativo",
+    "query": "Arctic Monkeys Do I Wanna Know?",
+    "spotifyUri": "spotify:track:5FVd6KXrgO9B3JPmC8OPst",
+    "popularity": 93
+  },
+  {
+    "id": "sp-003vvx7Niy0yvhvHt4a68B",
+    "title": "Mr. Brightside",
+    "artist": "The Killers",
+    "year": 2004,
+    "pack": "indie_alternativo",
+    "query": "The Killers Mr. Brightside",
+    "spotifyUri": "spotify:track:003vvx7Niy0yvhvHt4a68B",
+    "popularity": 96
+  },
+  {
+    "id": "sp-26VTiqDBGDUvuqozb4ZEd4",
+    "title": "The Killers",
+    "artist": "Aitana",
+    "year": 2023,
+    "pack": "indie_alternativo",
+    "query": "Aitana The Killers",
+    "spotifyUri": "spotify:track:26VTiqDBGDUvuqozb4ZEd4",
+    "popularity": 93
+  },
+  {
+    "id": "sp-5ruzrDWcT0vuJIOMW7gMnW",
+    "title": "The Adults Are Talking",
+    "artist": "The Strokes",
+    "year": 2020,
+    "pack": "indie_alternativo",
+    "query": "The Strokes The Adults Are Talking",
+    "spotifyUri": "spotify:track:5ruzrDWcT0vuJIOMW7gMnW",
+    "popularity": 96
+  },
+  {
+    "id": "sp-7kzKAuUzOITUauHAhoMoxA",
+    "title": "Last Nite",
+    "artist": "The Strokes",
+    "year": 2001,
+    "pack": "indie_alternativo",
+    "query": "The Strokes Last Nite",
+    "spotifyUri": "spotify:track:7kzKAuUzOITUauHAhoMoxA",
+    "popularity": 93
+  },
+  {
+    "id": "sp-70LcF31zb1H0PyJoS1Sx1r",
+    "title": "Creep",
+    "artist": "Radiohead",
+    "year": 1993,
+    "pack": "indie_alternativo",
+    "query": "Radiohead Creep",
+    "spotifyUri": "spotify:track:70LcF31zb1H0PyJoS1Sx1r",
+    "popularity": 95
+  },
+  {
+    "id": "sp-2fuYa3Lx06QQJAm0MjztKr",
+    "title": "Let Down",
+    "artist": "Radiohead",
+    "year": 1997,
+    "pack": "indie_alternativo",
+    "query": "Radiohead Let Down",
+    "spotifyUri": "spotify:track:2fuYa3Lx06QQJAm0MjztKr",
+    "popularity": 92
+  },
+  {
+    "id": "sp-6WfxIJKmYRSpsBJv0tEAKX",
+    "title": "MUSEO",
+    "artist": "Rauw Alejandro",
+    "year": 2022,
+    "pack": "indie_alternativo",
+    "query": "Rauw Alejandro MUSEO",
+    "spotifyUri": "spotify:track:6WfxIJKmYRSpsBJv0tEAKX",
+    "popularity": 95
+  },
+  {
+    "id": "sp-4VqPOruhp5EdPBeR92t6lQ",
+    "title": "Uprising",
+    "artist": "Muse",
+    "year": 2009,
+    "pack": "indie_alternativo",
+    "query": "Muse Uprising",
+    "spotifyUri": "spotify:track:4VqPOruhp5EdPBeR92t6lQ",
+    "popularity": 92
+  },
+  {
+    "id": "sp-20I8RduZC2PWMWTDCZuuAN",
+    "title": "Take Me Out",
+    "artist": "Franz Ferdinand",
+    "year": 2004,
+    "pack": "indie_alternativo",
+    "query": "Franz Ferdinand Take Me Out",
+    "spotifyUri": "spotify:track:20I8RduZC2PWMWTDCZuuAN",
+    "popularity": 95
+  },
+  {
+    "id": "sp-6WrnSlcN0dzTO80mVVbBto",
+    "title": "Do You Want To",
+    "artist": "Franz Ferdinand",
+    "year": 2005,
+    "pack": "indie_alternativo",
+    "query": "Franz Ferdinand Do You Want To",
+    "spotifyUri": "spotify:track:6WrnSlcN0dzTO80mVVbBto",
+    "popularity": 92
+  },
+  {
+    "id": "sp-1F3pzdYyCJlnQoCM9gFzaU",
+    "title": "Dimensions",
+    "artist": "Arcade Fire",
+    "year": 2021,
+    "pack": "indie_alternativo",
+    "query": "Arcade Fire Dimensions",
+    "spotifyUri": "spotify:track:1F3pzdYyCJlnQoCM9gFzaU",
+    "popularity": 94
+  },
+  {
+    "id": "sp-6Hmj7SrLRbreLVfVS7mV1S",
+    "title": "Wake Up",
+    "artist": "Arcade Fire",
+    "year": 2004,
+    "pack": "indie_alternativo",
+    "query": "Arcade Fire Wake Up",
+    "spotifyUri": "spotify:track:6Hmj7SrLRbreLVfVS7mV1S",
+    "popularity": 91
+  },
+  {
+    "id": "sp-2DrGEaqoruCSn0FffWCf5O",
+    "title": "A-Punk",
+    "artist": "Vampire Weekend",
+    "year": 2008,
+    "pack": "indie_alternativo",
+    "query": "Vampire Weekend A-Punk",
+    "spotifyUri": "spotify:track:2DrGEaqoruCSn0FffWCf5O",
+    "popularity": 94
+  },
+  {
+    "id": "sp-1CZw0Lymzi2Lvy1XZ6rXh5",
+    "title": "Oxford Comma",
+    "artist": "Vampire Weekend",
+    "year": 2008,
+    "pack": "indie_alternativo",
+    "query": "Vampire Weekend Oxford Comma",
+    "spotifyUri": "spotify:track:1CZw0Lymzi2Lvy1XZ6rXh5",
+    "popularity": 91
+  },
+  {
+    "id": "sp-6K4t31amVTZDgR3sKmwUJJ",
+    "title": "The Less I Know The Better",
+    "artist": "Tame Impala",
+    "year": 2015,
+    "pack": "indie_alternativo",
+    "query": "Tame Impala The Less I Know The Better",
+    "spotifyUri": "spotify:track:6K4t31amVTZDgR3sKmwUJJ",
+    "popularity": 91
+  },
+  {
+    "id": "sp-3RmFPuTTAjSQ2pbEd2j9oA",
+    "title": "Loser",
+    "artist": "Tame Impala",
+    "year": 2025,
+    "pack": "indie_alternativo",
+    "query": "Tame Impala Loser",
+    "spotifyUri": "spotify:track:3RmFPuTTAjSQ2pbEd2j9oA",
+    "popularity": 88
+  },
+  {
+    "id": "sp-7w87IxuO7BDcJ3YUqCyMTT",
+    "title": "Pumped Up Kicks",
+    "artist": "Foster The People",
+    "year": 2011,
+    "pack": "indie_alternativo",
+    "query": "Foster The People Pumped Up Kicks",
+    "spotifyUri": "spotify:track:7w87IxuO7BDcJ3YUqCyMTT",
+    "popularity": 93
+  },
+  {
+    "id": "sp-4BdGO1CaObRD4La9l5Zanz",
+    "title": "Sit Next to Me",
+    "artist": "Foster The People",
+    "year": 2017,
+    "pack": "indie_alternativo",
+    "query": "Foster The People Sit Next to Me",
+    "spotifyUri": "spotify:track:4BdGO1CaObRD4La9l5Zanz",
+    "popularity": 87
+  },
+  {
+    "id": "sp-1jJci4qxiYcOHhQR247rEU",
+    "title": "Kids",
+    "artist": "MGMT",
+    "year": 2005,
+    "pack": "indie_alternativo",
+    "query": "MGMT Kids",
+    "spotifyUri": "spotify:track:1jJci4qxiYcOHhQR247rEU",
+    "popularity": 93
+  },
+  {
+    "id": "sp-4iG2gAwKXsOcijVaVXzRPW",
+    "title": "Time to Pretend",
+    "artist": "MGMT",
+    "year": 2007,
+    "pack": "indie_alternativo",
+    "query": "MGMT Time to Pretend",
+    "spotifyUri": "spotify:track:4iG2gAwKXsOcijVaVXzRPW",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0d28khcov6AiegSCpG5TuT",
+    "title": "Feel Good Inc.",
+    "artist": "Gorillaz",
+    "year": 2005,
+    "pack": "indie_alternativo",
+    "query": "Gorillaz Feel Good Inc.",
+    "spotifyUri": "spotify:track:0d28khcov6AiegSCpG5TuT",
+    "popularity": 93
+  },
+  {
+    "id": "sp-1RKUoGiLEbcXN4GY4spQDx",
+    "title": "Clint Eastwood",
+    "artist": "Gorillaz",
+    "year": 2001,
+    "pack": "indie_alternativo",
+    "query": "Gorillaz Clint Eastwood",
+    "spotifyUri": "spotify:track:1RKUoGiLEbcXN4GY4spQDx",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0KzAbK6nItSqNh8q70tb0K",
+    "title": "Where Is My Mind?",
+    "artist": "Pixies",
+    "year": 1997,
+    "pack": "indie_alternativo",
+    "query": "Pixies Where Is My Mind?",
+    "spotifyUri": "spotify:track:0KzAbK6nItSqNh8q70tb0K",
+    "popularity": 92
+  },
+  {
+    "id": "sp-4IvZLDtwBHmBmwgDIUbuwa",
+    "title": "Here Comes Your Man",
+    "artist": "Pixies",
+    "year": 1989,
+    "pack": "indie_alternativo",
+    "query": "Pixies Here Comes Your Man",
+    "spotifyUri": "spotify:track:4IvZLDtwBHmBmwgDIUbuwa",
+    "popularity": 86
+  },
+  {
+    "id": "sp-31AOj9sFz2gM0O3hMARRBx",
+    "title": "Losing My Religion",
+    "artist": "R.E.M.",
+    "year": 1991,
+    "pack": "indie_alternativo",
+    "query": "R.E.M. Losing My Religion",
+    "spotifyUri": "spotify:track:31AOj9sFz2gM0O3hMARRBx",
+    "popularity": 92
+  },
+  {
+    "id": "sp-6PypGyiu0Y2lCDBN1XZEnP",
+    "title": "Everybody Hurts",
+    "artist": "R.E.M.",
+    "year": 1992,
+    "pack": "indie_alternativo",
+    "query": "R.E.M. Everybody Hurts",
+    "spotifyUri": "spotify:track:6PypGyiu0Y2lCDBN1XZEnP",
+    "popularity": 89
+  },
+  {
+    "id": "sp-55pBIZO1cqoldeqpp5WR7H",
+    "title": "the cure",
+    "artist": "Olivia Rodrigo",
+    "year": 2026,
+    "pack": "indie_alternativo",
+    "query": "Olivia Rodrigo the cure",
+    "spotifyUri": "spotify:track:55pBIZO1cqoldeqpp5WR7H",
+    "popularity": 91
+  },
+  {
+    "id": "sp-1QFh8OH1e78dGd3VyJZCAC",
+    "title": "Boys Don't Cry",
+    "artist": "The Cure",
+    "year": 1979,
+    "pack": "indie_alternativo",
+    "query": "The Cure Boys Don't Cry",
+    "spotifyUri": "spotify:track:1QFh8OH1e78dGd3VyJZCAC",
+    "popularity": 88
+  },
+  {
+    "id": "sp-4bZEZhCq2kqUxnMacXVl5x",
+    "title": "Copenhague",
+    "artist": "Vetusta Morla",
+    "year": 2008,
+    "pack": "indie_alternativo",
+    "query": "Vetusta Morla Copenhague",
+    "spotifyUri": "spotify:track:4bZEZhCq2kqUxnMacXVl5x",
+    "popularity": 91
+  },
+  {
+    "id": "sp-0eVB5kmXBHSKgTYxgI77kq",
+    "title": "Los Días Raros",
+    "artist": "Vetusta Morla",
+    "year": 2011,
+    "pack": "indie_alternativo",
+    "query": "Vetusta Morla Los Días Raros",
+    "spotifyUri": "spotify:track:0eVB5kmXBHSKgTYxgI77kq",
+    "popularity": 88
+  },
+  {
+    "id": "sp-3aXwX5RF9xTlRolbbts5Ds",
+    "title": "La Mujer de Verde",
+    "artist": "IZAL",
+    "year": 2012,
+    "pack": "indie_alternativo",
+    "query": "IZAL La Mujer de Verde",
+    "spotifyUri": "spotify:track:3aXwX5RF9xTlRolbbts5Ds",
+    "popularity": 91
+  },
+  {
+    "id": "sp-5FrtmkTTf45HUlP9mwSAYZ",
+    "title": "Copacabana",
+    "artist": "IZAL",
+    "year": 2013,
+    "pack": "indie_alternativo",
+    "query": "IZAL Copacabana",
+    "spotifyUri": "spotify:track:5FrtmkTTf45HUlP9mwSAYZ",
+    "popularity": 88
+  },
+  {
+    "id": "sp-29tVNOmg85qDLh2wVnJxpv",
+    "title": "Allí donde solíamos gritar",
+    "artist": "Love of Lesbian",
+    "year": 2009,
+    "pack": "indie_alternativo",
+    "query": "Love of Lesbian Allí donde solíamos gritar",
+    "spotifyUri": "spotify:track:29tVNOmg85qDLh2wVnJxpv",
+    "popularity": 90
+  },
+  {
+    "id": "sp-1KhqSLS8YafrUCbjrn8WxZ",
+    "title": "Club de fans de John Boy",
+    "artist": "Love of Lesbian",
+    "year": 2009,
+    "pack": "indie_alternativo",
+    "query": "Love of Lesbian Club de fans de John Boy",
+    "spotifyUri": "spotify:track:1KhqSLS8YafrUCbjrn8WxZ",
+    "popularity": 87
+  },
+  {
+    "id": "sp-67DveIUUjToBiKJwMnFZiJ",
+    "title": "Emborracharme",
+    "artist": "Lori Meyers",
+    "year": 2013,
+    "pack": "indie_alternativo",
+    "query": "Lori Meyers Emborracharme",
+    "spotifyUri": "spotify:track:67DveIUUjToBiKJwMnFZiJ",
+    "popularity": 90
+  },
+  {
+    "id": "sp-0m0HaxmlOkzi0Yby75t2o7",
+    "title": "Mi Realidad",
+    "artist": "Lori Meyers",
+    "year": 2010,
+    "pack": "indie_alternativo",
+    "query": "Lori Meyers Mi Realidad",
+    "spotifyUri": "spotify:track:0m0HaxmlOkzi0Yby75t2o7",
+    "popularity": 87
+  },
+  {
+    "id": "sp-7ixB1UqUrV87IvACFJayXy",
+    "title": "Supersubmarina",
+    "artist": "Supersubmarina",
+    "year": 2010,
+    "pack": "indie_alternativo",
+    "query": "Supersubmarina Supersubmarina",
+    "spotifyUri": "spotify:track:7ixB1UqUrV87IvACFJayXy",
+    "popularity": 90
+  },
+  {
+    "id": "sp-7FpIZZ5VVM2g60CK6Ytw96",
+    "title": "Supersubmarina",
+    "artist": "Dani Fernández",
+    "year": 2022,
+    "pack": "indie_alternativo",
+    "query": "Dani Fernández Supersubmarina",
+    "spotifyUri": "spotify:track:7FpIZZ5VVM2g60CK6Ytw96",
+    "popularity": 87
+  },
+  {
+    "id": "sp-2y7b6A4hhl3ysYlU2kztGD",
+    "title": "El Bien",
+    "artist": "Viva Suecia",
+    "year": 2022,
+    "pack": "indie_alternativo",
+    "query": "Viva Suecia El Bien",
+    "spotifyUri": "spotify:track:2y7b6A4hhl3ysYlU2kztGD",
+    "popularity": 89
+  },
+  {
+    "id": "sp-23EYaP0VXowC6oT9DiY3QR",
+    "title": "No Hemos Aprendido Nada",
+    "artist": "Viva Suecia",
+    "year": 2022,
+    "pack": "indie_alternativo",
+    "query": "Viva Suecia No Hemos Aprendido Nada",
+    "spotifyUri": "spotify:track:23EYaP0VXowC6oT9DiY3QR",
+    "popularity": 83
+  },
+  {
+    "id": "sp-15zPjWfZ6eUFMaL4aD5Gp8",
+    "title": "Los Perros",
+    "artist": "Arde Bogotá",
+    "year": 2023,
+    "pack": "indie_alternativo",
+    "query": "Arde Bogotá Los Perros",
+    "spotifyUri": "spotify:track:15zPjWfZ6eUFMaL4aD5Gp8",
+    "popularity": 89
+  },
+  {
+    "id": "sp-0txzIz1WcoAn6m07xypcD5",
+    "title": "La Salvación",
+    "artist": "Arde Bogotá",
+    "year": 2023,
+    "pack": "indie_alternativo",
+    "query": "Arde Bogotá La Salvación",
+    "spotifyUri": "spotify:track:0txzIz1WcoAn6m07xypcD5",
+    "popularity": 86
+  },
+  {
+    "id": "sp-1C49L9pmetI5A9MQE6osVn",
+    "title": "Doce meses (El año del maravilloso desastre)",
+    "artist": "Shinova",
+    "year": 2016,
+    "pack": "indie_alternativo",
+    "query": "Shinova Doce meses (El año del maravilloso desastre)",
+    "spotifyUri": "spotify:track:1C49L9pmetI5A9MQE6osVn",
+    "popularity": 89
+  },
+  {
+    "id": "sp-6E4Z9YuZz9VA7NxXxshXQx",
+    "title": "Te debo una canción",
+    "artist": "Shinova",
+    "year": 2021,
+    "pack": "indie_alternativo",
+    "query": "Shinova Te debo una canción",
+    "spotifyUri": "spotify:track:6E4Z9YuZz9VA7NxXxshXQx",
+    "popularity": 86
+  },
+  {
+    "id": "sp-456WNXWhDwYOSf5SpTuqxd",
+    "title": "Dog Days Are Over",
+    "artist": "Florence + The Machine",
+    "year": 2009,
+    "pack": "indie_alternativo",
+    "query": "Florence + The Machine Dog Days Are Over",
+    "spotifyUri": "spotify:track:456WNXWhDwYOSf5SpTuqxd",
+    "popularity": 88
+  },
+  {
+    "id": "sp-71iSmEeF0qRVyULABxP75P",
+    "title": "Shake It Out",
+    "artist": "Florence + The Machine",
+    "year": 2011,
+    "pack": "indie_alternativo",
+    "query": "Florence + The Machine Shake It Out",
+    "spotifyUri": "spotify:track:71iSmEeF0qRVyULABxP75P",
+    "popularity": 85
+  },
+  {
+    "id": "sp-3GfOAdcoc3X5GPiiXmpBjK",
+    "title": "Song 2",
+    "artist": "Blur",
+    "year": 2005,
+    "pack": "indie_alternativo",
+    "query": "Blur Song 2",
+    "spotifyUri": "spotify:track:3GfOAdcoc3X5GPiiXmpBjK",
+    "popularity": 88
+  },
+  {
+    "id": "sp-0n4bITAu0Y0nigrz3MFJMb",
+    "title": "Blurred Lines",
+    "artist": "Robin Thicke",
+    "year": 2013,
+    "pack": "indie_alternativo",
+    "query": "Robin Thicke Blurred Lines",
+    "spotifyUri": "spotify:track:0n4bITAu0Y0nigrz3MFJMb",
+    "popularity": 85
+  },
+  {
+    "id": "sp-1eT2CjXwFXNx6oY5ydvzKU",
+    "title": "Hey Jude",
+    "artist": "The Beatles",
+    "year": 2006,
+    "pack": "clasicos_60_70",
+    "query": "The Beatles Hey Jude",
+    "spotifyUri": "spotify:track:1eT2CjXwFXNx6oY5ydvzKU",
+    "popularity": 90
+  },
+  {
+    "id": "sp-1tdltVUBkiBCW1C3yB4zyD",
+    "title": "Yellow Submarine",
+    "artist": "The Beatles",
+    "year": 1999,
+    "pack": "clasicos_60_70",
+    "query": "The Beatles Yellow Submarine",
+    "spotifyUri": "spotify:track:1tdltVUBkiBCW1C3yB4zyD",
+    "popularity": 78
+  },
+  {
+    "id": "sp-44AyOl4qVkzS48vBsbNXaC",
+    "title": "Can't Help Falling in Love",
+    "artist": "Elvis Presley",
+    "year": 1961,
+    "pack": "clasicos_60_70",
+    "query": "Elvis Presley Can't Help Falling in Love",
+    "spotifyUri": "spotify:track:44AyOl4qVkzS48vBsbNXaC",
+    "popularity": 96
+  },
+  {
+    "id": "sp-7zMUCLm1TN9o9JlLISztxO",
+    "title": "Burning Love",
+    "artist": "Elvis Presley",
+    "year": 1973,
+    "pack": "clasicos_60_70",
+    "query": "Elvis Presley Burning Love",
+    "spotifyUri": "spotify:track:7zMUCLm1TN9o9JlLISztxO",
+    "popularity": 93
+  },
+  {
+    "id": "sp-2EPr9Wx7e1cpGEbNAtuN7x",
+    "title": "Surfin' U.S.A.",
+    "artist": "The Beach Boys",
+    "year": 2012,
+    "pack": "clasicos_60_70",
+    "query": "The Beach Boys Surfin' U.S.A.",
+    "spotifyUri": "spotify:track:2EPr9Wx7e1cpGEbNAtuN7x",
+    "popularity": 96
+  },
+  {
+    "id": "sp-37U0SOW7pv9n2NyNmlrMRt",
+    "title": "California Dreamin'",
+    "artist": "The Beach Boys",
+    "year": 2013,
+    "pack": "clasicos_60_70",
+    "query": "The Beach Boys California Dreamin'",
+    "spotifyUri": "spotify:track:37U0SOW7pv9n2NyNmlrMRt",
+    "popularity": 90
+  },
+  {
+    "id": "sp-6HSXNV0b4M4cLJ7ljgVVeh",
+    "title": "Knockin' On Heaven's Door",
+    "artist": "Bob Dylan",
+    "year": 1973,
+    "pack": "clasicos_60_70",
+    "query": "Bob Dylan Knockin' On Heaven's Door",
+    "spotifyUri": "spotify:track:6HSXNV0b4M4cLJ7ljgVVeh",
+    "popularity": 95
+  },
+  {
+    "id": "sp-18GiV1BaXzPVYpp9rmOg0E",
+    "title": "Blowin' in the Wind",
+    "artist": "Bob Dylan",
+    "year": 1963,
+    "pack": "clasicos_60_70",
+    "query": "Bob Dylan Blowin' in the Wind",
+    "spotifyUri": "spotify:track:18GiV1BaXzPVYpp9rmOg0E",
+    "popularity": 92
+  },
+  {
+    "id": "sp-2LawezPeJhN4AWuSB0GtAU",
+    "title": "Have You Ever Seen The Rain",
+    "artist": "Creedence Clearwater Revival",
+    "year": 1970,
+    "pack": "clasicos_60_70",
+    "query": "Creedence Clearwater Revival Have You Ever Seen The Rain",
+    "spotifyUri": "spotify:track:2LawezPeJhN4AWuSB0GtAU",
+    "popularity": 95
+  },
+  {
+    "id": "sp-4BP3uh0hFLFRb5cjsgLqDh",
+    "title": "Fortunate Son",
+    "artist": "Creedence Clearwater Revival",
+    "year": 1969,
+    "pack": "clasicos_60_70",
+    "query": "Creedence Clearwater Revival Fortunate Son",
+    "spotifyUri": "spotify:track:4BP3uh0hFLFRb5cjsgLqDh",
+    "popularity": 92
+  },
+  {
+    "id": "sp-1prZ0pr6XoRCxcrC3MCL0M",
+    "title": "Everywhere",
+    "artist": "Fleetwood Mac",
+    "year": 1988,
+    "pack": "clasicos_60_70",
+    "query": "Fleetwood Mac Everywhere",
+    "spotifyUri": "spotify:track:1prZ0pr6XoRCxcrC3MCL0M",
+    "popularity": 89
+  },
+  {
+    "id": "sp-08o75xMKmGrKny6GsXrNJW",
+    "title": "Little Lies",
+    "artist": "Fleetwood Mac",
+    "year": 1988,
+    "pack": "clasicos_60_70",
+    "query": "Fleetwood Mac Little Lies",
+    "spotifyUri": "spotify:track:08o75xMKmGrKny6GsXrNJW",
+    "popularity": 77
+  },
+  {
+    "id": "sp-1jDJFeK9x3OZboIAHsY9k2",
+    "title": "I'm Still Standing",
+    "artist": "Elton John",
+    "year": 1983,
+    "pack": "clasicos_60_70",
+    "query": "Elton John I'm Still Standing",
+    "spotifyUri": "spotify:track:1jDJFeK9x3OZboIAHsY9k2",
+    "popularity": 94
+  },
+  {
+    "id": "sp-0e3yhVeNaTfKIWQRw9U9sY",
+    "title": "Sacrifice",
+    "artist": "Elton John",
+    "year": 1989,
+    "pack": "clasicos_60_70",
+    "query": "Elton John Sacrifice",
+    "spotifyUri": "spotify:track:0e3yhVeNaTfKIWQRw9U9sY",
+    "popularity": 88
+  },
+  {
+    "id": "sp-2nrG5UtAcqXbYttu7MXP1p",
+    "title": "Under Pressure (feat. David Bowie)",
+    "artist": "Queen",
+    "year": 1982,
+    "pack": "clasicos_60_70",
+    "query": "Queen Under Pressure (feat. David Bowie)",
+    "spotifyUri": "spotify:track:2nrG5UtAcqXbYttu7MXP1p",
+    "popularity": 85
+  },
+  {
+    "id": "sp-0WkxEasbtL1Z6KKxerPDtG",
+    "title": "Heroes",
+    "artist": "David Bowie",
+    "year": 2026,
+    "pack": "clasicos_60_70",
+    "query": "David Bowie Heroes",
+    "spotifyUri": "spotify:track:0WkxEasbtL1Z6KKxerPDtG",
+    "popularity": 79
+  },
+  {
+    "id": "sp-3YfS47QufnLDFA71FUsgCM",
+    "title": "The Sound of Silence",
+    "artist": "Simon & Garfunkel",
+    "year": 2012,
+    "pack": "clasicos_60_70",
+    "query": "Simon & Garfunkel The Sound of Silence",
+    "spotifyUri": "spotify:track:3YfS47QufnLDFA71FUsgCM",
+    "popularity": 94
+  },
+  {
+    "id": "sp-6l8EbYRtQMgKOyc1gcDHF9",
+    "title": "Bridge Over Troubled Water",
+    "artist": "Simon & Garfunkel",
+    "year": 1970,
+    "pack": "clasicos_60_70",
+    "query": "Simon & Garfunkel Bridge Over Troubled Water",
+    "spotifyUri": "spotify:track:6l8EbYRtQMgKOyc1gcDHF9",
+    "popularity": 91
+  },
+  {
+    "id": "sp-5uvosCdMlFdTXhoazkTI5R",
+    "title": "Light My Fire",
+    "artist": "The Doors",
+    "year": 1967,
+    "pack": "clasicos_60_70",
+    "query": "The Doors Light My Fire",
+    "spotifyUri": "spotify:track:5uvosCdMlFdTXhoazkTI5R",
+    "popularity": 93
+  },
+  {
+    "id": "sp-14XWXWv5FoCbFzLksawpEe",
+    "title": "Riders on the Storm",
+    "artist": "The Doors",
+    "year": 1971,
+    "pack": "clasicos_60_70",
+    "query": "The Doors Riders on the Storm",
+    "spotifyUri": "spotify:track:14XWXWv5FoCbFzLksawpEe",
+    "popularity": 90
+  },
+  {
+    "id": "sp-2aoo2jlRnM3A0NyLQqMN2f",
+    "title": "All Along the Watchtower",
+    "artist": "Jimi Hendrix",
+    "year": 1968,
+    "pack": "clasicos_60_70",
+    "query": "Jimi Hendrix All Along the Watchtower",
+    "spotifyUri": "spotify:track:2aoo2jlRnM3A0NyLQqMN2f",
+    "popularity": 93
+  },
+  {
+    "id": "sp-0NWPxcsf5vdjdiFUI8NgkP",
+    "title": "Hey Joe",
+    "artist": "Jimi Hendrix",
+    "year": 1967,
+    "pack": "clasicos_60_70",
+    "query": "Jimi Hendrix Hey Joe",
+    "spotifyUri": "spotify:track:0NWPxcsf5vdjdiFUI8NgkP",
+    "popularity": 90
+  },
+  {
+    "id": "sp-3L60Vu9qmY6fg2QroRIxgi",
+    "title": "Cry Baby",
+    "artist": "Janis Joplin",
+    "year": 1971,
+    "pack": "clasicos_60_70",
+    "query": "Janis Joplin Cry Baby",
+    "spotifyUri": "spotify:track:3L60Vu9qmY6fg2QroRIxgi",
+    "popularity": 93
+  },
+  {
+    "id": "sp-1IqFh00G2kvvMm8pRMpehA",
+    "title": "Me and Bobby McGee",
+    "artist": "Janis Joplin",
+    "year": 1971,
+    "pack": "clasicos_60_70",
+    "query": "Janis Joplin Me and Bobby McGee",
+    "spotifyUri": "spotify:track:1IqFh00G2kvvMm8pRMpehA",
+    "popularity": 90
+  },
+  {
+    "id": "sp-1ZEOIhSn6BKErV59bIgn76",
+    "title": "California Dreamin'",
+    "artist": "The Mamas & The Papas",
+    "year": 2018,
+    "pack": "clasicos_60_70",
+    "query": "The Mamas & The Papas California Dreamin'",
+    "spotifyUri": "spotify:track:1ZEOIhSn6BKErV59bIgn76",
+    "popularity": 92
+  },
+  {
+    "id": "sp-27hhIs2fp6w06N5zx4Eaa5",
+    "title": "Dream A Little Dream Of Me",
+    "artist": "The Mamas & The Papas",
+    "year": 1968,
+    "pack": "clasicos_60_70",
+    "query": "The Mamas & The Papas Dream A Little Dream Of Me",
+    "spotifyUri": "spotify:track:27hhIs2fp6w06N5zx4Eaa5",
+    "popularity": 89
+  },
+  {
+    "id": "sp-6tZdL3Zp8JgrfDbsSeSV1S",
+    "title": "You Really Got Me",
+    "artist": "The Kinks",
+    "year": 1964,
+    "pack": "clasicos_60_70",
+    "query": "The Kinks You Really Got Me",
+    "spotifyUri": "spotify:track:6tZdL3Zp8JgrfDbsSeSV1S",
+    "popularity": 92
+  },
+  {
+    "id": "sp-1mfV2kv9RwFKVI8kEQlmOJ",
+    "title": "All Day and All of the Night",
+    "artist": "The Kinks",
+    "year": 1964,
+    "pack": "clasicos_60_70",
+    "query": "The Kinks All Day and All of the Night",
+    "spotifyUri": "spotify:track:1mfV2kv9RwFKVI8kEQlmOJ",
+    "popularity": 89
+  },
+  {
+    "id": "sp-3qiyyUfYe7CRYLucrPmulD",
+    "title": "Baba O'Riley",
+    "artist": "The Who",
+    "year": 1971,
+    "pack": "clasicos_60_70",
+    "query": "The Who Baba O'Riley",
+    "spotifyUri": "spotify:track:3qiyyUfYe7CRYLucrPmulD",
+    "popularity": 92
+  },
+  {
+    "id": "sp-0cKk8BKEi7zXbdrYdyqBP5",
+    "title": "Behind Blue Eyes",
+    "artist": "The Who",
+    "year": 1971,
+    "pack": "clasicos_60_70",
+    "query": "The Who Behind Blue Eyes",
+    "spotifyUri": "spotify:track:0cKk8BKEi7zXbdrYdyqBP5",
+    "popularity": 89
+  },
+  {
+    "id": "sp-2QfiRTz5Yc8DdShCxG1tB2",
+    "title": "Johnny B. Goode",
+    "artist": "Chuck Berry",
+    "year": 1959,
+    "pack": "clasicos_60_70",
+    "query": "Chuck Berry Johnny B. Goode",
+    "spotifyUri": "spotify:track:2QfiRTz5Yc8DdShCxG1tB2",
+    "popularity": 91
+  },
+  {
+    "id": "sp-2pnPe4pJtq7689i5ydzvJJ",
+    "title": "Run Rudolph Run",
+    "artist": "Chuck Berry",
+    "year": 1986,
+    "pack": "clasicos_60_70",
+    "query": "Chuck Berry Run Rudolph Run",
+    "spotifyUri": "spotify:track:2pnPe4pJtq7689i5ydzvJJ",
+    "popularity": 88
+  },
+  {
+    "id": "sp-0RteYQqW1AOq3JNL0yMWYt",
+    "title": "You Got It",
+    "artist": "Roy Orbison",
+    "year": 1989,
+    "pack": "clasicos_60_70",
+    "query": "Roy Orbison You Got It",
+    "spotifyUri": "spotify:track:0RteYQqW1AOq3JNL0yMWYt",
+    "popularity": 91
+  },
+  {
+    "id": "sp-52HAHV1j93s5B8GoTNI7DJ",
+    "title": "Oh, Pretty Woman",
+    "artist": "Roy Orbison",
+    "year": 1962,
+    "pack": "clasicos_60_70",
+    "query": "Roy Orbison Oh, Pretty Woman",
+    "spotifyUri": "spotify:track:52HAHV1j93s5B8GoTNI7DJ",
+    "popularity": 88
+  },
+  {
+    "id": "sp-6OzAkuRDmEpd52RF1g1WvU",
+    "title": "Stand By Me",
+    "artist": "Ben E. King",
+    "year": 1962,
+    "pack": "clasicos_60_70",
+    "query": "Ben E. King Stand By Me",
+    "spotifyUri": "spotify:track:6OzAkuRDmEpd52RF1g1WvU",
+    "popularity": 91
+  },
+  {
+    "id": "sp-09PCAeQqR8JUnyFi61kPqd",
+    "title": "Don't Play That Song (You Lied)",
+    "artist": "Ben E. King",
+    "year": 1962,
+    "pack": "clasicos_60_70",
+    "query": "Ben E. King Don't Play That Song (You Lied)",
+    "spotifyUri": "spotify:track:09PCAeQqR8JUnyFi61kPqd",
+    "popularity": 85
+  },
+  {
+    "id": "sp-5uES1C2NgkdrNHiCwf9jRr",
+    "title": "Baby Love",
+    "artist": "The Supremes",
+    "year": 1964,
+    "pack": "clasicos_60_70",
+    "query": "The Supremes Baby Love",
+    "spotifyUri": "spotify:track:5uES1C2NgkdrNHiCwf9jRr",
+    "popularity": 90
+  },
+  {
+    "id": "sp-1OppEieGNdItZbE14gLBEv",
+    "title": "You Can't Hurry Love",
+    "artist": "The Supremes",
+    "year": 1966,
+    "pack": "clasicos_60_70",
+    "query": "The Supremes You Can't Hurry Love",
+    "spotifyUri": "spotify:track:1OppEieGNdItZbE14gLBEv",
+    "popularity": 87
+  },
+  {
+    "id": "sp-5O4erNlJ74PIF6kGol1ZrC",
+    "title": "Could You Be Loved",
+    "artist": "Bob Marley & The Wailers",
+    "year": 1980,
+    "pack": "clasicos_60_70",
+    "query": "Bob Marley & The Wailers Could You Be Loved",
+    "spotifyUri": "spotify:track:5O4erNlJ74PIF6kGol1ZrC",
+    "popularity": 90
+  },
+  {
+    "id": "sp-6JRLFiX9NJSoRRKxowlBYr",
+    "title": "Is This Love",
+    "artist": "Bob Marley & The Wailers",
+    "year": 1978,
+    "pack": "clasicos_60_70",
+    "query": "Bob Marley & The Wailers Is This Love",
+    "spotifyUri": "spotify:track:6JRLFiX9NJSoRRKxowlBYr",
+    "popularity": 87
+  },
+  {
+    "id": "sp-1jYx1g0BXEqvr9bpZoDMS7",
+    "title": "Imagine",
+    "artist": "John Lennon Experience",
+    "year": 2020,
+    "pack": "clasicos_60_70",
+    "query": "John Lennon Experience Imagine",
+    "spotifyUri": "spotify:track:1jYx1g0BXEqvr9bpZoDMS7",
+    "popularity": 81
+  },
+  {
+    "id": "sp-5EWPGh7jbTNO2wakv8LjUI",
+    "title": "Free Bird",
+    "artist": "Lynyrd Skynyrd",
+    "year": 1973,
+    "pack": "clasicos_60_70",
+    "query": "Lynyrd Skynyrd Free Bird",
+    "spotifyUri": "spotify:track:5EWPGh7jbTNO2wakv8LjUI",
+    "popularity": 89
+  },
+  {
+    "id": "sp-1ju7EsSGvRybSNEsRvc7qY",
+    "title": "Simple Man",
+    "artist": "Lynyrd Skynyrd",
+    "year": 1973,
+    "pack": "clasicos_60_70",
+    "query": "Lynyrd Skynyrd Simple Man",
+    "spotifyUri": "spotify:track:1ju7EsSGvRybSNEsRvc7qY",
+    "popularity": 86
+  },
+  {
+    "id": "sp-2WoqgtWEBbbBKMDN6Becs7",
+    "title": "Corazon Espinado (feat. Mana)",
+    "artist": "Santana",
+    "year": 1999,
+    "pack": "clasicos_60_70",
+    "query": "Santana Corazon Espinado (feat. Mana)",
+    "spotifyUri": "spotify:track:2WoqgtWEBbbBKMDN6Becs7",
+    "popularity": 89
+  },
+  {
+    "id": "sp-3XKIUb7HzIF1Vu9usunMzc",
+    "title": "Maria Maria (feat. The Product G&B)",
+    "artist": "Santana",
+    "year": 1999,
+    "pack": "clasicos_60_70",
+    "query": "Santana Maria Maria (feat. The Product G&B)",
+    "spotifyUri": "spotify:track:3XKIUb7HzIF1Vu9usunMzc",
+    "popularity": 86
+  },
+  {
+    "id": "sp-70C4NyhjD5OZUMzvWZ3njJ",
+    "title": "Piano Man",
+    "artist": "Billy Joel",
+    "year": 1973,
+    "pack": "clasicos_60_70",
+    "query": "Billy Joel Piano Man",
+    "spotifyUri": "spotify:track:70C4NyhjD5OZUMzvWZ3njJ",
+    "popularity": 89
+  },
+  {
+    "id": "sp-4U45aEWtQhrm8A5mxPaFZ7",
+    "title": "Vienna",
+    "artist": "Billy Joel",
+    "year": 1977,
+    "pack": "clasicos_60_70",
+    "query": "Billy Joel Vienna",
+    "spotifyUri": "spotify:track:4U45aEWtQhrm8A5mxPaFZ7",
+    "popularity": 86
+  },
+  {
+    "id": "sp-476V2d6iA2tWXgQboKmTtA",
+    "title": "Father And Son",
+    "artist": "Yusuf / Cat Stevens",
+    "year": 1970,
+    "pack": "clasicos_60_70",
+    "query": "Yusuf / Cat Stevens Father And Son",
+    "spotifyUri": "spotify:track:476V2d6iA2tWXgQboKmTtA",
+    "popularity": 88
+  },
+  {
+    "id": "sp-7mjSHL2Eb0kAwiKbvNNyD9",
+    "title": "Wild World",
+    "artist": "Yusuf / Cat Stevens",
+    "year": 1970,
+    "pack": "clasicos_60_70",
+    "query": "Yusuf / Cat Stevens Wild World",
+    "spotifyUri": "spotify:track:7mjSHL2Eb0kAwiKbvNNyD9",
+    "popularity": 85
+  },
+  {
+    "id": "sp-62AuGbAkt8Ox2IrFFb8GKV",
+    "title": "Sweet Caroline",
+    "artist": "Neil Diamond",
+    "year": 1969,
+    "pack": "clasicos_60_70",
+    "query": "Neil Diamond Sweet Caroline",
+    "spotifyUri": "spotify:track:62AuGbAkt8Ox2IrFFb8GKV",
+    "popularity": 88
+  }
+]

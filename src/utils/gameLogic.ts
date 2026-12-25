@@ -1,10 +1,11 @@
-import { SONGS } from '../data/songs';
+import { POPULARITY_THRESHOLDS, SONGS } from '../data/songs';
 import type {
   AudioProvider,
   GameState,
   LobbyPlayer,
   PackId,
   Player,
+  PopularityFilter,
   PublicRoomState,
   Song,
   TimelineCard,
@@ -24,40 +25,55 @@ export function shuffle<T>(items: T[]): T[] {
   return arr;
 }
 
-export function isInYearRange(song: Song, range: YearRange): boolean {
-  return song.year >= range.min && song.year <= range.max;
+export function matchesFilters(
+  song: Song,
+  range: YearRange,
+  popularityFilter: PopularityFilter = 'all'
+): boolean {
+  const minPop = POPULARITY_THRESHOLDS[popularityFilter] ?? 0;
+  return (
+    song.year >= range.min &&
+    song.year <= range.max &&
+    (song.popularity ?? 75) >= minPop
+  );
 }
 
-export function countSongsInRange(packId: PackId, range: YearRange): {
-  inPack: number;
-  total: number;
-} {
-  const inRange = SONGS.filter((s) => isInYearRange(s, range));
+export function countSongsForPack(
+  packId: PackId,
+  range: YearRange,
+  popularityFilter: PopularityFilter = 'all'
+): { inPack: number; total: number } {
+  const matching = SONGS.filter((s) => matchesFilters(s, range, popularityFilter));
+  const inPack =
+    packId === 'all'
+      ? matching.length
+      : matching.filter((s) => s.pack === packId).length;
   return {
-    inPack: inRange.filter((s) => s.pack === packId).length,
-    total: inRange.length,
+    inPack,
+    total: matching.length,
   };
 }
 
 export function drawNextSong(
   packId: PackId,
   usedSongIds: string[],
-  yearRange: YearRange = DEFAULT_YEAR_RANGE
+  yearRange: YearRange = DEFAULT_YEAR_RANGE,
+  popularityFilter: PopularityFilter = 'all'
 ): Song | null {
   const used = new Set(usedSongIds);
-  const packPool = SONGS.filter(
-    (s) => s.pack === packId && !used.has(s.id) && isInYearRange(s, yearRange)
+  const matching = SONGS.filter(
+    (s) => !used.has(s.id) && matchesFilters(s, yearRange, popularityFilter)
   );
+
+  const packPool =
+    packId === 'all' ? matching : matching.filter((s) => s.pack === packId);
 
   if (packPool.length > 0) {
     return packPool[Math.floor(Math.random() * packPool.length)];
   }
 
-  const fallbackPool = SONGS.filter(
-    (s) => !used.has(s.id) && isInYearRange(s, yearRange)
-  );
-  if (fallbackPool.length > 0) {
-    return fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
+  if (matching.length > 0) {
+    return matching[Math.floor(Math.random() * matching.length)];
   }
 
   return null;
@@ -85,14 +101,19 @@ export function createInitialGameState(
   goal: number,
   playerEntries: Array<string | LobbyPlayer>,
   audioProvider: AudioProvider = 'itunes',
-  yearRange: YearRange = DEFAULT_YEAR_RANGE
+  yearRange: YearRange = DEFAULT_YEAR_RANGE,
+  popularityFilter: PopularityFilter = 'all'
 ): GameState {
+  const matching = SONGS.filter((s) =>
+    matchesFilters(s, yearRange, popularityFilter)
+  );
   const packSongs = shuffle(
-    SONGS.filter((s) => s.pack === packId && isInYearRange(s, yearRange))
+    packId === 'all' ? matching : matching.filter((s) => s.pack === packId)
   );
-  const otherSongs = shuffle(
-    SONGS.filter((s) => s.pack !== packId && isInYearRange(s, yearRange))
-  );
+  const otherSongs =
+    packId === 'all'
+      ? []
+      : shuffle(matching.filter((s) => s.pack !== packId));
   const deck = [...packSongs, ...otherSongs];
 
   const usedSongIds: string[] = [];
@@ -124,6 +145,7 @@ export function createInitialGameState(
     phase: 'playing',
     audioProvider,
     packId,
+    popularityFilter,
     goal: Math.max(5, goal),
     yearRange,
     players,
@@ -179,6 +201,7 @@ export function loadGameState(): GameState | null {
     return {
       ...parsed,
       audioProvider: parsed.audioProvider ?? 'itunes',
+      popularityFilter: parsed.popularityFilter ?? 'all',
       yearRange: parsed.yearRange ?? DEFAULT_YEAR_RANGE,
       goal: typeof parsed.goal === 'number' && parsed.goal >= 5 ? parsed.goal : 10,
     };
