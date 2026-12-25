@@ -80,8 +80,12 @@ export interface GameState {
   goal: number;
   yearRange: YearRange;
   players: Player[];
+  startingPlayerIndex: number;
   currentPlayerIndex: number;
   starterPlayerName?: string;
+  finalRoundActive: boolean;
+  suddenDeathPlayerIds: string[] | null;
+  suddenDeathTurnIndex: number;
   usedSongIds: string[];
   currentSong: Song | null;
   selectedPosition: number | null;
@@ -97,8 +101,12 @@ export interface PublicRoomState {
   goal: number;
   yearRange: YearRange;
   players: Player[];
+  startingPlayerIndex: number;
   currentPlayerIndex: number;
   starterPlayerName?: string;
+  finalRoundActive: boolean;
+  suddenDeathPlayerIds: string[] | null;
+  suddenDeathTurnIndex: number;
   hasCurrentSong: boolean;
   currentSongKey: string | null;
   selectedPosition: number | null;

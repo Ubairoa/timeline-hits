@@ -198,10 +198,29 @@ export function ControllerScreen({
 
   // Playing view
   const myStealActive = roomState.stealAttempt?.playerId === playerId;
+  const canStealInCurrentMode =
+    !roomState.suddenDeathPlayerIds ||
+    roomState.suddenDeathPlayerIds.includes(playerId);
+  const suddenDeathNames = roomState.suddenDeathPlayerIds
+    ? roomState.players
+        .filter((p) => roomState.suddenDeathPlayerIds?.includes(p.id))
+        .map((p) => p.name)
+        .join(' vs ')
+    : null;
 
   return (
     <div className="min-h-dvh flex flex-col justify-between max-w-md sm:max-w-3xl mx-auto px-4 pt-4 pb-6">
       <header className="max-w-md mx-auto w-full space-y-3">
+        {suddenDeathNames ? (
+          <div className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-100 text-xs font-black text-center">
+            <Zap className="w-4 h-4 text-amber-300 fill-amber-300 shrink-0" />
+            <span>MUERTE SÚBITA · {suddenDeathNames}</span>
+          </div>
+        ) : roomState.finalRoundActive ? (
+          <div className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-100 text-xs font-black text-center">
+            <span>Ronda final · ¡Última oportunidad para empatar!</span>
+          </div>
+        ) : null}
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -324,7 +343,7 @@ export function ControllerScreen({
         ) : (
           <button
             type="button"
-            disabled={!me || me.tokens < 1}
+            disabled={!me || me.tokens < 1 || !canStealInCurrentMode}
             onClick={() => setShowSteal(true)}
             className={`w-full py-4 rounded-2xl font-black text-base border inline-flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-40 ${
               myStealActive
@@ -333,11 +352,13 @@ export function ControllerScreen({
             }`}
           >
             <Zap className="w-5 h-5" />
-            {myStealActive
-              ? '¡Robo activado! (toca para cambiar)'
-              : me && me.tokens >= 1
-                ? '¡Lo robo! (-1 ficha)'
-                : 'Sin fichas para robar'}
+            {!canStealInCurrentMode
+              ? 'Solo participan los empatados en Muerte súbita'
+              : myStealActive
+                ? '¡Robo activado! (toca para cambiar)'
+                : me && me.tokens >= 1
+                  ? '¡Lo robo! (-1 ficha)'
+                  : 'Sin fichas para robar'}
           </button>
         )}
       </footer>

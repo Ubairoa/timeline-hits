@@ -96,6 +96,55 @@ export function insertCardSorted(
   return [...timeline, card].sort((a, b) => a.song.year - b.song.year);
 }
 
+export function getOrderedTurnPlayers(
+  players: Player[],
+  startingPlayerIndex: number
+): Player[] {
+  if (players.length === 0) return [];
+  const start = ((startingPlayerIndex % players.length) + players.length) % players.length;
+  return [...players.slice(start), ...players.slice(0, start)];
+}
+
+export function isEndOfCurrentRound(state: {
+  players: Player[];
+  startingPlayerIndex: number;
+  currentPlayerIndex: number;
+  suddenDeathPlayerIds: string[] | null;
+  suddenDeathTurnIndex: number;
+}): boolean {
+  if (state.suddenDeathPlayerIds && state.suddenDeathPlayerIds.length > 0) {
+    return state.suddenDeathTurnIndex >= state.suddenDeathPlayerIds.length - 1;
+  }
+  if (state.players.length === 0) return true;
+  return (state.currentPlayerIndex + 1) % state.players.length === state.startingPlayerIndex;
+}
+
+export function evaluateRoundResult(
+  players: Player[],
+  goal: number,
+  startingPlayerIndex: number,
+  suddenDeathPlayerIds: string[] | null
+): { winnerId: string | null; tiedIds: string[] } {
+  const ordered = getOrderedTurnPlayers(players, startingPlayerIndex);
+  const contenders =
+    suddenDeathPlayerIds && suddenDeathPlayerIds.length > 0
+      ? ordered.filter((p) => suddenDeathPlayerIds.includes(p.id))
+      : ordered.filter((p) => p.timeline.length >= goal);
+
+  if (contenders.length === 0) {
+    return { winnerId: null, tiedIds: [] };
+  }
+
+  const maxCards = Math.max(...contenders.map((p) => p.timeline.length));
+  const leaders = contenders.filter((p) => p.timeline.length === maxCards);
+
+  if (leaders.length === 1) {
+    return { winnerId: leaders[0].id, tiedIds: [] };
+  }
+
+  return { winnerId: null, tiedIds: leaders.map((p) => p.id) };
+}
+
 export function createInitialGameState(
   packId: PackId,
   goal: number,
@@ -149,8 +198,12 @@ export function createInitialGameState(
     goal: Math.max(5, goal),
     yearRange,
     players,
+    startingPlayerIndex: startingIndex,
     currentPlayerIndex: startingIndex,
     starterPlayerName: players[startingIndex]?.name,
+    finalRoundActive: false,
+    suddenDeathPlayerIds: null,
+    suddenDeathTurnIndex: 0,
     usedSongIds,
     currentSong: firstTurnSong,
     selectedPosition: null,
@@ -171,8 +224,12 @@ export function toPublicRoomState(
     goal: state.goal,
     yearRange: state.yearRange,
     players: state.players,
+    startingPlayerIndex: state.startingPlayerIndex,
     currentPlayerIndex: state.currentPlayerIndex,
     starterPlayerName: state.starterPlayerName,
+    finalRoundActive: state.finalRoundActive,
+    suddenDeathPlayerIds: state.suddenDeathPlayerIds,
+    suddenDeathTurnIndex: state.suddenDeathTurnIndex,
     hasCurrentSong: Boolean(state.currentSong),
     currentSongKey: state.currentSong ? state.currentSong.id : null,
     selectedPosition: state.selectedPosition,
@@ -204,6 +261,18 @@ export function loadGameState(): GameState | null {
       popularityFilter: parsed.popularityFilter ?? 'all',
       yearRange: parsed.yearRange ?? DEFAULT_YEAR_RANGE,
       goal: typeof parsed.goal === 'number' && parsed.goal >= 5 ? parsed.goal : 10,
+      startingPlayerIndex:
+        typeof parsed.startingPlayerIndex === 'number'
+          ? parsed.startingPlayerIndex
+          : 0,
+      finalRoundActive: Boolean(parsed.finalRoundActive),
+      suddenDeathPlayerIds: Array.isArray(parsed.suddenDeathPlayerIds)
+        ? parsed.suddenDeathPlayerIds
+        : null,
+      suddenDeathTurnIndex:
+        typeof parsed.suddenDeathTurnIndex === 'number'
+          ? parsed.suddenDeathTurnIndex
+          : 0,
     };
   } catch {
     return null;

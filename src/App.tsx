@@ -14,7 +14,9 @@ import {
   clearGameState,
   createInitialGameState,
   drawNextSong,
+  evaluateRoundResult,
   insertCardSorted,
+  isEndOfCurrentRound,
   isPlacementCorrect,
   loadGameState,
   saveGameState,
@@ -232,13 +234,26 @@ export function App() {
         return { ...player, tokens, timeline };
       });
 
-      const winner = updatedPlayers.find((p) => p.timeline.length >= prev.goal);
+      const reachedGoal = updatedPlayers.some((p) => p.timeline.length >= prev.goal);
+      const finalRoundActive = prev.finalRoundActive || reachedGoal;
+      const roundFinished = isEndOfCurrentRound(prev);
+
+      const roundEval =
+        roundFinished && (finalRoundActive || prev.suddenDeathPlayerIds)
+          ? evaluateRoundResult(
+              updatedPlayers,
+              prev.goal,
+              prev.startingPlayerIndex,
+              prev.suddenDeathPlayerIds
+            )
+          : { winnerId: null, tiedIds: [] };
 
       return {
         ...prev,
         phase: 'reveal',
         players: updatedPlayers,
-        winnerId: winner?.id ?? null,
+        finalRoundActive,
+        winnerId: roundEval.winnerId,
         lastOutcome: {
           song,
           artworkUrl: resolvedArtwork,
@@ -305,7 +320,15 @@ export function App() {
 
       if (action.type === 'player:steal') {
         const stealer = current.players.find((p) => p.id === action.playerId);
-        if (stealer && stealer.id !== activePlayer?.id && stealer.tokens >= 1) {
+        const allowedInSuddenDeath =
+          !current.suddenDeathPlayerIds ||
+          current.suddenDeathPlayerIds.includes(action.playerId);
+        if (
+          stealer &&
+          stealer.id !== activePlayer?.id &&
+          stealer.tokens >= 1 &&
+          allowedInSuddenDeath
+        ) {
           handleSetSteal({ playerId: action.playerId, position: action.position });
         }
         return;
@@ -497,7 +520,38 @@ export function App() {
         return { ...prev, phase: 'victory' };
       }
 
-      const nextPlayerIndex = (prev.currentPlayerIndex + 1) % prev.players.length;
+      const roundFinished = isEndOfCurrentRound(prev);
+      let nextPlayerIndex = (prev.currentPlayerIndex + 1) % prev.players.length;
+      let nextSuddenDeathIds = prev.suddenDeathPlayerIds;
+      let nextSuddenDeathTurnIndex = prev.suddenDeathTurnIndex;
+
+      if (roundFinished && (prev.finalRoundActive || prev.suddenDeathPlayerIds)) {
+        const { winnerId, tiedIds } = evaluateRoundResult(
+          prev.players,
+          prev.goal,
+          prev.startingPlayerIndex,
+          prev.suddenDeathPlayerIds
+        );
+
+        if (winnerId) {
+          return { ...prev, phase: 'victory', winnerId };
+        }
+
+        if (tiedIds.length >= 2) {
+          nextSuddenDeathIds = tiedIds;
+          nextSuddenDeathTurnIndex = 0;
+          const idx = prev.players.findIndex((p) => p.id === tiedIds[0]);
+          nextPlayerIndex = idx >= 0 ? idx : prev.startingPlayerIndex;
+        }
+      } else if (prev.suddenDeathPlayerIds && prev.suddenDeathPlayerIds.length > 0) {
+        nextSuddenDeathTurnIndex = prev.suddenDeathTurnIndex + 1;
+        const nextId = prev.suddenDeathPlayerIds[nextSuddenDeathTurnIndex];
+        const idx = prev.players.findIndex((p) => p.id === nextId);
+        if (idx >= 0) {
+          nextPlayerIndex = idx;
+        }
+      }
+
       const nextSong = drawNextSong(
         prev.packId,
         prev.usedSongIds,
@@ -510,6 +564,8 @@ export function App() {
         phase: 'playing',
         currentPlayerIndex: nextPlayerIndex,
         starterPlayerName: undefined,
+        suddenDeathPlayerIds: nextSuddenDeathIds,
+        suddenDeathTurnIndex: nextSuddenDeathTurnIndex,
         currentSong: nextSong,
         usedSongIds: nextSong
           ? [...prev.usedSongIds, nextSong.id]
@@ -610,11 +666,27 @@ export function App() {
   }
 
   if (state.phase === 'reveal' && state.lastOutcome) {
+    const roundFinished = isEndOfCurrentRound(state);
+    const pendingTie =
+      !state.winnerId &&
+      roundFinished &&
+      (state.finalRoundActive || Boolean(state.suddenDeathPlayerIds));
+    const nextLabel = state.winnerId
+      ? undefined
+      : pendingTie
+        ? 'Ir a Muerte súbita'
+        : state.suddenDeathPlayerIds
+          ? 'Siguiente turno (Muerte súbita)'
+          : state.finalRoundActive
+            ? 'Siguiente turno (Ronda final)'
+            : undefined;
+
     return (
       <RevealScreen
         outcome={state.lastOutcome}
         players={state.players}
         hasWinner={Boolean(state.winnerId)}
+        nextButtonLabel={nextLabel}
         onClaimBonusToken={handleClaimBonusToken}
         onNextTurn={handleNextTurn}
       />

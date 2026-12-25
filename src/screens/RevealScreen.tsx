@@ -15,6 +15,7 @@ interface RevealScreenProps {
   outcome: TurnOutcome;
   players: Player[];
   hasWinner: boolean;
+  nextButtonLabel?: string;
   onClaimBonusToken: () => void;
   onNextTurn: () => void;
 }
@@ -23,6 +24,7 @@ export function RevealScreen({
   outcome,
   players,
   hasWinner,
+  nextButtonLabel,
   onClaimBonusToken,
   onNextTurn,
 }: RevealScreenProps) {
@@ -191,7 +193,7 @@ export function RevealScreen({
             </>
           ) : (
             <>
-              Siguiente turno
+              {nextButtonLabel ?? 'Siguiente turno'}
               <ArrowRight className="w-5 h-5" />
             </>
           )}

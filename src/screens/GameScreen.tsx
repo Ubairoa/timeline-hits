@@ -270,9 +270,20 @@ export function GameScreen({
     ? Boolean(spotifyTrack && spotifyPlayer.isReady)
     : Boolean(itunesMedia?.previewUrl);
 
-  const eligibleStealers = state.players.filter(
-    (p) => p.id !== activePlayer.id && p.tokens >= 1
-  );
+  const eligibleStealers = state.players.filter((p) => {
+    if (p.id === activePlayer.id || p.tokens < 1) return false;
+    if (state.suddenDeathPlayerIds) {
+      return state.suddenDeathPlayerIds.includes(p.id);
+    }
+    return true;
+  });
+
+  const suddenDeathNames = state.suddenDeathPlayerIds
+    ? state.players
+        .filter((p) => state.suddenDeathPlayerIds?.includes(p.id))
+        .map((p) => p.name)
+        .join(' vs ')
+    : null;
 
   const stealerName = state.stealAttempt
     ? state.players.find((p) => p.id === state.stealAttempt?.playerId)?.name
@@ -314,6 +325,18 @@ export function GameScreen({
       )}
 
       <header className="max-w-md mx-auto w-full space-y-3">
+        {suddenDeathNames ? (
+          <div className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-100 text-xs font-black text-center">
+            <Zap className="w-4 h-4 text-amber-300 fill-amber-300 shrink-0" />
+            <span>MUERTE SÚBITA · {suddenDeathNames}</span>
+          </div>
+        ) : state.finalRoundActive ? (
+          <div className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-100 text-xs font-black text-center">
+            <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+            <span>Ronda final · ¡Última oportunidad para empatar!</span>
+          </div>
+        ) : null}
+
         <AnimatePresence>
           {showStarterBanner && state.starterPlayerName && (
             <motion.div
