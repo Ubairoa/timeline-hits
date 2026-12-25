@@ -1,0 +1,751 @@
+import { useState } from 'react';
+import {
+  AlertTriangle,
+  Calendar,
+  Check,
+  CheckCircle2,
+  Copy,
+  Disc3,
+  Film,
+  Gamepad2,
+  LogOut,
+  Minus,
+  Music,
+  Play,
+  Plus,
+  Radio,
+  Smartphone,
+  Sparkles,
+  Trash2,
+  Users,
+  Wifi,
+} from 'lucide-react';
+import { PACKS } from '../data/songs';
+import type { AudioProvider, LobbyPlayer, PackId, YearRange } from '../types';
+import type { SpotifyUserProfile } from '../services/spotify';
+import { countSongsInRange, DEFAULT_YEAR_RANGE } from '../utils/gameLogic';
+
+interface SetupScreenProps {
+  audioProvider: AudioProvider;
+  onChangeAudioProvider: (provider: AudioProvider) => void;
+  spotifyConfigured: boolean;
+  spotifyProfile: SpotifyUserProfile | null;
+  spotifyLoading: boolean;
+  spotifyError: string | null;
+  onConnectSpotify: () => void;
+  onDisconnectSpotify: () => void;
+  supabaseConfigured: boolean;
+  hostRoomCode: string | null;
+  lobbyPlayers: LobbyPlayer[];
+  onlineStatus: string | null;
+  onlineError: string | null;
+  onCreateOnlineRoom: () => void;
+  onCloseOnlineRoom: () => void;
+  onJoinOnlineRoom: (roomCode: string, playerName: string) => void;
+  onStartLocalGame: (
+    packId: PackId,
+    goal: number,
+    playerNames: string[],
+    audioProvider: AudioProvider,
+    yearRange: YearRange
+  ) => void;
+  onStartOnlineGame: (
+    packId: PackId,
+    goal: number,
+    audioProvider: AudioProvider,
+    yearRange: YearRange
+  ) => void;
+}
+
+const PACK_ICONS: Record<PackId, typeof Music> = {
+  'mix-familiar': Sparkles,
+  'pop-espanol': Music,
+  'bandas-sonoras': Film,
+};
+
+const PACK_STYLES: Record<PackId, { active: string; iconBg: string }> = {
+  'mix-familiar': {
+    active: 'border-amber-400 bg-amber-400/15 shadow-[0_0_24px_rgba(251,191,36,0.2)]',
+    iconBg: 'bg-amber-400/20 text-amber-300',
+  },
+  'pop-espanol': {
+    active: 'border-rose-400 bg-rose-500/15 shadow-[0_0_24px_rgba(251,113,133,0.2)]',
+    iconBg: 'bg-rose-500/20 text-rose-300',
+  },
+  'bandas-sonoras': {
+    active: 'border-emerald-400 bg-emerald-500/15 shadow-[0_0_24px_rgba(52,211,153,0.2)]',
+    iconBg: 'bg-emerald-500/20 text-emerald-300',
+  },
+};
+
+export function SetupScreen({
+  audioProvider,
+  onChangeAudioProvider,
+  spotifyConfigured,
+  spotifyProfile,
+  spotifyLoading,
+  spotifyError,
+  onConnectSpotify,
+  onDisconnectSpotify,
+  supabaseConfigured,
+  hostRoomCode,
+  lobbyPlayers,
+  onlineStatus,
+  onlineError,
+  onCreateOnlineRoom,
+  onCloseOnlineRoom,
+  onJoinOnlineRoom,
+  onStartLocalGame,
+  onStartOnlineGame,
+}: SetupScreenProps) {
+  const [modeTab, setModeTab] = useState<'local' | 'online'>(
+    hostRoomCode ? 'online' : 'local'
+  );
+  const [onlineRole, setOnlineRole] = useState<'host' | 'player'>('host');
+  const [joinCode, setJoinCode] = useState('');
+  const [joinName, setJoinName] = useState('');
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const [packId, setPackId] = useState<PackId>('mix-familiar');
+  const [goal, setGoal] = useState<number>(10);
+  const [yearMin, setYearMin] = useState<number>(DEFAULT_YEAR_RANGE.min);
+  const [yearMax, setYearMax] = useState<number>(DEFAULT_YEAR_RANGE.max);
+  const [players, setPlayers] = useState<string[]>(['Jugador 1', 'Jugador 2']);
+  const [newName, setNewName] = useState('');
+
+  const addPlayer = () => {
+    const trimmed = newName.trim();
+    if (!trimmed || players.length >= 8) return;
+    setPlayers((prev) => [...prev, trimmed]);
+    setNewName('');
+  };
+
+  const updatePlayerName = (index: number, value: string) => {
+    setPlayers((prev) => prev.map((name, i) => (i === index ? value : name)));
+  };
+
+  const removePlayer = (index: number) => {
+    if (players.length <= 2) return;
+    setPlayers((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const validLocalPlayers = players.map((p) => p.trim()).filter(Boolean);
+  const isOnlineHost = modeTab === 'online' && onlineRole === 'host';
+  const isOnlinePlayer = modeTab === 'online' && onlineRole === 'player';
+
+  const yearRangeValid = yearMin <= yearMax && yearMin >= 1950 && yearMax <= 2030;
+  const yearRange: YearRange = {
+    min: Math.min(yearMin, yearMax),
+    max: Math.max(yearMin, yearMax),
+  };
+
+  const songCounts = countSongsInRange(packId, yearRange);
+  const activePlayerCount = isOnlineHost
+    ? Math.max(2, lobbyPlayers.length)
+    : Math.max(2, validLocalPlayers.length);
+  const minSongsNeeded = activePlayerCount + 2;
+  const hasEnoughSongs = yearRangeValid && songCounts.total >= minSongsNeeded;
+
+  const effectiveProvider: AudioProvider =
+    audioProvider === 'spotify' && spotifyProfile ? 'spotify' : 'itunes';
+
+  const canStartLocal = validLocalPlayers.length >= 2 && hasEnoughSongs;
+  const canStartOnline =
+    Boolean(hostRoomCode) && lobbyPlayers.length >= 2 && hasEnoughSongs;
+
+  const handleCopyCode = async () => {
+    if (!hostRoomCode) return;
+    try {
+      await navigator.clipboard.writeText(hostRoomCode);
+      setCopiedCode(true);
+      window.setTimeout(() => setCopiedCode(false), 1800);
+    } catch {
+      // Ignore clipboard errors
+    }
+  };
+
+  const showGameConfig = modeTab === 'local' || isOnlineHost;
+
+  return (
+    <div className="min-h-dvh flex flex-col max-w-md mx-auto px-4 pt-6 pb-8">
+      <header className="text-center mb-5">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-rose-500 to-fuchsia-600 shadow-[0_0_30px_rgba(251,191,36,0.3)] mb-3">
+          <Disc3 className="w-8 h-8 text-zinc-950" />
+        </div>
+        <h1 className="text-3xl font-black tracking-tight bg-gradient-to-r from-amber-300 via-rose-300 to-emerald-300 bg-clip-text text-transparent">
+          Timeline Hits
+        </h1>
+        <p className="text-sm text-zinc-400 mt-1">
+          Escucha, ordena los años y gana en familia
+        </p>
+      </header>
+
+      <div className="space-y-6 flex-1">
+        {/* Mode Selector: Local vs Online */}
+        <section>
+          <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-zinc-900/90 border border-zinc-800">
+            <button
+              type="button"
+              onClick={() => setModeTab('local')}
+              className={`py-2.5 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition ${
+                modeTab === 'local'
+                  ? 'bg-amber-400 text-zinc-950 shadow'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <Smartphone className="w-4 h-4" />
+              Local (1 móvil)
+            </button>
+            <button
+              type="button"
+              onClick={() => setModeTab('online')}
+              className={`py-2.5 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition ${
+                modeTab === 'online'
+                  ? 'bg-emerald-400 text-zinc-950 shadow'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <Wifi className="w-4 h-4" />
+              Online (Sala)
+            </button>
+          </div>
+        </section>
+
+        {/* Online Role & Lobby */}
+        {modeTab === 'online' && (
+          <section className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-4 space-y-3.5">
+            {!supabaseConfigured ? (
+              <div className="flex items-start gap-2.5 text-xs text-amber-200 leading-relaxed">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+                <div>
+                  <p className="font-bold text-amber-300">
+                    Modo Online no configurado
+                  </p>
+                  <p className="mt-0.5 text-zinc-300">
+                    Añade <code className="text-amber-300">VITE_SUPABASE_URL</code> y{' '}
+                    <code className="text-amber-300">VITE_SUPABASE_ANON_KEY</code> en tu{' '}
+                    <code className="text-zinc-200">.env</code> para usar salas con Supabase Realtime.
+                    El modo <strong>Local</strong> funciona sin configuración.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setOnlineRole('host')}
+                    className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border inline-flex items-center justify-center gap-1.5 transition ${
+                      onlineRole === 'host'
+                        ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
+                        : 'bg-zinc-950/60 border-zinc-800 text-zinc-400'
+                    }`}
+                  >
+                    <Radio className="w-3.5 h-3.5" />
+                    Crear sala (Host)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOnlineRole('player')}
+                    className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border inline-flex items-center justify-center gap-1.5 transition ${
+                      onlineRole === 'player'
+                        ? 'bg-amber-400/20 border-amber-400 text-amber-200'
+                        : 'bg-zinc-950/60 border-zinc-800 text-zinc-400'
+                    }`}
+                  >
+                    <Gamepad2 className="w-3.5 h-3.5" />
+                    Unirse (Mando)
+                  </button>
+                </div>
+
+                {onlineRole === 'host' ? (
+                  hostRoomCode ? (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-950 border border-emerald-400/50">
+                        <div>
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">
+                            Código de sala
+                          </p>
+                          <p className="text-3xl font-black tracking-[0.2em] text-zinc-50 leading-none mt-1">
+                            {hostRoomCode}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={handleCopyCode}
+                            className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-zinc-200 inline-flex items-center gap-1.5 active:scale-95 transition"
+                          >
+                            {copiedCode ? (
+                              <>
+                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                Copiado
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3.5 h-3.5" />
+                                Copiar
+                              </>
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={onCloseOnlineRoom}
+                            className="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-rose-300 active:scale-95 transition"
+                          >
+                            Cerrar
+                          </button>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between text-xs font-bold text-zinc-400 mb-1.5">
+                          <span>Jugadores conectados ({lobbyPlayers.length}/8)</span>
+                          <span className="text-emerald-400">
+                            {onlineStatus ?? 'En vivo'}
+                          </span>
+                        </div>
+                        {lobbyPlayers.length === 0 ? (
+                          <p className="text-xs text-zinc-500 bg-zinc-950/60 border border-dashed border-zinc-800 rounded-xl p-3 text-center">
+                            Esperando a que los jugadores entren con el código{' '}
+                            <strong className="text-zinc-200">{hostRoomCode}</strong>...
+                          </p>
+                        ) : (
+                          <div className="flex flex-wrap gap-1.5">
+                            {lobbyPlayers.map((p) => (
+                              <span
+                                key={p.id}
+                                className="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-xs font-bold text-emerald-200"
+                              >
+                                {p.name}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-2.5">
+                      <p className="text-xs text-zinc-400 leading-relaxed">
+                        Este dispositivo será el <strong>Host</strong>: reproducirá la música con
+                        Spotify o iTunes y enviará la partida a los móviles de los jugadores.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={onCreateOnlineRoom}
+                        className="w-full py-3 rounded-xl font-extrabold text-sm bg-emerald-400 text-zinc-950 active:scale-[0.98] transition"
+                      >
+                        Crear sala y generar código
+                      </button>
+                    </div>
+                  )
+                ) : (
+                  <div className="space-y-3">
+                    <p className="text-xs text-zinc-400 leading-relaxed">
+                      Introduce el código de 4 letras que aparece en la pantalla del Host para usar tu
+                      móvil como mando.
+                    </p>
+                    <input
+                      type="text"
+                      value={joinCode}
+                      maxLength={4}
+                      onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                      placeholder="Código (ej. HIT4)"
+                      className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-center text-2xl font-black tracking-[0.25em] uppercase text-amber-300 placeholder:text-zinc-600 placeholder:tracking-normal placeholder:text-base focus:outline-none focus:border-amber-400"
+                    />
+                    <input
+                      type="text"
+                      value={joinName}
+                      maxLength={20}
+                      onChange={(e) => setJoinName(e.target.value)}
+                      placeholder="Tu nombre"
+                      className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-base font-bold text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-amber-400"
+                    />
+                    <button
+                      type="button"
+                      disabled={joinCode.trim().length !== 4 || !joinName.trim()}
+                      onClick={() => onJoinOnlineRoom(joinCode.trim(), joinName.trim())}
+                      className="w-full py-3.5 rounded-xl font-black text-base bg-gradient-to-r from-amber-400 to-rose-400 text-zinc-950 disabled:opacity-40 active:scale-[0.98] transition"
+                    >
+                      Unirse a la sala
+                    </button>
+                  </div>
+                )}
+
+                {onlineError && (
+                  <div className="flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{onlineError}</span>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+        )}
+
+        {/* Audio, Pack, Players, Year Range & Goal (Local or Online Host) */}
+        {showGameConfig && (
+          <>
+            <section>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 px-0.5 inline-flex items-center gap-1.5">
+                <Radio className="w-3.5 h-3.5" />
+                Fuente de música {isOnlineHost ? '(solo Host)' : ''}
+              </h2>
+
+              <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5 space-y-3">
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onChangeAudioProvider('itunes')}
+                    className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border transition ${
+                      effectiveProvider === 'itunes'
+                        ? 'bg-amber-400/15 border-amber-400 text-amber-200'
+                        : 'bg-zinc-950/60 border-zinc-800 text-zinc-400'
+                    }`}
+                  >
+                    Solo iTunes (sin login)
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={!spotifyProfile}
+                    onClick={() => onChangeAudioProvider('spotify')}
+                    className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border transition disabled:opacity-45 ${
+                      effectiveProvider === 'spotify'
+                        ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
+                        : 'bg-zinc-950/60 border-zinc-800 text-zinc-400'
+                    }`}
+                  >
+                    Spotify SDK
+                  </button>
+                </div>
+
+                {spotifyProfile ? (
+                  <div className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800">
+                    <div className="min-w-0 flex items-center gap-2">
+                      <CheckCircle2
+                        className={`w-4 h-4 shrink-0 ${
+                          spotifyProfile.isPremium ? 'text-emerald-400' : 'text-amber-400'
+                        }`}
+                      />
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-zinc-100 truncate">
+                          {spotifyProfile.displayName}
+                        </p>
+                        <p className="text-[11px] text-zinc-400">
+                          {spotifyProfile.isPremium
+                            ? 'Spotify conectado (fallback automático a iTunes)'
+                            : `Plan: ${spotifyProfile.product} (puedes probar el SDK)`}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={onDisconnectSpotify}
+                      aria-label="Desconectar Spotify"
+                      className="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs font-bold inline-flex items-center gap-1 active:scale-95 transition shrink-0"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      Salir
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={spotifyLoading || !spotifyConfigured}
+                    onClick={onConnectSpotify}
+                    className="w-full py-3 rounded-xl font-extrabold text-sm bg-[#1DB954] text-zinc-950 shadow-[0_0_20px_rgba(29,185,84,0.25)] inline-flex items-center justify-center gap-2 disabled:opacity-45 active:scale-[0.98] transition"
+                  >
+                    <Disc3 className="w-4 h-4" />
+                    {spotifyLoading ? 'Conectando con Spotify...' : 'Conectar con Spotify'}
+                  </button>
+                )}
+
+                {!spotifyConfigured && (
+                  <p className="text-[11px] text-zinc-400 leading-snug">
+                    Añade <code className="text-amber-300">VITE_SPOTIFY_CLIENT_ID</code> en{' '}
+                    <code className="text-zinc-300">.env</code> para habilitar Spotify, o juega ya en
+                    modo <span className="text-amber-300 font-semibold">Solo iTunes</span>.
+                  </p>
+                )}
+
+                {spotifyError && (
+                  <div className="flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs leading-snug">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{spotifyError}</span>
+                  </div>
+                )}
+              </div>
+            </section>
+
+            <section>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 px-0.5">
+                Elige un pack de música
+              </h2>
+              <div className="space-y-2.5">
+                {PACKS.map((pack) => {
+                  const Icon = PACK_ICONS[pack.id];
+                  const styles = PACK_STYLES[pack.id];
+                  const isSelected = packId === pack.id;
+
+                  return (
+                    <button
+                      key={pack.id}
+                      type="button"
+                      onClick={() => setPackId(pack.id)}
+                      className={`w-full flex items-center gap-3.5 p-4 rounded-2xl border-2 text-left transition-all active:scale-[0.99] ${
+                        isSelected
+                          ? styles.active
+                          : 'border-zinc-800/90 bg-zinc-900/70 hover:border-zinc-700'
+                      }`}
+                    >
+                      <div
+                        className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${styles.iconBg}`}
+                      >
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-extrabold text-base text-zinc-50 leading-tight">
+                          {pack.name}
+                        </div>
+                        <div className="text-xs text-zinc-400 mt-0.5 leading-snug">
+                          {pack.subtitle}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Year range filter */}
+            <section>
+              <div className="flex items-center justify-between mb-2.5 px-0.5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400 inline-flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5" />
+                  Rango de años
+                </h2>
+                <span className="text-xs font-semibold text-zinc-400">
+                  {songCounts.inPack} en pack · {songCounts.total} totales
+                </span>
+              </div>
+
+              <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5 space-y-2.5">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-zinc-400 mb-1">
+                      Desde
+                    </label>
+                    <input
+                      type="number"
+                      min={1950}
+                      max={2026}
+                      value={yearMin}
+                      onChange={(e) => setYearMin(Number(e.target.value) || 1960)}
+                      className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-base font-black text-amber-300 text-center tabular-nums focus:outline-none focus:border-amber-400"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-zinc-400 mb-1">
+                      Hasta
+                    </label>
+                    <input
+                      type="number"
+                      min={1950}
+                      max={2026}
+                      value={yearMax}
+                      onChange={(e) => setYearMax(Number(e.target.value) || 2026)}
+                      className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-base font-black text-amber-300 text-center tabular-nums focus:outline-none focus:border-amber-400"
+                    />
+                  </div>
+                </div>
+
+                {!yearRangeValid && (
+                  <div className="flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>El año "Desde" debe ser menor o igual que "Hasta".</span>
+                  </div>
+                )}
+
+                {yearRangeValid && !hasEnoughSongs && (
+                  <div className="flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs leading-snug">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>
+                      Solo hay <strong>{songCounts.total}</strong> canciones entre {yearRange.min} y{' '}
+                      {yearRange.max} (se necesitan al menos {minSongsNeeded}). Amplía el rango de años.
+                    </span>
+                  </div>
+                )}
+
+                {yearRangeValid && hasEnoughSongs && songCounts.inPack < minSongsNeeded && (
+                  <p className="text-[11px] text-amber-300/90 leading-snug">
+                    En este pack hay {songCounts.inPack} canciones en ese rango; se completará
+                    automáticamente con otros packs ({songCounts.total} disponibles).
+                  </p>
+                )}
+              </div>
+            </section>
+
+            {/* Local players list */}
+            {modeTab === 'local' && (
+              <section>
+                <div className="flex items-center justify-between mb-2.5 px-0.5">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400 inline-flex items-center gap-1.5">
+                    <Users className="w-3.5 h-3.5" />
+                    Jugadores ({players.length}/8)
+                  </h2>
+                  <span className="text-xs text-zinc-500">Inicio aleatorio</span>
+                </div>
+
+                <div className="space-y-2 mb-3">
+                  {players.map((name, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={name}
+                        maxLength={20}
+                        onChange={(e) => updatePlayerName(idx, e.target.value)}
+                        placeholder={`Jugador ${idx + 1}`}
+                        className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-3 text-base font-semibold text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-amber-400"
+                      />
+                      {players.length > 2 && (
+                        <button
+                          type="button"
+                          onClick={() => removePlayer(idx)}
+                          aria-label={`Eliminar jugador ${idx + 1}`}
+                          className="w-11 h-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-rose-400 hover:border-rose-500/50 active:scale-95 transition"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {players.length < 8 && (
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={newName}
+                      maxLength={20}
+                      onChange={(e) => setNewName(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          addPlayer();
+                        }
+                      }}
+                      placeholder="Añadir jugador..."
+                      className="flex-1 bg-zinc-900/60 border border-dashed border-zinc-700 rounded-xl px-3.5 py-3 text-sm font-medium text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-amber-400"
+                    />
+                    <button
+                      type="button"
+                      onClick={addPlayer}
+                      disabled={!newName.trim()}
+                      className="px-4 h-12 rounded-xl bg-zinc-800 border border-zinc-700 text-amber-300 font-bold text-sm inline-flex items-center gap-1 disabled:opacity-40 active:scale-95 transition"
+                    >
+                      <Plus className="w-4 h-4" />
+                      Añadir
+                    </button>
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* Goal slider (min 5) */}
+            <section>
+              <div className="flex items-center justify-between mb-2.5 px-0.5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  Meta para ganar
+                </h2>
+                <span className="text-xs font-bold text-emerald-400">Mínimo 5</span>
+              </div>
+
+              <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    disabled={goal <= 5}
+                    onClick={() => setGoal((g) => Math.max(5, g - 1))}
+                    aria-label="Reducir meta"
+                    className="w-11 h-11 rounded-xl bg-zinc-950 border border-zinc-700 flex items-center justify-center text-zinc-200 disabled:opacity-35 active:scale-95 transition"
+                  >
+                    <Minus className="w-5 h-5" />
+                  </button>
+
+                  <div className="text-center">
+                    <span className="text-3xl font-black text-emerald-400 tabular-nums">
+                      {goal}
+                    </span>
+                    <span className="block text-xs font-semibold text-zinc-400">
+                      canciones
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={goal >= 20}
+                    onClick={() => setGoal((g) => Math.min(20, g + 1))}
+                    aria-label="Aumentar meta"
+                    className="w-11 h-11 rounded-xl bg-zinc-950 border border-zinc-700 flex items-center justify-center text-zinc-200 disabled:opacity-35 active:scale-95 transition"
+                  >
+                    <Plus className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <input
+                  type="range"
+                  min={5}
+                  max={20}
+                  value={goal}
+                  onChange={(e) => setGoal(Number(e.target.value))}
+                  aria-label="Número de canciones para ganar"
+                  className="w-full accent-emerald-400 cursor-pointer h-2 bg-zinc-800 rounded-full"
+                />
+                <div className="flex justify-between text-[10px] font-bold text-zinc-500 px-0.5">
+                  <span>5 (Express)</span>
+                  <span>10 (Clásico)</span>
+                  <span>20 (Maratón)</span>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+      </div>
+
+      {!isOnlinePlayer && (
+        <div className="pt-6 sticky bottom-0 bg-gradient-to-t from-zinc-950 via-zinc-950/95 to-transparent">
+          {modeTab === 'local' ? (
+            <button
+              type="button"
+              disabled={!canStartLocal}
+              onClick={() =>
+                onStartLocalGame(packId, goal, validLocalPlayers, effectiveProvider, yearRange)
+              }
+              className="w-full py-4 rounded-2xl font-black text-lg text-zinc-950 bg-gradient-to-r from-amber-400 via-rose-400 to-amber-300 shadow-[0_0_30px_rgba(251,191,36,0.35)] inline-flex items-center justify-center gap-2 disabled:opacity-40 active:scale-[0.98] transition"
+            >
+              <Play className="w-5 h-5 fill-zinc-950" />
+              Empezar partida
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={!canStartOnline}
+              onClick={() =>
+                onStartOnlineGame(packId, goal, effectiveProvider, yearRange)
+              }
+              className="w-full py-4 rounded-2xl font-black text-lg text-zinc-950 bg-gradient-to-r from-emerald-400 via-amber-300 to-rose-400 shadow-[0_0_30px_rgba(52,211,153,0.35)] inline-flex items-center justify-center gap-2 disabled:opacity-40 active:scale-[0.98] transition"
+            >
+              <Play className="w-5 h-5 fill-zinc-950" />
+              {hostRoomCode
+                ? lobbyPlayers.length < 2
+                  ? `Esperando jugadores (${lobbyPlayers.length}/2 mín.)`
+                  : `Empezar sala (${lobbyPlayers.length} jugadores)`
+                : 'Crea una sala arriba para empezar'}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

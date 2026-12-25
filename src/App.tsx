@@ -1,0 +1,628 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type {
+  AudioProvider,
+  GameState,
+  LobbyPlayer,
+  PackId,
+  PlayMode,
+  PublicRoomState,
+  StealAttempt,
+  YearRange,
+} from './types';
+import {
+  clearGameState,
+  createInitialGameState,
+  drawNextSong,
+  insertCardSorted,
+  isPlacementCorrect,
+  loadGameState,
+  saveGameState,
+  toPublicRoomState,
+} from './utils/gameLogic';
+import {
+  clearSpotifyTokens,
+  fetchSpotifyProfile,
+  getSpotifyClientId,
+  handleSpotifyCallback,
+  loadSpotifyTokens,
+  startSpotifyLogin,
+  type SpotifyUserProfile,
+} from './services/spotify';
+import {
+  connectToRoom,
+  generateRoomCode,
+  isSupabaseConfigured,
+  type ControllerAction,
+  type RoomConnection,
+} from './services/realtime';
+import { useSpotifyPlayer } from './hooks/useSpotifyPlayer';
+import { SetupScreen } from './screens/SetupScreen';
+import { GameScreen } from './screens/GameScreen';
+import { RevealScreen } from './screens/RevealScreen';
+import { VictoryScreen } from './screens/VictoryScreen';
+import { ControllerScreen } from './screens/ControllerScreen';
+
+export function App() {
+  const [state, setState] = useState<GameState | null>(() => loadGameState());
+  const [playMode, setPlayMode] = useState<PlayMode>('local');
+
+  const [audioProvider, setAudioProvider] = useState<AudioProvider>('itunes');
+  const [spotifyProfile, setSpotifyProfile] = useState<SpotifyUserProfile | null>(null);
+  const [spotifyLoading, setSpotifyLoading] = useState(false);
+  const [spotifyError, setSpotifyError] = useState<string | null>(null);
+
+  // Online Realtime state
+  const roomConnRef = useRef<RoomConnection | null>(null);
+  const currentArtworkRef = useRef<string | undefined>(undefined);
+  const stateRef = useRef<GameState | null>(state);
+  const lobbyPlayersRef = useRef<LobbyPlayer[]>([]);
+
+  const [roomCode, setRoomCode] = useState<string | null>(null);
+  const [lobbyPlayers, setLobbyPlayers] = useState<LobbyPlayer[]>([]);
+  const [onlineStatus, setOnlineStatus] = useState<string | null>(null);
+  const [onlineError, setOnlineError] = useState<string | null>(null);
+
+  // Controller-only state
+  const [controllerId, setControllerId] = useState<string>('');
+  const [controllerName, setControllerName] = useState<string>('');
+  const [remoteRoomState, setRemoteRoomState] = useState<PublicRoomState | null>(null);
+
+  const spotifyConfigured = Boolean(getSpotifyClientId());
+  const supabaseConfigured = isSupabaseConfigured();
+
+  stateRef.current = state;
+  lobbyPlayersRef.current = lobbyPlayers;
+
+  // Keep Spotify.Player alive at App level across turns & RevealScreen (Host / Local only)
+  const spotifyPlayerEnabled =
+    playMode !== 'online-player' &&
+    Boolean(spotifyProfile) &&
+    (state ? state.audioProvider === 'spotify' : audioProvider === 'spotify');
+
+  const spotifyPlayer = useSpotifyPlayer(spotifyPlayerEnabled);
+
+  useEffect(() => {
+    if (playMode === 'local') {
+      if (state) {
+        saveGameState(state);
+      } else {
+        clearGameState();
+      }
+    }
+  }, [state, playMode]);
+
+  // Broadcast Host state to all connected Controllers on every update
+  useEffect(() => {
+    if (playMode !== 'online-host' || !roomConnRef.current || !roomCode) return;
+    roomConnRef.current.sendState({
+      roomState: state ? toPublicRoomState(roomCode, state) : null,
+      lobbyPlayers,
+    });
+  }, [state, lobbyPlayers, playMode, roomCode]);
+
+  useEffect(() => {
+    return () => {
+      roomConnRef.current?.close();
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function initSpotify() {
+      setSpotifyLoading(true);
+      try {
+        const callback = await handleSpotifyCallback();
+        if (cancelled) return;
+
+        if (callback.error) {
+          setSpotifyError(callback.error);
+          setSpotifyLoading(false);
+          return;
+        }
+
+        const tokens = loadSpotifyTokens();
+        if (!tokens) {
+          setSpotifyLoading(false);
+          return;
+        }
+
+        const profile = await fetchSpotifyProfile();
+        if (cancelled) return;
+
+        setSpotifyProfile(profile);
+        setSpotifyError(null);
+        setAudioProvider('spotify');
+      } catch (err) {
+        if (cancelled) return;
+        clearSpotifyTokens();
+        setSpotifyProfile(null);
+        setAudioProvider('itunes');
+        setSpotifyError(
+          err instanceof Error
+            ? err.message
+            : 'Tu sesión de Spotify ha expirado. Vuelve a conectar.'
+        );
+      } finally {
+        if (!cancelled) setSpotifyLoading(false);
+      }
+    }
+
+    initSpotify();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleConnectSpotify = async () => {
+    setSpotifyError(null);
+    try {
+      await startSpotifyLogin();
+    } catch (err) {
+      setSpotifyError(
+        err instanceof Error ? err.message : 'No se pudo iniciar sesión en Spotify.'
+      );
+    }
+  };
+
+  const handleDisconnectSpotify = () => {
+    clearSpotifyTokens();
+    setSpotifyProfile(null);
+    setSpotifyError(null);
+    setAudioProvider('itunes');
+  };
+
+  const handleSelectPosition = useCallback((position: number) => {
+    setState((prev) => {
+      if (!prev) return prev;
+      const clearConflictingSteal =
+        prev.stealAttempt && prev.stealAttempt.position === position
+          ? null
+          : prev.stealAttempt;
+      return {
+        ...prev,
+        selectedPosition: position,
+        stealAttempt: clearConflictingSteal,
+      };
+    });
+  }, []);
+
+  const handleSetSteal = useCallback((steal: StealAttempt | null) => {
+    setState((prev) => (prev ? { ...prev, stealAttempt: steal } : prev));
+  }, []);
+
+  const handleConfirmTurn = useCallback((artworkUrl?: string) => {
+    const resolvedArtwork = artworkUrl ?? currentArtworkRef.current;
+    setState((prev) => {
+      if (!prev || !prev.currentSong || prev.selectedPosition === null) return prev;
+
+      const activePlayer = prev.players[prev.currentPlayerIndex];
+      const song = prev.currentSong;
+      const activeCorrect = isPlacementCorrect(
+        activePlayer.timeline,
+        song.year,
+        prev.selectedPosition
+      );
+
+      const steal = prev.stealAttempt;
+      const stealCorrect =
+        !activeCorrect &&
+        steal !== null &&
+        isPlacementCorrect(activePlayer.timeline, song.year, steal.position);
+
+      const cardWinnerId = activeCorrect
+        ? activePlayer.id
+        : stealCorrect && steal
+          ? steal.playerId
+          : null;
+
+      const updatedPlayers = prev.players.map((player) => {
+        let tokens = player.tokens;
+        let timeline = player.timeline;
+
+        if (steal && player.id === steal.playerId) {
+          tokens = Math.max(0, tokens - 1);
+        }
+
+        if (player.id === cardWinnerId) {
+          timeline = insertCardSorted(timeline, { song, artworkUrl: resolvedArtwork });
+        }
+
+        return { ...player, tokens, timeline };
+      });
+
+      const winner = updatedPlayers.find((p) => p.timeline.length >= prev.goal);
+
+      return {
+        ...prev,
+        phase: 'reveal',
+        players: updatedPlayers,
+        winnerId: winner?.id ?? null,
+        lastOutcome: {
+          song,
+          artworkUrl: resolvedArtwork,
+          activePlayerId: activePlayer.id,
+          activePosition: prev.selectedPosition,
+          activeCorrect,
+          steal: steal
+            ? {
+                playerId: steal.playerId,
+                position: steal.position,
+                correct: stealCorrect,
+              }
+            : undefined,
+          winnerPlayerId: cardWinnerId,
+          bonusTokenClaimed: false,
+        },
+      };
+    });
+  }, []);
+
+  const handleHostIncomingAction = useCallback(
+    (action: ControllerAction) => {
+      if (action.type === 'player:join') {
+        setLobbyPlayers((prev) => {
+          if (prev.some((p) => p.id === action.player.id) || prev.length >= 8) {
+            return prev;
+          }
+          return [...prev, action.player];
+        });
+        return;
+      }
+
+      if (action.type === 'player:request_sync') {
+        const conn = roomConnRef.current;
+        if (conn) {
+          conn.sendState({
+            roomState: stateRef.current
+              ? toPublicRoomState(conn.roomCode, stateRef.current)
+              : null,
+            lobbyPlayers: lobbyPlayersRef.current,
+          });
+        }
+        return;
+      }
+
+      const current = stateRef.current;
+      if (!current || current.phase !== 'playing') return;
+      const activePlayer = current.players[current.currentPlayerIndex];
+
+      if (action.type === 'player:select_position') {
+        if (activePlayer?.id === action.playerId) {
+          handleSelectPosition(action.position);
+        }
+        return;
+      }
+
+      if (action.type === 'player:confirm_turn') {
+        if (activePlayer?.id === action.playerId && current.selectedPosition !== null) {
+          spotifyPlayer.pause();
+          handleConfirmTurn(currentArtworkRef.current);
+        }
+        return;
+      }
+
+      if (action.type === 'player:steal') {
+        const stealer = current.players.find((p) => p.id === action.playerId);
+        if (stealer && stealer.id !== activePlayer?.id && stealer.tokens >= 1) {
+          handleSetSteal({ playerId: action.playerId, position: action.position });
+        }
+        return;
+      }
+
+      if (action.type === 'player:cancel_steal') {
+        if (current.stealAttempt?.playerId === action.playerId) {
+          handleSetSteal(null);
+        }
+      }
+    },
+    [handleConfirmTurn, handleSelectPosition, handleSetSteal, spotifyPlayer]
+  );
+
+  const handleCreateOnlineRoom = () => {
+    setOnlineError(null);
+    roomConnRef.current?.close();
+    const code = generateRoomCode();
+    try {
+      const conn = connectToRoom(code, {
+        onAction: handleHostIncomingAction,
+        onStatus: (status) => {
+          if (status === 'SUBSCRIBED') {
+            setOnlineStatus('Sala lista');
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            setOnlineError('No se pudo conectar con Supabase Realtime.');
+          }
+        },
+      });
+      roomConnRef.current = conn;
+      setRoomCode(code);
+      setLobbyPlayers([]);
+      setPlayMode('online-host');
+    } catch (err) {
+      setOnlineError(
+        err instanceof Error ? err.message : 'Error al crear la sala online.'
+      );
+    }
+  };
+
+  const handleCloseOnlineRoom = () => {
+    roomConnRef.current?.close();
+    roomConnRef.current = null;
+    setRoomCode(null);
+    setLobbyPlayers([]);
+    setOnlineStatus(null);
+    setOnlineError(null);
+    setRemoteRoomState(null);
+    setPlayMode('local');
+    setState(null);
+  };
+
+  const handleJoinOnlineRoom = (code: string, name: string) => {
+    setOnlineError(null);
+    roomConnRef.current?.close();
+    const playerId = `ctrl-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const normalizedCode = code.toUpperCase();
+
+    try {
+      const conn = connectToRoom(normalizedCode, {
+        onState: (payload) => {
+          if (payload.lobbyPlayers) {
+            setLobbyPlayers(payload.lobbyPlayers);
+          }
+          if (payload.roomState !== undefined) {
+            setRemoteRoomState(payload.roomState);
+          }
+        },
+        onStatus: (status) => {
+          if (status === 'SUBSCRIBED') {
+            setOnlineStatus('Conectado');
+            conn.sendAction({
+              type: 'player:join',
+              player: { id: playerId, name },
+            });
+            conn.sendAction({
+              type: 'player:request_sync',
+              playerId,
+            });
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            setOnlineError('No se pudo conectar con la sala.');
+          }
+        },
+      });
+
+      roomConnRef.current = conn;
+      setRoomCode(normalizedCode);
+      setControllerId(playerId);
+      setControllerName(name);
+      setRemoteRoomState(null);
+      setPlayMode('online-player');
+    } catch (err) {
+      setOnlineError(
+        err instanceof Error ? err.message : 'Error al unirse a la sala.'
+      );
+    }
+  };
+
+  const handleStartLocalGame = (
+    packId: PackId,
+    goal: number,
+    playerNames: string[],
+    provider: AudioProvider,
+    yearRange: YearRange
+  ) => {
+    setPlayMode('local');
+    const fresh = createInitialGameState(
+      packId,
+      goal,
+      playerNames,
+      provider,
+      yearRange
+    );
+    setState(fresh);
+  };
+
+  const handleStartOnlineGame = (
+    packId: PackId,
+    goal: number,
+    provider: AudioProvider,
+    yearRange: YearRange
+  ) => {
+    if (lobbyPlayers.length < 2) return;
+    const fresh = createInitialGameState(
+      packId,
+      goal,
+      lobbyPlayers,
+      provider,
+      yearRange
+    );
+    setState(fresh);
+  };
+
+  const handleSkipSong = () => {
+    setState((prev) => {
+      if (!prev) return prev;
+      const nextSong = drawNextSong(prev.packId, prev.usedSongIds, prev.yearRange);
+      return {
+        ...prev,
+        currentSong: nextSong,
+        usedSongIds: nextSong
+          ? [...prev.usedSongIds, nextSong.id]
+          : prev.usedSongIds,
+        selectedPosition: null,
+        stealAttempt: null,
+      };
+    });
+  };
+
+  const handleSwitchToItunes = () => {
+    setAudioProvider('itunes');
+    setState((prev) => (prev ? { ...prev, audioProvider: 'itunes' } : prev));
+  };
+
+  const handleClaimBonusToken = () => {
+    setState((prev) => {
+      if (!prev || !prev.lastOutcome || prev.lastOutcome.bonusTokenClaimed) {
+        return prev;
+      }
+
+      const targetId = prev.lastOutcome.activePlayerId;
+      return {
+        ...prev,
+        players: prev.players.map((p) =>
+          p.id === targetId ? { ...p, tokens: p.tokens + 1 } : p
+        ),
+        lastOutcome: {
+          ...prev.lastOutcome,
+          bonusTokenClaimed: true,
+        },
+      };
+    });
+  };
+
+  const handleNextTurn = () => {
+    setState((prev) => {
+      if (!prev) return prev;
+
+      if (prev.winnerId) {
+        return { ...prev, phase: 'victory' };
+      }
+
+      const nextPlayerIndex = (prev.currentPlayerIndex + 1) % prev.players.length;
+      const nextSong = drawNextSong(prev.packId, prev.usedSongIds, prev.yearRange);
+
+      return {
+        ...prev,
+        phase: 'playing',
+        currentPlayerIndex: nextPlayerIndex,
+        starterPlayerName: undefined,
+        currentSong: nextSong,
+        usedSongIds: nextSong
+          ? [...prev.usedSongIds, nextSong.id]
+          : prev.usedSongIds,
+        selectedPosition: null,
+        stealAttempt: null,
+        lastOutcome: null,
+      };
+    });
+  };
+
+  const handleResetGame = () => {
+    spotifyPlayer.pause();
+    if (playMode === 'online-host') {
+      setState(null);
+      return;
+    }
+    setState(null);
+  };
+
+  // Online Controller view
+  if (playMode === 'online-player' && roomCode) {
+    return (
+      <ControllerScreen
+        roomCode={roomCode}
+        playerId={controllerId}
+        playerName={controllerName}
+        connectionStatus={onlineStatus}
+        lobbyPlayers={lobbyPlayers}
+        roomState={remoteRoomState}
+        onSelectPosition={(position) => {
+          roomConnRef.current?.sendAction({
+            type: 'player:select_position',
+            playerId: controllerId,
+            position,
+          });
+        }}
+        onConfirmTurn={() => {
+          roomConnRef.current?.sendAction({
+            type: 'player:confirm_turn',
+            playerId: controllerId,
+          });
+        }}
+        onSetSteal={(steal) => {
+          if (steal) {
+            roomConnRef.current?.sendAction({
+              type: 'player:steal',
+              playerId: controllerId,
+              position: steal.position,
+            });
+          } else {
+            roomConnRef.current?.sendAction({
+              type: 'player:cancel_steal',
+              playerId: controllerId,
+            });
+          }
+        }}
+        onLeaveRoom={handleCloseOnlineRoom}
+      />
+    );
+  }
+
+  if (!state || state.phase === 'setup') {
+    return (
+      <SetupScreen
+        audioProvider={audioProvider}
+        onChangeAudioProvider={setAudioProvider}
+        spotifyConfigured={spotifyConfigured}
+        spotifyProfile={spotifyProfile}
+        spotifyLoading={spotifyLoading}
+        spotifyError={spotifyError}
+        onConnectSpotify={handleConnectSpotify}
+        onDisconnectSpotify={handleDisconnectSpotify}
+        supabaseConfigured={supabaseConfigured}
+        hostRoomCode={playMode === 'online-host' ? roomCode : null}
+        lobbyPlayers={lobbyPlayers}
+        onlineStatus={onlineStatus}
+        onlineError={onlineError}
+        onCreateOnlineRoom={handleCreateOnlineRoom}
+        onCloseOnlineRoom={handleCloseOnlineRoom}
+        onJoinOnlineRoom={handleJoinOnlineRoom}
+        onStartLocalGame={handleStartLocalGame}
+        onStartOnlineGame={handleStartOnlineGame}
+      />
+    );
+  }
+
+  if (state.phase === 'victory') {
+    const winner =
+      state.players.find((p) => p.id === state.winnerId) ?? state.players[0];
+    return (
+      <VictoryScreen
+        winner={winner}
+        players={state.players}
+        onNewGame={handleResetGame}
+      />
+    );
+  }
+
+  if (state.phase === 'reveal' && state.lastOutcome) {
+    return (
+      <RevealScreen
+        outcome={state.lastOutcome}
+        players={state.players}
+        hasWinner={Boolean(state.winnerId)}
+        onClaimBonusToken={handleClaimBonusToken}
+        onNextTurn={handleNextTurn}
+      />
+    );
+  }
+
+  return (
+    <GameScreen
+      state={state}
+      spotifyPlayer={spotifyPlayer}
+      hostRoomCode={playMode === 'online-host' ? roomCode : null}
+      onSelectPosition={handleSelectPosition}
+      onSetSteal={handleSetSteal}
+      onConfirmTurn={handleConfirmTurn}
+      onArtworkReady={(url) => {
+        currentArtworkRef.current = url;
+      }}
+      onSkipSong={handleSkipSong}
+      onSwitchToItunes={handleSwitchToItunes}
+      onReconnectSpotify={handleConnectSpotify}
+      onResetGame={handleResetGame}
+    />
+  );
+}
+
+export default App;

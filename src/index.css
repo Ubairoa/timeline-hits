@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    background-color: #09090b;
+    color: #fafafa;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-disc {
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      #18181b 0px,
+      #18181b 2px,
+      #09090b 3px,
+      #09090b 6px
+    );
+  animation: vinyl-spin 5s linear infinite;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (min-width: 640px) {
+  .timeline-scrollbar::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .timeline-scrollbar::-webkit-scrollbar-track {
+    background: #18181b;
+    border-radius: 9999px;
+  }
+
+  .timeline-scrollbar::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 9999px;
+  }
+
+  .timeline-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #fbbf24;
+  }
+
+  .timeline-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 #18181b;
+  }
+}
+
+@media (max-width: 639px) {
+  .timeline-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .timeline-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
