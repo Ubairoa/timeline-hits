@@ -1,4 +1,4 @@
-import { RotateCcw, Trophy } from 'lucide-react';
+import { CheckCircle2, Coins, Flame, RotateCcw, Trophy, XCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Player } from '../types';
 import { Confetti } from '../components/Confetti';
@@ -10,6 +10,7 @@ interface VictoryScreenProps {
 }
 
 export function VictoryScreen({ winner, players, onNewGame }: VictoryScreenProps) {
+  const isSolo = players.length === 1;
   const ranking = [...players].sort((a, b) => b.timeline.length - a.timeline.length);
 
   return (
@@ -28,7 +29,7 @@ export function VictoryScreen({ winner, players, onNewGame }: VictoryScreenProps
 
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">
-            ¡Victoria!
+            {isSolo ? '¡Reto completado!' : '¡Victoria!'}
           </p>
           <h1 className="text-4xl font-black text-zinc-50 mt-1">{winner.name}</h1>
           <p className="text-sm text-zinc-400 mt-1">
@@ -38,11 +39,60 @@ export function VictoryScreen({ winner, players, onNewGame }: VictoryScreenProps
       </div>
 
       <div className="my-6 space-y-5 flex-1 relative z-10">
+        {isSolo && (
+          <section>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 px-0.5">
+              Resumen de partida
+            </h2>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+                  <CheckCircle2 className="w-4 h-4" />
+                  Aciertos
+                </span>
+                <span className="text-xl font-black text-zinc-50 tabular-nums">
+                  {winner.hits ?? Math.max(0, winner.timeline.length - 1)}
+                </span>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-400/40 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-300">
+                  <XCircle className="w-4 h-4" />
+                  Fallos
+                </span>
+                <span className="text-xl font-black text-zinc-50 tabular-nums">
+                  {winner.misses ?? 0}
+                </span>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-amber-400/10 border border-amber-400/40 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300">
+                  <Flame className="w-4 h-4" />
+                  Mejor racha
+                </span>
+                <span className="text-xl font-black text-zinc-50 tabular-nums">
+                  {winner.bestStreak ?? 0}
+                </span>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-300">
+                  <Coins className="w-4 h-4 text-amber-300" />
+                  Fichas
+                </span>
+                <span className="text-xl font-black text-amber-300 tabular-nums">
+                  {winner.tokens}
+                </span>
+              </div>
+            </div>
+          </section>
+        )}
+
         <section>
           <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 px-0.5">
-            Línea temporal ganadora
+            {isSolo ? 'Tu línea temporal' : 'Línea temporal ganadora'}
           </h2>
-          <div className="space-y-2 max-h-[42vh] overflow-y-auto pr-1">
+          <div className="space-y-2 max-h-[38vh] overflow-y-auto pr-1">
             {winner.timeline.map((card, idx) => (
               <motion.div
                 key={card.song.id}
@@ -65,30 +115,32 @@ export function VictoryScreen({ winner, players, onNewGame }: VictoryScreenProps
           </div>
         </section>
 
-        <section>
-          <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2 px-0.5">
-            Clasificación
-          </h2>
-          <div className="grid grid-cols-2 gap-2">
-            {ranking.map((player, idx) => (
-              <div
-                key={player.id}
-                className={`flex items-center justify-between px-3 py-2.5 rounded-xl border ${
-                  player.id === winner.id
-                    ? 'bg-amber-400/15 border-amber-400/60'
-                    : 'bg-zinc-900/70 border-zinc-800'
-                }`}
-              >
-                <span className="text-sm font-bold text-zinc-200 truncate">
-                  {idx + 1}. {player.name}
-                </span>
-                <span className="text-sm font-black text-emerald-400 ml-2">
-                  {player.timeline.length}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
+        {!isSolo && (
+          <section>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2 px-0.5">
+              Clasificación
+            </h2>
+            <div className="grid grid-cols-2 gap-2">
+              {ranking.map((player, idx) => (
+                <div
+                  key={player.id}
+                  className={`flex items-center justify-between px-3 py-2.5 rounded-xl border ${
+                    player.id === winner.id
+                      ? 'bg-amber-400/15 border-amber-400/60'
+                      : 'bg-zinc-900/70 border-zinc-800'
+                  }`}
+                >
+                  <span className="text-sm font-bold text-zinc-200 truncate">
+                    {idx + 1}. {player.name}
+                  </span>
+                  <span className="text-sm font-black text-emerald-400 ml-2">
+                    {player.timeline.length}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       <div className="relative z-10">

@@ -1,13 +1,7 @@
 import rawSongs from './songs.json';
-import type { PackInfo, PopularityFilter, Song } from '../types';
+import type { GenrePackId, PackInfo, PopularityFilter, Song } from '../types';
 
-export const PACKS: PackInfo[] = [
-  {
-    id: 'all',
-    name: 'Todos los géneros (Mix Total)',
-    subtitle: 'Mezcla completa de los 12 packs',
-    accent: 'amber',
-  },
+export const GENRE_PACKS: PackInfo[] = [
   {
     id: 'pop_internacional',
     name: 'Pop Internacional',
@@ -81,6 +75,8 @@ export const PACKS: PackInfo[] = [
     accent: 'orange',
   },
 ];
+
+export const ALL_GENRE_IDS: GenrePackId[] = GENRE_PACKS.map((p) => p.id);
 
 export const POPULARITY_THRESHOLDS: Record<PopularityFilter, number> = {
   all: 0,

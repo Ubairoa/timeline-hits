@@ -14,22 +14,21 @@ import {
   Plus,
   Radio,
   Smartphone,
-  Sparkles,
   Trash2,
   Users,
   Wifi,
 } from 'lucide-react';
-import { PACKS } from '../data/songs';
+import { ALL_GENRE_IDS, GENRE_PACKS } from '../data/songs';
 import type {
   AudioProvider,
+  GenrePackId,
   LobbyPlayer,
-  PackId,
   PackInfo,
   PopularityFilter,
   YearRange,
 } from '../types';
 import type { SpotifyUserProfile } from '../services/spotify';
-import { countSongsForPack, DEFAULT_YEAR_RANGE } from '../utils/gameLogic';
+import { countSongsForPacks, DEFAULT_YEAR_RANGE } from '../utils/gameLogic';
 
 interface SetupScreenProps {
   audioProvider: AudioProvider;
@@ -49,7 +48,7 @@ interface SetupScreenProps {
   onCloseOnlineRoom: () => void;
   onJoinOnlineRoom: (roomCode: string, playerName: string) => void;
   onStartLocalGame: (
-    packId: PackId,
+    selectedPacks: GenrePackId[],
     goal: number,
     playerNames: string[],
     audioProvider: AudioProvider,
@@ -57,7 +56,7 @@ interface SetupScreenProps {
     popularityFilter: PopularityFilter
   ) => void;
   onStartOnlineGame: (
-    packId: PackId,
+    selectedPacks: GenrePackId[],
     goal: number,
     audioProvider: AudioProvider,
     yearRange: YearRange,
@@ -66,12 +65,12 @@ interface SetupScreenProps {
 }
 
 const ACCENT_ACTIVE: Record<PackInfo['accent'], string> = {
-  amber: 'border-amber-400 bg-amber-400/15 shadow-[0_0_20px_rgba(251,191,36,0.2)]',
-  rose: 'border-rose-400 bg-rose-500/15 shadow-[0_0_20px_rgba(251,113,133,0.2)]',
-  emerald: 'border-emerald-400 bg-emerald-500/15 shadow-[0_0_20px_rgba(52,211,153,0.2)]',
-  sky: 'border-sky-400 bg-sky-500/15 shadow-[0_0_20px_rgba(56,189,248,0.2)]',
-  violet: 'border-violet-400 bg-violet-500/15 shadow-[0_0_20px_rgba(167,139,250,0.2)]',
-  orange: 'border-orange-400 bg-orange-500/15 shadow-[0_0_20px_rgba(251,146,60,0.2)]',
+  amber: 'border-amber-400 bg-amber-400/15 shadow-[0_0_18px_rgba(251,191,36,0.22)]',
+  rose: 'border-rose-400 bg-rose-500/15 shadow-[0_0_18px_rgba(251,113,133,0.22)]',
+  emerald: 'border-emerald-400 bg-emerald-500/15 shadow-[0_0_18px_rgba(52,211,153,0.22)]',
+  sky: 'border-sky-400 bg-sky-500/15 shadow-[0_0_18px_rgba(56,189,248,0.22)]',
+  violet: 'border-violet-400 bg-violet-500/15 shadow-[0_0_18px_rgba(167,139,250,0.22)]',
+  orange: 'border-orange-400 bg-orange-500/15 shadow-[0_0_18px_rgba(251,146,60,0.22)]',
 };
 
 const ACCENT_BADGE: Record<PackInfo['accent'], string> = {
@@ -121,13 +120,21 @@ export function SetupScreen({
   const [joinName, setJoinName] = useState('');
   const [copiedCode, setCopiedCode] = useState(false);
 
-  const [packId, setPackId] = useState<PackId>('all');
+  const [selectedPacks, setSelectedPacks] = useState<GenrePackId[]>(() => [
+    ...ALL_GENRE_IDS,
+  ]);
   const [popularityFilter, setPopularityFilter] = useState<PopularityFilter>('all');
   const [goal, setGoal] = useState<number>(10);
   const [yearMin, setYearMin] = useState<number>(DEFAULT_YEAR_RANGE.min);
   const [yearMax, setYearMax] = useState<number>(DEFAULT_YEAR_RANGE.max);
   const [players, setPlayers] = useState<string[]>(['Jugador 1', 'Jugador 2']);
   const [newName, setNewName] = useState('');
+
+  const togglePack = (id: GenrePackId) => {
+    setSelectedPacks((prev) =>
+      prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id]
+    );
+  };
 
   const addPlayer = () => {
     const trimmed = newName.trim();
@@ -141,7 +148,7 @@ export function SetupScreen({
   };
 
   const removePlayer = (index: number) => {
-    if (players.length <= 2) return;
+    if (players.length <= 1) return;
     setPlayers((prev) => prev.filter((_, i) => i !== index));
   };
 
@@ -155,17 +162,24 @@ export function SetupScreen({
     max: Math.max(yearMin, yearMax),
   };
 
-  const songCounts = countSongsForPack(packId, yearRange, popularityFilter);
+  const { matching: matchingSongs, byPack } = countSongsForPacks(
+    selectedPacks,
+    yearRange,
+    popularityFilter
+  );
+
   const activePlayerCount = isOnlineHost
     ? Math.max(2, lobbyPlayers.length)
-    : Math.max(2, validLocalPlayers.length);
-  const minSongsNeeded = activePlayerCount + 2;
-  const hasEnoughSongs = yearRangeValid && songCounts.total >= minSongsNeeded;
+    : Math.max(1, validLocalPlayers.length);
+  const minSongsNeeded = Math.max(goal, activePlayerCount + 1);
+  const hasSelectedGenres = selectedPacks.length > 0;
+  const hasEnoughSongs =
+    hasSelectedGenres && yearRangeValid && matchingSongs >= minSongsNeeded;
 
   const effectiveProvider: AudioProvider =
     audioProvider === 'spotify' && spotifyProfile ? 'spotify' : 'itunes';
 
-  const canStartLocal = validLocalPlayers.length >= 2 && hasEnoughSongs;
+  const canStartLocal = validLocalPlayers.length >= 1 && hasEnoughSongs;
   const canStartOnline =
     Boolean(hostRoomCode) && lobbyPlayers.length >= 2 && hasEnoughSongs;
 
@@ -181,8 +195,6 @@ export function SetupScreen({
   };
 
   const showGameConfig = modeTab === 'local' || isOnlineHost;
-  const mixTotalPack = PACKS[0];
-  const genrePacks = PACKS.slice(1);
 
   return (
     <div className="min-h-dvh flex flex-col max-w-md mx-auto px-4 pt-6 pb-8">
@@ -194,7 +206,7 @@ export function SetupScreen({
           Timeline Hits
         </h1>
         <p className="text-sm text-zinc-400 mt-1">
-          Escucha, ordena los años y gana en familia
+          Escucha, ordena los años y gana en familia o en solitario
         </p>
       </header>
 
@@ -401,7 +413,7 @@ export function SetupScreen({
           </section>
         )}
 
-        {/* Audio, Packs, Popularity, Year Range, Players & Goal */}
+        {/* Audio, Multi-Genre Toggles, Popularity, Year Range, Players & Goal */}
         {showGameConfig && (
           <>
             <section>
@@ -496,65 +508,58 @@ export function SetupScreen({
               </div>
             </section>
 
-            {/* Packs: Mix Total + 12 Genres */}
+            {/* Multi-Genre Toggle Grid */}
             <section>
-              <div className="flex items-center justify-between mb-2.5 px-0.5">
+              <div className="flex items-center justify-between gap-2 mb-2.5 px-0.5">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                  Pack de música
+                  Géneros ({selectedPacks.length}/{GENRE_PACKS.length})
                 </h2>
-                <span className="text-xs font-bold text-amber-300">
-                  {songCounts.inPack} disponibles
-                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPacks([...ALL_GENRE_IDS])}
+                    className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] font-bold text-amber-300 hover:border-amber-400 active:scale-95 transition"
+                  >
+                    Todos
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPacks([])}
+                    className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-zinc-400 hover:text-zinc-200 active:scale-95 transition"
+                  >
+                    Ninguno
+                  </button>
+                </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setPackId(mixTotalPack.id)}
-                className={`w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl border-2 text-left transition-all active:scale-[0.99] mb-2.5 ${
-                  packId === mixTotalPack.id
-                    ? ACCENT_ACTIVE[mixTotalPack.accent]
-                    : 'border-zinc-800/90 bg-zinc-900/70 hover:border-zinc-700'
-                }`}
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-extrabold text-sm text-zinc-50 leading-tight">
-                      {mixTotalPack.name}
-                    </div>
-                    <div className="text-[11px] text-zinc-400 truncate mt-0.5">
-                      {mixTotalPack.subtitle}
-                    </div>
-                  </div>
-                </div>
-                <span className="text-xs font-black text-amber-300 shrink-0 tabular-nums">
-                  {countSongsForPack('all', yearRange, popularityFilter).inPack}
-                </span>
-              </button>
-
               <div className="grid grid-cols-2 gap-2">
-                {genrePacks.map((pack) => {
-                  const isSelected = packId === pack.id;
-                  const count = countSongsForPack(pack.id, yearRange, popularityFilter).inPack;
+                {GENRE_PACKS.map((pack) => {
+                  const isActive = selectedPacks.includes(pack.id);
+                  const count = byPack[pack.id] ?? 0;
                   return (
                     <button
                       key={pack.id}
                       type="button"
-                      onClick={() => setPackId(pack.id)}
+                      aria-pressed={isActive}
+                      onClick={() => togglePack(pack.id)}
                       className={`p-3 rounded-2xl border-2 text-left transition-all active:scale-[0.98] flex flex-col justify-between min-h-[76px] ${
-                        isSelected
+                        isActive
                           ? ACCENT_ACTIVE[pack.accent]
-                          : 'border-zinc-800/90 bg-zinc-900/70 hover:border-zinc-700'
+                          : 'border-zinc-800/70 bg-zinc-950/60 opacity-45 hover:opacity-75'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-1">
-                        <span className="font-extrabold text-xs text-zinc-100 leading-tight">
+                        <span
+                          className={`font-extrabold text-xs leading-tight ${
+                            isActive ? 'text-zinc-50' : 'text-zinc-400'
+                          }`}
+                        >
                           {pack.name}
                         </span>
                         <span
-                          className={`text-[11px] font-black tabular-nums shrink-0 ${ACCENT_BADGE[pack.accent]}`}
+                          className={`text-[11px] font-black tabular-nums shrink-0 ${
+                            isActive ? ACCENT_BADGE[pack.accent] : 'text-zinc-500'
+                          }`}
                         >
                           {count}
                         </span>
@@ -566,6 +571,13 @@ export function SetupScreen({
                   );
                 })}
               </div>
+
+              {!hasSelectedGenres && (
+                <div className="mt-2.5 flex items-center gap-2 p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold">
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>Selecciona al menos un género</span>
+                </div>
+              )}
             </section>
 
             {/* Popularity Filter */}
@@ -607,8 +619,8 @@ export function SetupScreen({
                   <Calendar className="w-3.5 h-3.5" />
                   Rango de años
                 </h2>
-                <span className="text-xs font-semibold text-zinc-400">
-                  {songCounts.inPack} en pack · {songCounts.total} totales
+                <span className="text-xs font-bold text-amber-300 tabular-nums">
+                  {matchingSongs} canciones
                 </span>
               </div>
 
@@ -649,27 +661,20 @@ export function SetupScreen({
                   </div>
                 )}
 
-                {yearRangeValid && !hasEnoughSongs && (
+                {yearRangeValid && hasSelectedGenres && !hasEnoughSongs && (
                   <div className="flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs leading-snug">
                     <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>
-                      Solo hay <strong>{songCounts.total}</strong> canciones con estos filtros (se
-                      necesitan al menos {minSongsNeeded}). Amplía el rango de años o baja la
-                      popularidad mínima.
+                      Solo hay <strong>{matchingSongs}</strong> canciones con estos filtros (se
+                      necesitan al menos {minSongsNeeded} para la meta elegida). Activa más géneros,
+                      amplía los años o baja la popularidad.
                     </span>
                   </div>
-                )}
-
-                {yearRangeValid && hasEnoughSongs && songCounts.inPack < minSongsNeeded && (
-                  <p className="text-[11px] text-amber-300/90 leading-snug">
-                    En este pack hay {songCounts.inPack} canciones con estos filtros; se completará
-                    automáticamente con otros packs ({songCounts.total} disponibles).
-                  </p>
                 )}
               </div>
             </section>
 
-            {/* Local players list */}
+            {/* Local players list (1 to 8) */}
             {modeTab === 'local' && (
               <section>
                 <div className="flex items-center justify-between mb-2.5 px-0.5">
@@ -677,7 +682,9 @@ export function SetupScreen({
                     <Users className="w-3.5 h-3.5" />
                     Jugadores ({players.length}/8)
                   </h2>
-                  <span className="text-xs text-zinc-500">Inicio aleatorio</span>
+                  <span className="text-xs text-zinc-500">
+                    {players.length === 1 ? 'Modo Solitario' : '1 a 8 · Inicio aleatorio'}
+                  </span>
                 </div>
 
                 <div className="space-y-2 mb-3">
@@ -691,7 +698,7 @@ export function SetupScreen({
                         placeholder={`Jugador ${idx + 1}`}
                         className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-3 text-base font-semibold text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-amber-400"
                       />
-                      {players.length > 2 && (
+                      {players.length > 1 && (
                         <button
                           type="button"
                           onClick={() => removePlayer(idx)}
@@ -804,7 +811,7 @@ export function SetupScreen({
               disabled={!canStartLocal}
               onClick={() =>
                 onStartLocalGame(
-                  packId,
+                  selectedPacks,
                   goal,
                   validLocalPlayers,
                   effectiveProvider,
@@ -815,7 +822,11 @@ export function SetupScreen({
               className="w-full py-4 rounded-2xl font-black text-lg text-zinc-950 bg-gradient-to-r from-amber-400 via-rose-400 to-amber-300 shadow-[0_0_30px_rgba(251,191,36,0.35)] inline-flex items-center justify-center gap-2 disabled:opacity-40 active:scale-[0.98] transition"
             >
               <Play className="w-5 h-5 fill-zinc-950" />
-              Empezar partida ({songCounts.inPack} canciones)
+              {!hasSelectedGenres
+                ? 'Selecciona al menos un género'
+                : validLocalPlayers.length === 1
+                  ? `Jugar en solitario (${matchingSongs})`
+                  : `Empezar partida (${matchingSongs})`}
             </button>
           ) : (
             <button
@@ -823,7 +834,7 @@ export function SetupScreen({
               disabled={!canStartOnline}
               onClick={() =>
                 onStartOnlineGame(
-                  packId,
+                  selectedPacks,
                   goal,
                   effectiveProvider,
                   yearRange,
@@ -833,11 +844,13 @@ export function SetupScreen({
               className="w-full py-4 rounded-2xl font-black text-lg text-zinc-950 bg-gradient-to-r from-emerald-400 via-amber-300 to-rose-400 shadow-[0_0_30px_rgba(52,211,153,0.35)] inline-flex items-center justify-center gap-2 disabled:opacity-40 active:scale-[0.98] transition"
             >
               <Play className="w-5 h-5 fill-zinc-950" />
-              {hostRoomCode
-                ? lobbyPlayers.length < 2
-                  ? `Esperando jugadores (${lobbyPlayers.length}/2 mín.)`
-                  : `Empezar sala (${lobbyPlayers.length} jugadores)`
-                : 'Crea una sala arriba para empezar'}
+              {!hasSelectedGenres
+                ? 'Selecciona al menos un género'
+                : hostRoomCode
+                  ? lobbyPlayers.length < 2
+                    ? `Esperando jugadores (${lobbyPlayers.length}/2 mín.)`
+                    : `Empezar sala (${lobbyPlayers.length} jugadores)`
+                  : 'Crea una sala arriba para empezar'}
             </button>
           )}
         </div>

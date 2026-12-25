@@ -270,20 +270,25 @@ export function GameScreen({
     ? Boolean(spotifyTrack && spotifyPlayer.isReady)
     : Boolean(itunesMedia?.previewUrl);
 
-  const eligibleStealers = state.players.filter((p) => {
-    if (p.id === activePlayer.id || p.tokens < 1) return false;
-    if (state.suddenDeathPlayerIds) {
-      return state.suddenDeathPlayerIds.includes(p.id);
-    }
-    return true;
-  });
+  const isSolo = state.players.length === 1;
 
-  const suddenDeathNames = state.suddenDeathPlayerIds
-    ? state.players
-        .filter((p) => state.suddenDeathPlayerIds?.includes(p.id))
-        .map((p) => p.name)
-        .join(' vs ')
-    : null;
+  const eligibleStealers = isSolo
+    ? []
+    : state.players.filter((p) => {
+        if (p.id === activePlayer.id || p.tokens < 1) return false;
+        if (state.suddenDeathPlayerIds) {
+          return state.suddenDeathPlayerIds.includes(p.id);
+        }
+        return true;
+      });
+
+  const suddenDeathNames =
+    !isSolo && state.suddenDeathPlayerIds
+      ? state.players
+          .filter((p) => state.suddenDeathPlayerIds?.includes(p.id))
+          .map((p) => p.name)
+          .join(' vs ')
+      : null;
 
   const stealerName = state.stealAttempt
     ? state.players.find((p) => p.id === state.stealAttempt?.playerId)?.name
@@ -330,7 +335,7 @@ export function GameScreen({
             <Zap className="w-4 h-4 text-amber-300 fill-amber-300 shrink-0" />
             <span>MUERTE SÚBITA · {suddenDeathNames}</span>
           </div>
-        ) : state.finalRoundActive ? (
+        ) : !isSolo && state.finalRoundActive ? (
           <div className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-100 text-xs font-black text-center">
             <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
             <span>Ronda final · ¡Última oportunidad para empatar!</span>
@@ -475,23 +480,25 @@ export function GameScreen({
             </div>
           )}
 
-          <button
-            type="button"
-            disabled={eligibleStealers.length === 0}
-            onClick={() => setShowSteal(true)}
-            className={`w-full py-3 rounded-2xl font-bold text-sm border inline-flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-40 ${
-              state.stealAttempt
-                ? 'bg-rose-500/20 border-rose-400 text-rose-200'
-                : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-rose-500/50'
-            }`}
-          >
-            <Zap className="w-4 h-4 text-rose-400" />
-            {stealerName
-              ? `Robo activo: ${stealerName} (editar)`
-              : eligibleStealers.length > 0
-                ? 'Robo con ficha'
-                : 'Nadie más tiene fichas para robar'}
-          </button>
+          {!isSolo && (
+            <button
+              type="button"
+              disabled={eligibleStealers.length === 0}
+              onClick={() => setShowSteal(true)}
+              className={`w-full py-3 rounded-2xl font-bold text-sm border inline-flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-40 ${
+                state.stealAttempt
+                  ? 'bg-rose-500/20 border-rose-400 text-rose-200'
+                  : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-rose-500/50'
+              }`}
+            >
+              <Zap className="w-4 h-4 text-rose-400" />
+              {stealerName
+                ? `Robo activo: ${stealerName} (editar)`
+                : eligibleStealers.length > 0
+                  ? 'Robo con ficha'
+                  : 'Nadie más tiene fichas para robar'}
+            </button>
+          )}
         </div>
       </footer>
 

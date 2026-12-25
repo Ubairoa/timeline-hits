@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type {
   AudioProvider,
   GameState,
+  GenrePackId,
   LobbyPlayer,
-  PackId,
   PlayMode,
   PopularityFilter,
   PublicRoomState,
@@ -219,22 +219,71 @@ export function App() {
           ? steal.playerId
           : null;
 
+      const isSolo = prev.players.length === 1;
       const updatedPlayers = prev.players.map((player) => {
         let tokens = player.tokens;
         let timeline = player.timeline;
+        let hits = player.hits ?? 0;
+        let misses = player.misses ?? 0;
+        let currentStreak = player.currentStreak ?? 0;
+        let bestStreak = player.bestStreak ?? 0;
 
         if (steal && player.id === steal.playerId) {
           tokens = Math.max(0, tokens - 1);
+        }
+
+        if (player.id === activePlayer.id) {
+          if (activeCorrect) {
+            hits += 1;
+            currentStreak += 1;
+            bestStreak = Math.max(bestStreak, currentStreak);
+          } else {
+            misses += 1;
+            currentStreak = 0;
+          }
         }
 
         if (player.id === cardWinnerId) {
           timeline = insertCardSorted(timeline, { song, artworkUrl: resolvedArtwork });
         }
 
-        return { ...player, tokens, timeline };
+        return {
+          ...player,
+          tokens,
+          timeline,
+          hits,
+          misses,
+          currentStreak,
+          bestStreak,
+        };
       });
 
       const reachedGoal = updatedPlayers.some((p) => p.timeline.length >= prev.goal);
+
+      if (isSolo) {
+        const soloWinnerId =
+          updatedPlayers[0].timeline.length >= prev.goal
+            ? updatedPlayers[0].id
+            : null;
+        return {
+          ...prev,
+          phase: 'reveal',
+          players: updatedPlayers,
+          finalRoundActive: false,
+          suddenDeathPlayerIds: null,
+          winnerId: soloWinnerId,
+          lastOutcome: {
+            song,
+            artworkUrl: resolvedArtwork,
+            activePlayerId: activePlayer.id,
+            activePosition: prev.selectedPosition,
+            activeCorrect,
+            winnerPlayerId: cardWinnerId,
+            bonusTokenClaimed: false,
+          },
+        };
+      }
+
       const finalRoundActive = prev.finalRoundActive || reachedGoal;
       const roundFinished = isEndOfCurrentRound(prev);
 
@@ -428,7 +477,7 @@ export function App() {
   };
 
   const handleStartLocalGame = (
-    packId: PackId,
+    selectedPacks: GenrePackId[],
     goal: number,
     playerNames: string[],
     provider: AudioProvider,
@@ -437,7 +486,7 @@ export function App() {
   ) => {
     setPlayMode('local');
     const fresh = createInitialGameState(
-      packId,
+      selectedPacks,
       goal,
       playerNames,
       provider,
@@ -448,7 +497,7 @@ export function App() {
   };
 
   const handleStartOnlineGame = (
-    packId: PackId,
+    selectedPacks: GenrePackId[],
     goal: number,
     provider: AudioProvider,
     yearRange: YearRange,
@@ -456,7 +505,7 @@ export function App() {
   ) => {
     if (lobbyPlayers.length < 2) return;
     const fresh = createInitialGameState(
-      packId,
+      selectedPacks,
       goal,
       lobbyPlayers,
       provider,
@@ -470,7 +519,7 @@ export function App() {
     setState((prev) => {
       if (!prev) return prev;
       const nextSong = drawNextSong(
-        prev.packId,
+        prev.selectedPacks,
         prev.usedSongIds,
         prev.yearRange,
         prev.popularityFilter
@@ -553,7 +602,7 @@ export function App() {
       }
 
       const nextSong = drawNextSong(
-        prev.packId,
+        prev.selectedPacks,
         prev.usedSongIds,
         prev.yearRange,
         prev.popularityFilter

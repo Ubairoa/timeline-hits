@@ -48,6 +48,10 @@ export interface Player {
   name: string;
   tokens: number;
   timeline: TimelineCard[];
+  hits?: number;
+  misses?: number;
+  currentStreak?: number;
+  bestStreak?: number;
 }
 
 export interface StealAttempt {
@@ -75,7 +79,7 @@ export type GamePhase = 'setup' | 'playing' | 'reveal' | 'victory';
 export interface GameState {
   phase: GamePhase;
   audioProvider: AudioProvider;
-  packId: PackId;
+  selectedPacks: GenrePackId[];
   popularityFilter: PopularityFilter;
   goal: number;
   yearRange: YearRange;
@@ -97,7 +101,7 @@ export interface GameState {
 export interface PublicRoomState {
   roomCode: string;
   phase: GamePhase;
-  packId: PackId;
+  selectedPacks: GenrePackId[];
   goal: number;
   yearRange: YearRange;
   players: Player[];
@@ -121,7 +125,7 @@ export interface LobbyPlayer {
 }
 
 export interface PackInfo {
-  id: PackId;
+  id: GenrePackId;
   name: string;
   subtitle: string;
   accent: 'amber' | 'rose' | 'emerald' | 'sky' | 'violet' | 'orange';

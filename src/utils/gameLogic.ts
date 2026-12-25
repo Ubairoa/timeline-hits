@@ -1,9 +1,9 @@
-import { POPULARITY_THRESHOLDS, SONGS } from '../data/songs';
+import { ALL_GENRE_IDS, POPULARITY_THRESHOLDS, SONGS } from '../data/songs';
 import type {
   AudioProvider,
   GameState,
+  GenrePackId,
   LobbyPlayer,
-  PackId,
   Player,
   PopularityFilter,
   PublicRoomState,
@@ -38,42 +38,46 @@ export function matchesFilters(
   );
 }
 
-export function countSongsForPack(
-  packId: PackId,
+export function countSongsForPacks(
+  selectedPacks: GenrePackId[],
   range: YearRange,
   popularityFilter: PopularityFilter = 'all'
-): { inPack: number; total: number } {
-  const matching = SONGS.filter((s) => matchesFilters(s, range, popularityFilter));
-  const inPack =
-    packId === 'all'
-      ? matching.length
-      : matching.filter((s) => s.pack === packId).length;
-  return {
-    inPack,
-    total: matching.length,
-  };
+): { matching: number; byPack: Record<GenrePackId, number> } {
+  const selectedSet = new Set(selectedPacks);
+  const byPack = Object.fromEntries(
+    ALL_GENRE_IDS.map((id) => [id, 0])
+  ) as Record<GenrePackId, number>;
+
+  let matching = 0;
+  for (const song of SONGS) {
+    if (!matchesFilters(song, range, popularityFilter)) continue;
+    byPack[song.pack] = (byPack[song.pack] ?? 0) + 1;
+    if (selectedSet.has(song.pack)) {
+      matching++;
+    }
+  }
+
+  return { matching, byPack };
 }
 
 export function drawNextSong(
-  packId: PackId,
+  selectedPacks: GenrePackId[],
   usedSongIds: string[],
   yearRange: YearRange = DEFAULT_YEAR_RANGE,
   popularityFilter: PopularityFilter = 'all'
 ): Song | null {
   const used = new Set(usedSongIds);
-  const matching = SONGS.filter(
-    (s) => !used.has(s.id) && matchesFilters(s, yearRange, popularityFilter)
-  );
+  const packSet = new Set(selectedPacks);
 
-  const packPool =
-    packId === 'all' ? matching : matching.filter((s) => s.pack === packId);
+  const packPool = SONGS.filter(
+    (s) =>
+      !used.has(s.id) &&
+      packSet.has(s.pack) &&
+      matchesFilters(s, yearRange, popularityFilter)
+  );
 
   if (packPool.length > 0) {
     return packPool[Math.floor(Math.random() * packPool.length)];
-  }
-
-  if (matching.length > 0) {
-    return matching[Math.floor(Math.random() * matching.length)];
   }
 
   return null;
@@ -112,10 +116,10 @@ export function isEndOfCurrentRound(state: {
   suddenDeathPlayerIds: string[] | null;
   suddenDeathTurnIndex: number;
 }): boolean {
+  if (state.players.length <= 1) return true;
   if (state.suddenDeathPlayerIds && state.suddenDeathPlayerIds.length > 0) {
     return state.suddenDeathTurnIndex >= state.suddenDeathPlayerIds.length - 1;
   }
-  if (state.players.length === 0) return true;
   return (state.currentPlayerIndex + 1) % state.players.length === state.startingPlayerIndex;
 }
 
@@ -146,24 +150,19 @@ export function evaluateRoundResult(
 }
 
 export function createInitialGameState(
-  packId: PackId,
+  selectedPacks: GenrePackId[],
   goal: number,
   playerEntries: Array<string | LobbyPlayer>,
   audioProvider: AudioProvider = 'itunes',
   yearRange: YearRange = DEFAULT_YEAR_RANGE,
   popularityFilter: PopularityFilter = 'all'
 ): GameState {
-  const matching = SONGS.filter((s) =>
-    matchesFilters(s, yearRange, popularityFilter)
+  const packSet = new Set(selectedPacks);
+  const deck = shuffle(
+    SONGS.filter(
+      (s) => packSet.has(s.pack) && matchesFilters(s, yearRange, popularityFilter)
+    )
   );
-  const packSongs = shuffle(
-    packId === 'all' ? matching : matching.filter((s) => s.pack === packId)
-  );
-  const otherSongs =
-    packId === 'all'
-      ? []
-      : shuffle(matching.filter((s) => s.pack !== packId));
-  const deck = [...packSongs, ...otherSongs];
 
   const usedSongIds: string[] = [];
   const players: Player[] = playerEntries.map((entry, idx) => {
@@ -179,6 +178,10 @@ export function createInitialGameState(
       name,
       tokens: 2,
       timeline: starter ? [{ song: starter }] : [],
+      hits: 0,
+      misses: 0,
+      currentStreak: 0,
+      bestStreak: 0,
     };
   });
 
@@ -188,19 +191,19 @@ export function createInitialGameState(
   }
 
   const startingIndex =
-    players.length > 0 ? Math.floor(Math.random() * players.length) : 0;
+    players.length > 1 ? Math.floor(Math.random() * players.length) : 0;
 
   return {
     phase: 'playing',
     audioProvider,
-    packId,
+    selectedPacks: [...selectedPacks],
     popularityFilter,
     goal: Math.max(5, goal),
     yearRange,
     players,
     startingPlayerIndex: startingIndex,
     currentPlayerIndex: startingIndex,
-    starterPlayerName: players[startingIndex]?.name,
+    starterPlayerName: players.length > 1 ? players[startingIndex]?.name : undefined,
     finalRoundActive: false,
     suddenDeathPlayerIds: null,
     suddenDeathTurnIndex: 0,
@@ -220,7 +223,7 @@ export function toPublicRoomState(
   return {
     roomCode,
     phase: state.phase,
-    packId: state.packId,
+    selectedPacks: state.selectedPacks,
     goal: state.goal,
     yearRange: state.yearRange,
     players: state.players,
@@ -251,12 +254,21 @@ export function loadGameState(): GameState | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as GameState;
+    const parsed = JSON.parse(raw) as GameState & { packId?: string };
     if (!parsed || !parsed.phase || !Array.isArray(parsed.players)) {
       return null;
     }
+
+    const selectedPacks: GenrePackId[] =
+      Array.isArray(parsed.selectedPacks) && parsed.selectedPacks.length > 0
+        ? parsed.selectedPacks
+        : parsed.packId && parsed.packId !== 'all' && ALL_GENRE_IDS.includes(parsed.packId as GenrePackId)
+          ? [parsed.packId as GenrePackId]
+          : [...ALL_GENRE_IDS];
+
     return {
       ...parsed,
+      selectedPacks,
       audioProvider: parsed.audioProvider ?? 'itunes',
       popularityFilter: parsed.popularityFilter ?? 'all',
       yearRange: parsed.yearRange ?? DEFAULT_YEAR_RANGE,
