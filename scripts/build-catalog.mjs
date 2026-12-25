@@ -8,8 +8,11 @@ const OUTPUT_PATH = path.join(ROOT_DIR, 'src', 'data', 'songs.json');
 const TARGET_PER_PACK = 50;
 const MIN_SPOTIFY_POPULARITY = 65;
 
-const EXCLUDE_TITLE_REGEX =
-  /\b(live|karaoke|acoustic|acústico|remix|remaster|remastered|tribute|cover|instrumental|sped up|slowed|club mix|extended|demo|medley|commentary|version|re-recorded|unplugged|session|edit|mix|mashup|parody|lullaby|piano version|orchestral|8-bit)\b/i;
+const HARD_EXCLUDE_TITLE_REGEX =
+  /\b(karaoke|tribute|cover|instrumental|sped up|slowed|demo|medley|commentary|re-recorded|unplugged|session|parody|lullaby|piano version|orchestral|8-bit)\b/i;
+
+const VARIANT_TITLE_REGEX =
+  /\b(remix|edit|radio edit|live|acoustic|acústico|remaster(?:ed)?|version|club mix|extended|mix|mashup)\b/i;
 
 const COMPILATION_ALBUM_REGEX =
   /\b(greatest hits|best of|anthology|collection|essential|éxitos|exitos|recopilatorio|now that's what i call|hits of|ultimate|definitive|gold|platinum|superhits|playlist|compilation|top 100|100 hits|party hits|club hits|summer hits|lo mejor de|grandes éxitos|grandes exitos|anniversary|deluxe edition|remastered)\b/i;
@@ -185,16 +188,37 @@ async function loadEnvFile() {
   }
 }
 
-function normalizeKey(str) {
-  return str
+function normalizeBaseTitle(str) {
+  return String(str || '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/\([^)]*\)/g, '')
-    .replace(/\[[^\]]*\]/g, '')
-    .replace(/\s*-\s*(remaster|live|radio|single|mono|stereo|edit|version|from\s).*$/i, '')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(/\s*[-–—]\s*(remix|remaster(?:ed)?|live|radio|single|mono|stereo|edit|version|acoustic|acustico|club\s*mix|extended|mix|mashup|from\s).*$/i, '')
+    .replace(/\b(feat\.?|ft\.?|featuring|with)\b.*$/i, '')
+    .replace(/\b(remix|radio edit|edit|live|acoustic|acustico|remastered|remaster|version)\b$/i, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
+}
+
+function normalizePrimaryArtist(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\b(feat\.?|ft\.?|featuring|with)\b.*$/i, '')
+    .split(',')[0]
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function makeSongDedupeKey(title, artist) {
+  return `${normalizeBaseTitle(title)}::${normalizePrimaryArtist(artist)}`;
+}
+
+function isVariantTitle(title) {
+  return VARIANT_TITLE_REGEX.test(String(title || ''));
 }
 
 function cleanDisplayTitle(title) {
@@ -205,9 +229,79 @@ function cleanDisplayTitle(title) {
 }
 
 function isExcludedTrack(title, albumName = '') {
-  if (EXCLUDE_TITLE_REGEX.test(title)) return true;
+  if (HARD_EXCLUDE_TITLE_REGEX.test(title)) return true;
   if (/\b(karaoke|tribute|lullaby|cover)\b/i.test(albumName)) return true;
   return false;
+}
+
+function chooseBetterVersion(existing, candidate) {
+  const existingIsComp = Boolean(existing.isCompilation);
+  const candidateIsComp = Boolean(candidate.isCompilation);
+
+  let bestYear = existing.year;
+  let bestIsComp = existingIsComp;
+  if (existingIsComp && !candidateIsComp) {
+    bestYear = candidate.year;
+    bestIsComp = false;
+  } else if (existingIsComp === candidateIsComp && candidate.year < existing.year) {
+    bestYear = candidate.year;
+  }
+
+  const existingVariant = isVariantTitle(existing.rawTitle ?? existing.title);
+  const candidateVariant = isVariantTitle(candidate.rawTitle ?? candidate.title);
+  const existingPop = existing.popularity ?? 0;
+  const candidatePop = candidate.popularity ?? 0;
+
+  let winner = existing;
+  if (existingVariant !== candidateVariant) {
+    const orig = existingVariant ? candidate : existing;
+    const variant = existingVariant ? existing : candidate;
+    const origPop = orig.popularity ?? 0;
+    const variantPop = variant.popularity ?? 0;
+    // Keep remix/variant strictly ONLY if its popularity is greater than the original
+    winner = variantPop > origPop ? variant : orig;
+  } else if (candidatePop > existingPop) {
+    winner = candidate;
+  } else if (candidatePop === existingPop && candidate.year < existing.year) {
+    winner = candidate;
+  }
+
+  return {
+    ...winner,
+    year: bestYear,
+    isCompilation: bestIsComp,
+  };
+}
+
+function deduplicateCatalog(songs) {
+  const byId = new Set();
+  const byKey = new Map();
+  const removed = [];
+
+  for (const song of songs) {
+    if (!song?.id || !song?.title || !song?.artist) continue;
+    if (byId.has(song.id)) {
+      removed.push({ song, reason: 'duplicate_id' });
+      continue;
+    }
+    byId.add(song.id);
+
+    const key = makeSongDedupeKey(song.title, song.artist);
+    const existing = byKey.get(key);
+    if (!existing) {
+      byKey.set(key, song);
+    } else {
+      const winner = chooseBetterVersion(existing, song);
+      const loser = winner.id === existing.id ? song : existing;
+      removed.push({ song: loser, kept: winner, reason: 'duplicate_or_variant' });
+      byKey.set(key, winner);
+    }
+  }
+
+  return {
+    cleaned: Array.from(byKey.values()),
+    removed,
+  };
 }
 
 function extractYear(dateStr) {
@@ -285,42 +379,25 @@ function pickBestEarliestCandidates(rawItems, packId, isSoundtrack) {
     if (isExcludedTrack(item.title, item.albumName)) continue;
 
     const cleanTitle = cleanDisplayTitle(item.title);
-    if (!cleanTitle || EXCLUDE_TITLE_REGEX.test(cleanTitle)) continue;
+    if (!cleanTitle || HARD_EXCLUDE_TITLE_REGEX.test(cleanTitle)) continue;
 
-    const dedupeKey = `${normalizeKey(cleanTitle)}::${normalizeKey(item.artist)}`;
+    const dedupeKey = makeSongDedupeKey(cleanTitle, item.artist);
     if (!dedupeKey || dedupeKey.startsWith('::')) continue;
 
     const isCompilation = !isSoundtrack && COMPILATION_ALBUM_REGEX.test(item.albumName || '');
+    const candidate = {
+      ...item,
+      rawTitle: item.title,
+      title: cleanTitle,
+      dedupeKey,
+      isCompilation,
+    };
+
     const existing = grouped.get(dedupeKey);
-
     if (!existing) {
-      grouped.set(dedupeKey, {
-        ...item,
-        title: cleanTitle,
-        dedupeKey,
-        isCompilation,
-      });
+      grouped.set(dedupeKey, candidate);
     } else {
-      // Prefer earliest original release year (avoiding compilations when a studio album exists)
-      let bestYear = existing.year;
-      let bestIsComp = existing.isCompilation;
-
-      if (existing.isCompilation && !isCompilation) {
-        bestYear = item.year;
-        bestIsComp = false;
-      } else if (existing.isCompilation === isCompilation && item.year < existing.year) {
-        bestYear = item.year;
-      } else if (!existing.isCompilation && !isCompilation && item.year < existing.year) {
-        bestYear = item.year;
-      }
-
-      grouped.set(dedupeKey, {
-        ...existing,
-        year: bestYear,
-        isCompilation: bestIsComp,
-        popularity: Math.max(existing.popularity, item.popularity),
-        spotifyUri: existing.spotifyUri || item.spotifyUri,
-      });
+      grouped.set(dedupeKey, chooseBetterVersion(existing, candidate));
     }
   }
 
@@ -425,7 +502,31 @@ async function buildPackWithItunes(packId, config, globalDedupe) {
   return collected;
 }
 
+async function cleanExistingCatalog() {
+  const raw = await fs.readFile(OUTPUT_PATH, 'utf8');
+  const existingSongs = JSON.parse(raw);
+  const { cleaned, removed } = deduplicateCatalog(existingSongs);
+
+  await fs.writeFile(OUTPUT_PATH, JSON.stringify(cleaned, null, 2) + '\n', 'utf8');
+  console.log(
+    `[clean-catalog] Total original: ${existingSongs.length} | Eliminadas: ${removed.length} | Final: ${cleaned.length}`
+  );
+  for (const item of removed) {
+    console.log(
+      `  - Eliminada: "${item.song.title}" - ${item.song.artist} (pop: ${item.song.popularity})` +
+        (item.kept
+          ? ` -> Conservada: "${item.kept.title}" - ${item.kept.artist} (pop: ${item.kept.popularity})`
+          : '')
+    );
+  }
+}
+
 async function main() {
+  if (process.argv.includes('--clean-only')) {
+    await cleanExistingCatalog();
+    return;
+  }
+
   await loadEnvFile();
 
   const spotifyToken = await getSpotifyToken();
@@ -464,8 +565,11 @@ async function main() {
     }
   }
 
-  await fs.writeFile(OUTPUT_PATH, JSON.stringify(allSongs, null, 2) + '\n', 'utf8');
-  console.log(`[build-catalog] Saved ${allSongs.length} songs to src/data/songs.json`);
+  const { cleaned, removed } = deduplicateCatalog(allSongs);
+  await fs.writeFile(OUTPUT_PATH, JSON.stringify(cleaned, null, 2) + '\n', 'utf8');
+  console.log(
+    `[build-catalog] Saved ${cleaned.length} songs to src/data/songs.json (removed ${removed.length} duplicates/variants)`
+  );
 }
 
 main().catch((err) => {
