@@ -166,6 +166,7 @@ export function TimelineTrack({
   const handleSliderChange = (value: number) => {
     const el = scrollRef.current;
     if (!el) return;
+    el.style.scrollBehavior = 'auto';
     el.scrollLeft = value;
     setScrollLeft(value);
   };
@@ -224,7 +225,7 @@ export function TimelineTrack({
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className={`flex-1 flex items-center gap-2.5 overflow-x-auto pb-3 pt-2 px-1 timeline-scrollbar snap-x ${
+          className={`flex-1 flex items-center gap-2.5 overflow-x-auto pb-3 pt-2 px-1 timeline-scrollbar snap-x sm:snap-none ${
             !hasOverflow ? 'sm:justify-center' : ''
           }`}
         >
@@ -299,20 +300,28 @@ export function TimelineTrack({
       </div>
 
       {hasOverflow && (
-        <div className="hidden sm:flex items-center gap-3 px-12 pt-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
+        <div className="hidden sm:flex items-center gap-3 px-12 pt-1.5">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0 tabular-nums">
             {groups[0]?.year ?? 'Inicio'}
           </span>
           <input
             type="range"
             min={0}
             max={maxScroll}
+            step={1}
             value={Math.round(scrollLeft)}
+            onInput={(e) => handleSliderChange(Number(e.currentTarget.value))}
             onChange={(e) => handleSliderChange(Number(e.target.value))}
             aria-label="Desplazar línea temporal"
-            className="w-full accent-amber-400 cursor-pointer h-1.5 bg-zinc-800 rounded-full"
+            style={
+              {
+                '--slider-percent': `${maxScroll > 0 ? (scrollLeft / maxScroll) * 100 : 0}%`,
+                '--slider-fill': '#fbbf24',
+              } as React.CSSProperties
+            }
+            className="custom-slider"
           />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0 tabular-nums">
             {groups[groups.length - 1]?.year ?? 'Fin'}
           </span>
         </div>

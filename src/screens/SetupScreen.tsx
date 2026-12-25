@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle,
@@ -83,13 +83,13 @@ const ACCENT_BADGE: Record<PackInfo['accent'], string> = {
   orange: 'text-orange-300',
 };
 
-const POPULARITY_OPTIONS: Array<{
+const DIFFICULTY_OPTIONS: Array<{
   id: PopularityFilter;
   label: string;
   desc: string;
 }> = [
-  { id: 'mega', label: 'Solo mega-hits', desc: 'Fácil (pop. ≥85)' },
-  { id: 'popular', label: 'Populares', desc: 'Equilibrado (≥75)' },
+  { id: 'mega', label: 'Fácil', desc: 'Solo temazos' },
+  { id: 'popular', label: 'Normal', desc: 'Éxitos populares' },
   { id: 'all', label: 'Todas', desc: 'Catálogo completo' },
 ];
 
@@ -168,6 +168,14 @@ export function SetupScreen({
     yearRange,
     popularityFilter
   );
+
+  const difficultyCounts: Record<PopularityFilter, number> = {
+    mega: countSongsForPacks(selectedPacks, yearRange, 'mega').matching,
+    popular: countSongsForPacks(selectedPacks, yearRange, 'popular').matching,
+    all: countSongsForPacks(selectedPacks, yearRange, 'all').matching,
+  };
+
+  const goalPercent = ((goal - 5) / (20 - 5)) * 100;
 
   const activePlayerCount = isOnlineHost
     ? Math.max(2, lobbyPlayers.length)
@@ -596,33 +604,42 @@ export function SetupScreen({
               )}
             </section>
 
-            {/* Popularity Filter */}
+            {/* Difficulty / Popularity Filter */}
             <section>
               <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 px-0.5 inline-flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-amber-400" />
-                Popularidad mínima (dificultad)
+                Dificultad
               </h2>
               <div className="grid grid-cols-3 gap-2">
-                {POPULARITY_OPTIONS.map((opt) => {
+                {DIFFICULTY_OPTIONS.map((opt) => {
                   const active = popularityFilter === opt.id;
+                  const count = difficultyCounts[opt.id];
                   return (
-                    <button
+                    <motion.button
                       key={opt.id}
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => setPopularityFilter(opt.id)}
-                      className={`p-2.5 rounded-xl border text-center transition active:scale-[0.98] ${
+                      className={`p-2.5 rounded-xl border text-center transition-colors ${
                         active
-                          ? 'border-amber-400 bg-amber-400/15 text-amber-200'
-                          : 'border-zinc-800 bg-zinc-900/70 text-zinc-300'
+                          ? 'border-amber-400 bg-amber-400/15 text-amber-200 shadow-[0_0_14px_rgba(251,191,36,0.18)]'
+                          : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-700'
                       }`}
                     >
-                      <div className="text-xs font-extrabold leading-tight">
-                        {opt.label}
+                      <div className="text-xs font-extrabold leading-tight inline-flex items-center justify-center gap-1">
+                        <span>{opt.label}</span>
+                        <span
+                          className={`text-[10px] font-bold tabular-nums ${
+                            active ? 'text-amber-300' : 'text-zinc-500'
+                          }`}
+                        >
+                          ({count})
+                        </span>
                       </div>
                       <div className="text-[10px] text-zinc-400 mt-0.5">
                         {opt.desc}
                       </div>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -643,30 +660,71 @@ export function SetupScreen({
               <div className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5 space-y-2.5">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-bold text-zinc-400 mb-1.5">
                       Desde
                     </label>
-                    <input
-                      type="number"
-                      min={1950}
-                      max={2026}
-                      value={yearMin}
-                      onChange={(e) => setYearMin(Number(e.target.value) || 1960)}
-                      className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-base font-black text-amber-300 text-center tabular-nums focus:outline-none focus:border-amber-400"
-                    />
+                    <div className="flex items-center bg-zinc-950 border border-zinc-800 rounded-xl p-1 transition-all focus-within:border-amber-400/80 focus-within:ring-2 focus-within:ring-amber-400/20">
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.86 }}
+                        onClick={() => setYearMin((y) => Math.max(1950, y - 1))}
+                        aria-label="Disminuir año desde"
+                        className="w-8 h-9 rounded-lg flex items-center justify-center text-zinc-400 hover:text-amber-300 hover:bg-zinc-900 transition-colors"
+                      >
+                        <Minus className="w-3.5 h-3.5" />
+                      </motion.button>
+                      <input
+                        type="number"
+                        min={1950}
+                        max={2026}
+                        value={yearMin}
+                        onChange={(e) => setYearMin(Number(e.target.value) || 1960)}
+                        className="no-spinner w-full min-w-0 bg-transparent text-base font-black text-amber-300 text-center tabular-nums focus:outline-none"
+                      />
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.86 }}
+                        onClick={() => setYearMin((y) => Math.min(2026, y + 1))}
+                        aria-label="Aumentar año desde"
+                        className="w-8 h-9 rounded-lg flex items-center justify-center text-zinc-400 hover:text-amber-300 hover:bg-zinc-900 transition-colors"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                      </motion.button>
+                    </div>
                   </div>
+
                   <div>
-                    <label className="block text-[11px] font-bold text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-bold text-zinc-400 mb-1.5">
                       Hasta
                     </label>
-                    <input
-                      type="number"
-                      min={1950}
-                      max={2026}
-                      value={yearMax}
-                      onChange={(e) => setYearMax(Number(e.target.value) || 2026)}
-                      className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-base font-black text-amber-300 text-center tabular-nums focus:outline-none focus:border-amber-400"
-                    />
+                    <div className="flex items-center bg-zinc-950 border border-zinc-800 rounded-xl p-1 transition-all focus-within:border-amber-400/80 focus-within:ring-2 focus-within:ring-amber-400/20">
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.86 }}
+                        onClick={() => setYearMax((y) => Math.max(1950, y - 1))}
+                        aria-label="Disminuir año hasta"
+                        className="w-8 h-9 rounded-lg flex items-center justify-center text-zinc-400 hover:text-amber-300 hover:bg-zinc-900 transition-colors"
+                      >
+                        <Minus className="w-3.5 h-3.5" />
+                      </motion.button>
+                      <input
+                        type="number"
+                        min={1950}
+                        max={2026}
+                        value={yearMax}
+                        onChange={(e) => setYearMax(Number(e.target.value) || 2026)}
+                        className="no-spinner w-full min-w-0 bg-transparent text-base font-black text-amber-300 text-center tabular-nums focus:outline-none"
+                      />
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.86 }}
+                        onClick={() => setYearMax((y) => Math.min(2026, y + 1))}
+                        aria-label="Aumentar año hasta"
+                        className="w-8 h-9 rounded-lg flex items-center justify-center text-zinc-400 hover:text-amber-300 hover:bg-zinc-900 transition-colors"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                      </motion.button>
+                    </div>
                   </div>
                 </div>
 
@@ -780,33 +838,48 @@ export function SetupScreen({
                   </button>
 
                   <div className="text-center">
-                    <span className="text-3xl font-black text-emerald-400 tabular-nums">
+                    <motion.span
+                      key={goal}
+                      initial={{ scale: 0.82, opacity: 0.65 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ type: 'spring', stiffness: 500, damping: 24 }}
+                      className="inline-block text-3xl font-black text-emerald-400 tabular-nums"
+                    >
                       {goal}
-                    </span>
+                    </motion.span>
                     <span className="block text-xs font-semibold text-zinc-400">
                       canciones
                     </span>
                   </div>
 
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.9 }}
                     disabled={goal >= 20}
                     onClick={() => setGoal((g) => Math.min(20, g + 1))}
                     aria-label="Aumentar meta"
-                    className="w-11 h-11 rounded-xl bg-zinc-950 border border-zinc-700 flex items-center justify-center text-zinc-200 disabled:opacity-35 active:scale-95 transition"
+                    className="w-11 h-11 rounded-xl bg-zinc-950 border border-zinc-700 flex items-center justify-center text-zinc-200 disabled:opacity-35 transition"
                   >
                     <Plus className="w-5 h-5" />
-                  </button>
+                  </motion.button>
                 </div>
 
                 <input
                   type="range"
                   min={5}
                   max={20}
+                  step={1}
                   value={goal}
+                  onInput={(e) => setGoal(Number(e.currentTarget.value))}
                   onChange={(e) => setGoal(Number(e.target.value))}
                   aria-label="Número de canciones para ganar"
-                  className="w-full accent-emerald-400 cursor-pointer h-2 bg-zinc-800 rounded-full"
+                  style={
+                    {
+                      '--slider-percent': `${goalPercent}%`,
+                      '--slider-fill': '#34d399',
+                    } as CSSProperties
+                  }
+                  className="custom-slider"
                 />
                 <div className="flex justify-between text-[10px] font-bold text-zinc-500 px-0.5">
                   <span>5 (Express)</span>
