@@ -93,6 +93,33 @@ export function isPlacementCorrect(
   return prev <= year && year <= next;
 }
 
+export interface TimelineYearGroup {
+  year: number;
+  cards: TimelineCard[];
+  startIndex: number;
+  endIndex: number;
+}
+
+export function groupTimelineByYear(timeline: TimelineCard[]): TimelineYearGroup[] {
+  const groups: TimelineYearGroup[] = [];
+  for (let i = 0; i < timeline.length; i++) {
+    const card = timeline[i];
+    const last = groups[groups.length - 1];
+    if (last && last.year === card.song.year) {
+      last.cards.push(card);
+      last.endIndex = i;
+    } else {
+      groups.push({
+        year: card.song.year,
+        cards: [card],
+        startIndex: i,
+        endIndex: i,
+      });
+    }
+  }
+  return groups;
+}
+
 export function insertCardSorted(
   timeline: TimelineCard[],
   card: TimelineCard

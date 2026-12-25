@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Coins, X, Zap } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Player, StealAttempt, TimelineCard } from '../types';
+import { groupTimelineByYear } from '../utils/gameLogic';
 
 interface StealModalProps {
   open: boolean;
@@ -26,6 +27,7 @@ export function StealModal({
 }: StealModalProps) {
   const [selectedPlayerId, setSelectedPlayerId] = useState<string>('');
   const [selectedPos, setSelectedPos] = useState<number | null>(null);
+  const groups = useMemo(() => groupTimelineByYear(timeline), [timeline]);
 
   useEffect(() => {
     if (open) {
@@ -34,12 +36,29 @@ export function StealModal({
     }
   }, [open, currentSteal, eligiblePlayers]);
 
-  const getSlotLabel = (pos: number) => {
-    if (timeline.length === 0) return 'Único hueco';
-    if (pos === 0) return `Antes de ${timeline[0].song.year}`;
-    if (pos === timeline.length) return `Después de ${timeline[timeline.length - 1].song.year}`;
-    return `Entre ${timeline[pos - 1].song.year} y ${timeline[pos].song.year}`;
-  };
+  const slots = useMemo(
+    () =>
+      Array.from({ length: groups.length + 1 }, (_, slotIdx) => {
+        const position =
+          slotIdx === 0
+            ? 0
+            : slotIdx >= groups.length
+              ? timeline.length
+              : groups[slotIdx].startIndex;
+
+        const label =
+          groups.length === 0
+            ? 'Único hueco'
+            : slotIdx === 0
+              ? `Antes de ${groups[0].year}`
+              : slotIdx === groups.length
+                ? `Después de ${groups[groups.length - 1].year}`
+                : `Entre ${groups[slotIdx - 1].year} y ${groups[slotIdx].year}`;
+
+        return { position, label };
+      }),
+    [groups, timeline.length]
+  );
 
   const handleSave = () => {
     if (!selectedPlayerId || selectedPos === null) return;
@@ -118,15 +137,15 @@ export function StealModal({
                   2. Posición alternativa
                 </label>
                 <div className="space-y-2">
-                  {Array.from({ length: timeline.length + 1 }).map((_, pos) => {
-                    const isSameAsActive = activePosition === pos;
-                    const isPicked = selectedPos === pos;
+                  {slots.map(({ position, label }) => {
+                    const isSameAsActive = activePosition === position;
+                    const isPicked = selectedPos === position;
                     return (
                       <button
-                        key={pos}
+                        key={position}
                         type="button"
                         disabled={isSameAsActive}
-                        onClick={() => setSelectedPos(pos)}
+                        onClick={() => setSelectedPos(position)}
                         className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-sm font-bold transition ${
                           isSameAsActive
                             ? 'bg-zinc-900/40 border-zinc-800/60 text-zinc-600 cursor-not-allowed'
@@ -135,7 +154,7 @@ export function StealModal({
                               : 'bg-zinc-900 border-zinc-800 text-zinc-200 hover:border-zinc-600'
                         }`}
                       >
-                        <span>{getSlotLabel(pos)}</span>
+                        <span>{label}</span>
                         {isSameAsActive && (
                           <span className="text-[11px] font-semibold text-zinc-500">
                             Elegida por {activePlayerName}

@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Plus, Zap } from 'lucide-react';
 import type { Player, StealAttempt, TimelineCard } from '../types';
+import { groupTimelineByYear, type TimelineYearGroup } from '../utils/gameLogic';
 
 interface TimelineTrackProps {
   timeline: TimelineCard[];
@@ -11,6 +12,108 @@ interface TimelineTrackProps {
   players: Player[];
   label?: string;
   readOnly?: boolean;
+}
+
+function YearGroupCard({ group }: { group: TimelineYearGroup }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const count = group.cards.length;
+  const safeIndex = activeIndex % count;
+  const currentCard = group.cards[safeIndex];
+
+  useEffect(() => {
+    if (count <= 1) return;
+    const id = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [count]);
+
+  const handleNext = () => {
+    if (count <= 1) return;
+    setActiveIndex((prev) => (prev + 1) % count);
+  };
+
+  return (
+    <motion.div
+      layout
+      initial={{ scale: 0.85, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+      onClick={count > 1 ? handleNext : undefined}
+      role={count > 1 ? 'button' : undefined}
+      tabIndex={count > 1 ? 0 : undefined}
+      onKeyDown={
+        count > 1
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleNext();
+              }
+            }
+          : undefined
+      }
+      title={count > 1 ? 'Toca para ver la siguiente canción de este año' : undefined}
+      className={`w-28 h-28 rounded-2xl bg-gradient-to-b from-zinc-800/95 to-zinc-900 border p-2.5 flex flex-col justify-between shadow-lg snap-center overflow-hidden ${
+        count > 1
+          ? 'border-amber-400/50 cursor-pointer hover:border-amber-400/80'
+          : 'border-zinc-700/80'
+      }`}
+    >
+      <div className="flex items-start justify-between gap-1">
+        <span className="text-2xl font-black tracking-tight text-amber-300 leading-none">
+          {group.year}
+        </span>
+        {count > 1 && (
+          <span className="px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-[10px] font-black text-amber-200 leading-none">
+            x{count}
+          </span>
+        )}
+      </div>
+
+      <div className="min-h-[38px] flex flex-col justify-end overflow-hidden">
+        {count === 1 ? (
+          <div>
+            <p className="text-xs font-bold text-zinc-100 line-clamp-2 leading-snug">
+              {currentCard.song.title}
+            </p>
+            <p className="text-[10px] font-medium text-zinc-400 truncate mt-0.5">
+              {currentCard.song.artist}
+            </p>
+          </div>
+        ) : (
+          <>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentCard.song.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+              >
+                <p className="text-xs font-bold text-zinc-100 truncate leading-snug">
+                  {currentCard.song.title}
+                </p>
+                <p className="text-[10px] font-medium text-zinc-400 truncate mt-0.5">
+                  {currentCard.song.artist}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="flex items-center justify-center gap-1 mt-1.5" aria-hidden="true">
+              {group.cards.map((c, idx) => (
+                <span
+                  key={c.song.id}
+                  className={`h-1 rounded-full transition-all ${
+                    idx === safeIndex ? 'w-3 bg-amber-300' : 'w-1 bg-zinc-600'
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </motion.div>
+  );
 }
 
 export function TimelineTrack({
@@ -25,6 +128,8 @@ export function TimelineTrack({
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [scrollLeft, setScrollLeft] = useState(0);
   const [maxScroll, setMaxScroll] = useState(0);
+
+  const groups = useMemo(() => groupTimelineByYear(timeline), [timeline]);
 
   const stealer = stealAttempt
     ? players.find((p) => p.id === stealAttempt.playerId)
@@ -50,7 +155,7 @@ export function TimelineTrack({
       ro.disconnect();
       window.removeEventListener('resize', measureScroll);
     };
-  }, [timeline.length, measureScroll]);
+  }, [groups.length, measureScroll]);
 
   const handleScroll = () => {
     const el = scrollRef.current;
@@ -71,11 +176,17 @@ export function TimelineTrack({
     el.scrollBy({ left: direction * 260, behavior: 'smooth' });
   };
 
-  const getSlotHint = (pos: number) => {
-    if (timeline.length === 0) return 'Aquí';
-    if (pos === 0) return `< ${timeline[0].song.year}`;
-    if (pos === timeline.length) return `> ${timeline[timeline.length - 1].song.year}`;
-    return `${timeline[pos - 1].song.year}-${timeline[pos].song.year}`;
+  const getSlotPosition = (slotIdx: number): number => {
+    if (slotIdx === 0) return 0;
+    if (slotIdx >= groups.length) return timeline.length;
+    return groups[slotIdx].startIndex;
+  };
+
+  const getSlotHint = (slotIdx: number): string => {
+    if (groups.length === 0) return 'Aquí';
+    if (slotIdx === 0) return `< ${groups[0].year}`;
+    if (slotIdx === groups.length) return `> ${groups[groups.length - 1].year}`;
+    return `${groups[slotIdx - 1].year}-${groups[slotIdx].year}`;
   };
 
   const hasOverflow = maxScroll > 4;
@@ -117,14 +228,15 @@ export function TimelineTrack({
             !hasOverflow ? 'sm:justify-center' : ''
           }`}
         >
-          {Array.from({ length: timeline.length + 1 }).map((_, slotIdx) => {
-            const isSelected = selectedPosition === slotIdx;
-            const isStealSlot = stealAttempt?.position === slotIdx;
-            const card = timeline[slotIdx];
+          {Array.from({ length: groups.length + 1 }).map((_, slotIdx) => {
+            const targetPos = getSlotPosition(slotIdx);
+            const isSelected = selectedPosition === targetPos;
+            const isStealSlot = stealAttempt?.position === targetPos;
+            const group = groups[slotIdx];
 
             return (
               <motion.div
-                key={`slot-${slotIdx}`}
+                key={group ? `group-${group.year}` : 'slot-end'}
                 layout
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                 className="flex items-center gap-2.5 shrink-0"
@@ -134,7 +246,7 @@ export function TimelineTrack({
                   disabled={readOnly || !onSelectPosition}
                   whileHover={readOnly ? undefined : { scale: 1.05 }}
                   whileTap={readOnly ? undefined : { scale: 0.92 }}
-                  onClick={() => onSelectPosition?.(slotIdx)}
+                  onClick={() => onSelectPosition?.(targetPos)}
                   className={`relative flex flex-col items-center justify-center w-16 h-28 rounded-2xl border-2 transition-colors snap-center ${
                     readOnly ? 'cursor-default' : ''
                   } ${
@@ -167,27 +279,7 @@ export function TimelineTrack({
                   </span>
                 </motion.button>
 
-                {card && (
-                  <motion.div
-                    layout
-                    initial={{ scale: 0.85, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                    className="w-28 h-28 rounded-2xl bg-gradient-to-b from-zinc-800/95 to-zinc-900 border border-zinc-700/80 p-2.5 flex flex-col justify-between shadow-lg snap-center"
-                  >
-                    <span className="text-2xl font-black tracking-tight text-amber-300 leading-none">
-                      {card.song.year}
-                    </span>
-                    <div>
-                      <p className="text-xs font-bold text-zinc-100 line-clamp-2 leading-snug">
-                        {card.song.title}
-                      </p>
-                      <p className="text-[10px] font-medium text-zinc-400 truncate mt-0.5">
-                        {card.song.artist}
-                      </p>
-                    </div>
-                  </motion.div>
-                )}
+                {group && <YearGroupCard group={group} />}
               </motion.div>
             );
           })}
@@ -209,7 +301,7 @@ export function TimelineTrack({
       {hasOverflow && (
         <div className="hidden sm:flex items-center gap-3 px-12 pt-1">
           <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
-            {timeline[0]?.song.year ?? 'Inicio'}
+            {groups[0]?.year ?? 'Inicio'}
           </span>
           <input
             type="range"
@@ -221,7 +313,7 @@ export function TimelineTrack({
             className="w-full accent-amber-400 cursor-pointer h-1.5 bg-zinc-800 rounded-full"
           />
           <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
-            {timeline[timeline.length - 1]?.song.year ?? 'Fin'}
+            {groups[groups.length - 1]?.year ?? 'Fin'}
           </span>
         </div>
       )}
