@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import {
   Disc3,
   Loader2,
@@ -119,12 +120,34 @@ export function VinylPlayer({
 
       <div className="w-full max-w-xs mt-5 space-y-2.5">
         <div className="flex items-center justify-between text-xs font-semibold text-zinc-400 px-0.5">
-          <span className="inline-flex items-center gap-1.5 text-zinc-300">
-            <Volume2
-              className={`w-3.5 h-3.5 ${
-                provider === 'spotify' ? 'text-emerald-400' : 'text-amber-400'
-              }`}
-            />
+          <span className="inline-flex items-center gap-2 text-zinc-300">
+            {isPlaying ? (
+              <span className="inline-flex items-end gap-[2px] h-3.5 w-4" aria-hidden="true">
+                {[0, 1, 2, 3].map((bar) => (
+                  <motion.span
+                    key={bar}
+                    className={`w-[3px] rounded-full ${
+                      provider === 'spotify' ? 'bg-emerald-400' : 'bg-amber-400'
+                    }`}
+                    animate={{
+                      height: ['30%', '100%', '45%', '85%', '30%'],
+                    }}
+                    transition={{
+                      duration: 0.75 + bar * 0.12,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                      delay: bar * 0.1,
+                    }}
+                  />
+                ))}
+              </span>
+            ) : (
+              <Volume2
+                className={`w-3.5 h-3.5 ${
+                  provider === 'spotify' ? 'text-emerald-400' : 'text-amber-400'
+                }`}
+              />
+            )}
             {loading
               ? provider === 'spotify'
                 ? 'Conectando pista en Spotify...'

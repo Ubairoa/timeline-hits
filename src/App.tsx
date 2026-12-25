@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import type {
   AudioProvider,
   GameState,
@@ -39,11 +40,19 @@ import {
   type RoomConnection,
 } from './services/realtime';
 import { useSpotifyPlayer } from './hooks/useSpotifyPlayer';
+import { useItunesPlayer } from './hooks/useItunesPlayer';
 import { SetupScreen } from './screens/SetupScreen';
-import { GameScreen } from './screens/GameScreen';
+import { GameScreen, type ActiveTurnMedia } from './screens/GameScreen';
 import { RevealScreen } from './screens/RevealScreen';
 import { VictoryScreen } from './screens/VictoryScreen';
 import { ControllerScreen } from './screens/ControllerScreen';
+
+const SCREEN_TRANSITION = {
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -10 },
+  transition: { duration: 0.22, ease: 'easeOut' as const },
+};
 
 export function App() {
   const [state, setState] = useState<GameState | null>(() => loadGameState());
@@ -54,9 +63,9 @@ export function App() {
   const [spotifyLoading, setSpotifyLoading] = useState(false);
   const [spotifyError, setSpotifyError] = useState<string | null>(null);
 
-  // Online Realtime state
+  // Online Realtime & active turn media refs
   const roomConnRef = useRef<RoomConnection | null>(null);
-  const currentArtworkRef = useRef<string | undefined>(undefined);
+  const activeMediaRef = useRef<ActiveTurnMedia>({ provider: 'itunes' });
   const stateRef = useRef<GameState | null>(state);
   const lobbyPlayersRef = useRef<LobbyPlayer[]>([]);
 
@@ -76,13 +85,14 @@ export function App() {
   stateRef.current = state;
   lobbyPlayersRef.current = lobbyPlayers;
 
-  // Keep Spotify.Player alive at App level across turns & RevealScreen (Host / Local only)
+  // Persistent players at App level so audio continues smoothly into RevealScreen
   const spotifyPlayerEnabled =
     playMode !== 'online-player' &&
     Boolean(spotifyProfile) &&
     (state ? state.audioProvider === 'spotify' : audioProvider === 'spotify');
 
   const spotifyPlayer = useSpotifyPlayer(spotifyPlayerEnabled);
+  const itunesPlayer = useItunesPlayer();
 
   useEffect(() => {
     if (playMode === 'local') {
@@ -94,7 +104,6 @@ export function App() {
     }
   }, [state, playMode]);
 
-  // Broadcast Host state to all connected Controllers on every update
   useEffect(() => {
     if (playMode !== 'online-host' || !roomConnRef.current || !roomCode) return;
     roomConnRef.current.sendState({
@@ -194,10 +203,10 @@ export function App() {
     setState((prev) => (prev ? { ...prev, stealAttempt: steal } : prev));
   }, []);
 
-  const handleConfirmTurn = useCallback((artworkUrl?: string) => {
-    const resolvedArtwork = artworkUrl ?? currentArtworkRef.current;
-    setState((prev) => {
-      if (!prev || !prev.currentSong || prev.selectedPosition === null) return prev;
+  const handleConfirmTurn = useCallback(
+    (artworkUrl?: string) => {
+      const prev = stateRef.current;
+      if (!prev || !prev.currentSong || prev.selectedPosition === null) return;
 
       const activePlayer = prev.players[prev.currentPlayerIndex];
       const song = prev.currentSong;
@@ -213,6 +222,20 @@ export function App() {
         steal !== null &&
         isPlacementCorrect(activePlayer.timeline, song.year, steal.position);
 
+      const someoneWonCard = activeCorrect || stealCorrect;
+
+      // Audio behavior on RevealScreen:
+      // - Hit (active or steal): keep playing in background!
+      // - Miss (nobody got it): fade-out iTunes or pause Spotify!
+      if (!someoneWonCard) {
+        if (activeMediaRef.current.provider === 'spotify') {
+          spotifyPlayer.pause();
+        } else {
+          itunesPlayer.fadeOutAndPause(450);
+        }
+      }
+
+      const resolvedArtwork = artworkUrl ?? activeMediaRef.current.artworkUrl;
       const cardWinnerId = activeCorrect
         ? activePlayer.id
         : stealCorrect && steal
@@ -258,14 +281,12 @@ export function App() {
         };
       });
 
-      const reachedGoal = updatedPlayers.some((p) => p.timeline.length >= prev.goal);
-
       if (isSolo) {
         const soloWinnerId =
           updatedPlayers[0].timeline.length >= prev.goal
             ? updatedPlayers[0].id
             : null;
-        return {
+        setState({
           ...prev,
           phase: 'reveal',
           players: updatedPlayers,
@@ -281,9 +302,11 @@ export function App() {
             winnerPlayerId: cardWinnerId,
             bonusTokenClaimed: false,
           },
-        };
+        });
+        return;
       }
 
+      const reachedGoal = updatedPlayers.some((p) => p.timeline.length >= prev.goal);
       const finalRoundActive = prev.finalRoundActive || reachedGoal;
       const roundFinished = isEndOfCurrentRound(prev);
 
@@ -297,7 +320,7 @@ export function App() {
             )
           : { winnerId: null, tiedIds: [] };
 
-      return {
+      setState({
         ...prev,
         phase: 'reveal',
         players: updatedPlayers,
@@ -319,9 +342,10 @@ export function App() {
           winnerPlayerId: cardWinnerId,
           bonusTokenClaimed: false,
         },
-      };
-    });
-  }, []);
+      });
+    },
+    [itunesPlayer, spotifyPlayer]
+  );
 
   const handleHostIncomingAction = useCallback(
     (action: ControllerAction) => {
@@ -361,8 +385,7 @@ export function App() {
 
       if (action.type === 'player:confirm_turn') {
         if (activePlayer?.id === action.playerId && current.selectedPosition !== null) {
-          spotifyPlayer.pause();
-          handleConfirmTurn(currentArtworkRef.current);
+          handleConfirmTurn(activeMediaRef.current.artworkUrl);
         }
         return;
       }
@@ -389,7 +412,7 @@ export function App() {
         }
       }
     },
-    [handleConfirmTurn, handleSelectPosition, handleSetSteal, spotifyPlayer]
+    [handleConfirmTurn, handleSelectPosition, handleSetSteal]
   );
 
   const handleCreateOnlineRoom = () => {
@@ -419,6 +442,8 @@ export function App() {
   };
 
   const handleCloseOnlineRoom = () => {
+    itunesPlayer.pause();
+    spotifyPlayer.pause();
     roomConnRef.current?.close();
     roomConnRef.current = null;
     setRoomCode(null);
@@ -516,6 +541,8 @@ export function App() {
   };
 
   const handleSkipSong = () => {
+    itunesPlayer.pause();
+    spotifyPlayer.pause();
     setState((prev) => {
       if (!prev) return prev;
       const nextSong = drawNextSong(
@@ -537,6 +564,7 @@ export function App() {
   };
 
   const handleSwitchToItunes = () => {
+    spotifyPlayer.pause();
     setAudioProvider('itunes');
     setState((prev) => (prev ? { ...prev, audioProvider: 'itunes' } : prev));
   };
@@ -562,6 +590,9 @@ export function App() {
   };
 
   const handleNextTurn = () => {
+    itunesPlayer.pause();
+    spotifyPlayer.pause();
+
     setState((prev) => {
       if (!prev) return prev;
 
@@ -626,18 +657,37 @@ export function App() {
     });
   };
 
-  const handleResetGame = () => {
-    spotifyPlayer.pause();
-    if (playMode === 'online-host') {
-      setState(null);
+  const handleToggleRevealAudio = async () => {
+    const media = activeMediaRef.current;
+    if (media.provider === 'spotify' && media.spotifyUri) {
+      await spotifyPlayer.playOrToggleUri(media.spotifyUri);
       return;
     }
+    await itunesPlayer.togglePlay();
+  };
+
+  const handleResetGame = () => {
+    itunesPlayer.pause();
+    spotifyPlayer.pause();
     setState(null);
   };
 
-  // Online Controller view
+  const revealAudioIsPlaying =
+    activeMediaRef.current.provider === 'spotify'
+      ? spotifyPlayer.isPlaying
+      : itunesPlayer.isPlaying;
+
+  const revealCanToggleAudio =
+    activeMediaRef.current.provider === 'spotify'
+      ? Boolean(activeMediaRef.current.spotifyUri && spotifyPlayer.isReady)
+      : itunesPlayer.hasAudio;
+
+  let screenKey = 'setup';
+  let screenContent: React.ReactNode = null;
+
   if (playMode === 'online-player' && roomCode) {
-    return (
+    screenKey = `controller-${remoteRoomState?.phase ?? 'lobby'}`;
+    screenContent = (
       <ControllerScreen
         roomCode={roomCode}
         playerId={controllerId}
@@ -675,10 +725,9 @@ export function App() {
         onLeaveRoom={handleCloseOnlineRoom}
       />
     );
-  }
-
-  if (!state || state.phase === 'setup') {
-    return (
+  } else if (!state || state.phase === 'setup') {
+    screenKey = 'setup';
+    screenContent = (
       <SetupScreen
         audioProvider={audioProvider}
         onChangeAudioProvider={setAudioProvider}
@@ -700,21 +749,19 @@ export function App() {
         onStartOnlineGame={handleStartOnlineGame}
       />
     );
-  }
-
-  if (state.phase === 'victory') {
+  } else if (state.phase === 'victory') {
+    screenKey = 'victory';
     const winner =
       state.players.find((p) => p.id === state.winnerId) ?? state.players[0];
-    return (
+    screenContent = (
       <VictoryScreen
         winner={winner}
         players={state.players}
         onNewGame={handleResetGame}
       />
     );
-  }
-
-  if (state.phase === 'reveal' && state.lastOutcome) {
+  } else if (state.phase === 'reveal' && state.lastOutcome) {
+    screenKey = `reveal-${state.lastOutcome.song.id}`;
     const roundFinished = isEndOfCurrentRound(state);
     const pendingTie =
       !state.winnerId &&
@@ -730,34 +777,55 @@ export function App() {
             ? 'Siguiente turno (Ronda final)'
             : undefined;
 
-    return (
+    screenContent = (
       <RevealScreen
         outcome={state.lastOutcome}
         players={state.players}
         hasWinner={Boolean(state.winnerId)}
         nextButtonLabel={nextLabel}
+        isAudioPlaying={revealAudioIsPlaying}
+        canToggleAudio={revealCanToggleAudio}
+        onToggleAudio={handleToggleRevealAudio}
         onClaimBonusToken={handleClaimBonusToken}
         onNextTurn={handleNextTurn}
+      />
+    );
+  } else {
+    screenKey = `playing-${state.currentPlayerIndex}-${state.currentSong?.id ?? 'none'}`;
+    screenContent = (
+      <GameScreen
+        state={state}
+        spotifyPlayer={spotifyPlayer}
+        itunesPlayer={itunesPlayer}
+        hostRoomCode={playMode === 'online-host' ? roomCode : null}
+        onSelectPosition={handleSelectPosition}
+        onSetSteal={handleSetSteal}
+        onConfirmTurn={handleConfirmTurn}
+        onTurnMediaReady={(media) => {
+          activeMediaRef.current = media;
+        }}
+        onSkipSong={handleSkipSong}
+        onSwitchToItunes={handleSwitchToItunes}
+        onReconnectSpotify={handleConnectSpotify}
+        onResetGame={handleResetGame}
       />
     );
   }
 
   return (
-    <GameScreen
-      state={state}
-      spotifyPlayer={spotifyPlayer}
-      hostRoomCode={playMode === 'online-host' ? roomCode : null}
-      onSelectPosition={handleSelectPosition}
-      onSetSteal={handleSetSteal}
-      onConfirmTurn={handleConfirmTurn}
-      onArtworkReady={(url) => {
-        currentArtworkRef.current = url;
-      }}
-      onSkipSong={handleSkipSong}
-      onSwitchToItunes={handleSwitchToItunes}
-      onReconnectSpotify={handleConnectSpotify}
-      onResetGame={handleResetGame}
-    />
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={screenKey}
+          initial={SCREEN_TRANSITION.initial}
+          animate={SCREEN_TRANSITION.animate}
+          exit={SCREEN_TRANSITION.exit}
+          transition={SCREEN_TRANSITION.transition}
+        >
+          {screenContent}
+        </motion.div>
+      </AnimatePresence>
+    </MotionConfig>
   );
 }
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   AlertTriangle,
   Calendar,
@@ -532,20 +533,35 @@ export function SetupScreen({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <motion.div
+                initial="hidden"
+                animate="show"
+                variants={{
+                  hidden: {},
+                  show: { transition: { staggerChildren: 0.03 } },
+                }}
+                className="grid grid-cols-2 gap-2"
+              >
                 {GENRE_PACKS.map((pack) => {
                   const isActive = selectedPacks.includes(pack.id);
                   const count = byPack[pack.id] ?? 0;
                   return (
-                    <button
+                    <motion.button
                       key={pack.id}
                       type="button"
                       aria-pressed={isActive}
+                      variants={{
+                        hidden: { opacity: 0, y: 8 },
+                        show: { opacity: isActive ? 1 : 0.45, y: 0 },
+                      }}
+                      animate={{ opacity: isActive ? 1 : 0.45 }}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => togglePack(pack.id)}
-                      className={`p-3 rounded-2xl border-2 text-left transition-all active:scale-[0.98] flex flex-col justify-between min-h-[76px] ${
+                      className={`p-3 rounded-2xl border-2 text-left transition-colors flex flex-col justify-between min-h-[76px] ${
                         isActive
                           ? ACCENT_ACTIVE[pack.accent]
-                          : 'border-zinc-800/70 bg-zinc-950/60 opacity-45 hover:opacity-75'
+                          : 'border-zinc-800/70 bg-zinc-950/60 hover:opacity-75'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-1">
@@ -567,10 +583,10 @@ export function SetupScreen({
                       <span className="text-[10px] text-zinc-400 line-clamp-1 mt-1">
                         {pack.subtitle}
                       </span>
-                    </button>
+                    </motion.button>
                   );
                 })}
-              </div>
+              </motion.div>
 
               {!hasSelectedGenres && (
                 <div className="mt-2.5 flex items-center gap-2 p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold">
@@ -806,9 +822,11 @@ export function SetupScreen({
       {!isOnlinePlayer && (
         <div className="pt-6 sticky bottom-0 bg-gradient-to-t from-zinc-950 via-zinc-950/95 to-transparent">
           {modeTab === 'local' ? (
-            <button
+            <motion.button
               type="button"
               disabled={!canStartLocal}
+              whileHover={canStartLocal ? { scale: 1.02 } : undefined}
+              whileTap={canStartLocal ? { scale: 0.97 } : undefined}
               onClick={() =>
                 onStartLocalGame(
                   selectedPacks,
@@ -819,7 +837,7 @@ export function SetupScreen({
                   popularityFilter
                 )
               }
-              className="w-full py-4 rounded-2xl font-black text-lg text-zinc-950 bg-gradient-to-r from-amber-400 via-rose-400 to-amber-300 shadow-[0_0_30px_rgba(251,191,36,0.35)] inline-flex items-center justify-center gap-2 disabled:opacity-40 active:scale-[0.98] transition"
+              className="w-full py-4 rounded-2xl font-black text-lg text-zinc-950 bg-gradient-to-r from-amber-400 via-rose-400 to-amber-300 shadow-[0_0_30px_rgba(251,191,36,0.35)] inline-flex items-center justify-center gap-2 disabled:opacity-40 transition-opacity"
             >
               <Play className="w-5 h-5 fill-zinc-950" />
               {!hasSelectedGenres
@@ -827,11 +845,13 @@ export function SetupScreen({
                 : validLocalPlayers.length === 1
                   ? `Jugar en solitario (${matchingSongs})`
                   : `Empezar partida (${matchingSongs})`}
-            </button>
+            </motion.button>
           ) : (
-            <button
+            <motion.button
               type="button"
               disabled={!canStartOnline}
+              whileHover={canStartOnline ? { scale: 1.02 } : undefined}
+              whileTap={canStartOnline ? { scale: 0.97 } : undefined}
               onClick={() =>
                 onStartOnlineGame(
                   selectedPacks,
@@ -841,7 +861,7 @@ export function SetupScreen({
                   popularityFilter
                 )
               }
-              className="w-full py-4 rounded-2xl font-black text-lg text-zinc-950 bg-gradient-to-r from-emerald-400 via-amber-300 to-rose-400 shadow-[0_0_30px_rgba(52,211,153,0.35)] inline-flex items-center justify-center gap-2 disabled:opacity-40 active:scale-[0.98] transition"
+              className="w-full py-4 rounded-2xl font-black text-lg text-zinc-950 bg-gradient-to-r from-emerald-400 via-amber-300 to-rose-400 shadow-[0_0_30px_rgba(52,211,153,0.35)] inline-flex items-center justify-center gap-2 disabled:opacity-40 transition-opacity"
             >
               <Play className="w-5 h-5 fill-zinc-950" />
               {!hasSelectedGenres
@@ -851,7 +871,7 @@ export function SetupScreen({
                     ? `Esperando jugadores (${lobbyPlayers.length}/2 mín.)`
                     : `Empezar sala (${lobbyPlayers.length} jugadores)`
                   : 'Crea una sala arriba para empezar'}
-            </button>
+            </motion.button>
           )}
         </div>
       )}

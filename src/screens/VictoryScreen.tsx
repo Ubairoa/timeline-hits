@@ -27,7 +27,11 @@ export function VictoryScreen({ winner, players, onNewGame }: VictoryScreenProps
           <Trophy className="w-10 h-10 text-zinc-950" />
         </motion.div>
 
-        <div>
+        <motion.div
+          initial={{ opacity: 0, y: 12, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ delay: 0.12, type: 'spring', stiffness: 300, damping: 22 }}
+        >
           <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">
             {isSolo ? '¡Reto completado!' : '¡Victoria!'}
           </p>
@@ -35,7 +39,7 @@ export function VictoryScreen({ winner, players, onNewGame }: VictoryScreenProps
           <p className="text-sm text-zinc-400 mt-1">
             Completó su línea temporal con {winner.timeline.length} temazos
           </p>
-        </div>
+        </motion.div>
       </div>
 
       <div className="my-6 space-y-5 flex-1 relative z-10">

@@ -1,26 +1,35 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Coins, Layers, RotateCcw, Sparkles, Wifi, Zap } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import type { GameState, StealAttempt, TrackMedia } from '../types';
+import type { AudioProvider, GameState, StealAttempt } from '../types';
 import { fetchTrackMedia } from '../services/itunes';
 import {
   resolveSpotifyTrack,
   type SpotifyTrackInfo,
 } from '../services/spotify';
 import type { SpotifyPlayerController } from '../hooks/useSpotifyPlayer';
+import type { ItunesPlayerController } from '../hooks/useItunesPlayer';
 import { VinylPlayer, type VinylPlayerError } from '../components/VinylPlayer';
 import { TimelineTrack } from '../components/TimelineTrack';
 import { TimelinesModal } from '../components/TimelinesModal';
 import { StealModal } from '../components/StealModal';
 
+export interface ActiveTurnMedia {
+  provider: AudioProvider;
+  artworkUrl?: string;
+  spotifyUri?: string;
+  previewUrl?: string;
+}
+
 interface GameScreenProps {
   state: GameState;
   spotifyPlayer: SpotifyPlayerController;
+  itunesPlayer: ItunesPlayerController;
   hostRoomCode: string | null;
   onSelectPosition: (position: number) => void;
   onSetSteal: (steal: StealAttempt | null) => void;
   onConfirmTurn: (artworkUrl?: string) => void;
-  onArtworkReady?: (artworkUrl?: string) => void;
+  onTurnMediaReady?: (media: ActiveTurnMedia) => void;
   onSkipSong: () => void;
   onSwitchToItunes: () => void;
   onReconnectSpotify: () => void;
@@ -30,11 +39,12 @@ interface GameScreenProps {
 export function GameScreen({
   state,
   spotifyPlayer,
+  itunesPlayer,
   hostRoomCode,
   onSelectPosition,
   onSetSteal,
   onConfirmTurn,
-  onArtworkReady,
+  onTurnMediaReady,
   onSkipSong,
   onSwitchToItunes,
   onReconnectSpotify,
@@ -45,13 +55,8 @@ export function GameScreen({
   const usingSpotify =
     state.audioProvider === 'spotify' && !turnFallbackToItunes;
 
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [itunesMedia, setItunesMedia] = useState<TrackMedia | null>(null);
-  const [itunesPlaying, setItunesPlaying] = useState(false);
-  const [itunesCurrentTime, setItunesCurrentTime] = useState(0);
-  const [itunesDuration, setItunesDuration] = useState(30);
-
   const [spotifyTrack, setSpotifyTrack] = useState<SpotifyTrackInfo | null>(null);
+  const [itunesArtwork, setItunesArtwork] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState<VinylPlayerError | null>(null);
   const [showTimelines, setShowTimelines] = useState(false);
@@ -79,6 +84,7 @@ export function GameScreen({
     setTurnFallbackToItunes(false);
     setAutoSkipCount(0);
     spotifyPlayer.clearError();
+    itunesPlayer.clearError();
   }, [currentSong?.id, state.audioProvider]);
 
   // Auto-fallback to iTunes for this turn if Spotify SDK reports a runtime error
@@ -94,25 +100,17 @@ export function GameScreen({
 
   // Resolve track for current turn (Spotify first, automatic iTunes fallback on failure)
   useEffect(() => {
-    const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      audio.currentTime = 0;
-    }
-    setItunesPlaying(false);
-    setItunesCurrentTime(0);
-    setItunesDuration(30);
-
+    itunesPlayer.loadUrl(null);
     if (state.audioProvider === 'spotify') {
       spotifyPlayer.pause();
       spotifyPlayer.resetTrack();
     }
 
     if (!currentSong) {
-      setItunesMedia(null);
       setSpotifyTrack(null);
+      setItunesArtwork(undefined);
       setLoading(false);
-      onArtworkReady?.(undefined);
+      onTurnMediaReady?.({ provider: usingSpotify ? 'spotify' : 'itunes' });
       setFetchError({
         code: 'NOT_FOUND',
         message: 'No quedan más canciones disponibles en el mazo.',
@@ -125,8 +123,8 @@ export function GameScreen({
 
     setLoading(true);
     setFetchError(null);
-    setItunesMedia(null);
     setSpotifyTrack(null);
+    setItunesArtwork(undefined);
 
     if (usingSpotify) {
       resolveSpotifyTrack(currentSong, controller.signal)
@@ -135,7 +133,11 @@ export function GameScreen({
           if (result) {
             console.log('[Spotify] Resolved track for turn:', result.uri);
             setSpotifyTrack(result);
-            onArtworkReady?.(result.artworkUrl);
+            onTurnMediaReady?.({
+              provider: 'spotify',
+              artworkUrl: result.artworkUrl,
+              spotifyUri: result.uri,
+            });
             setLoading(false);
           } else {
             console.error(
@@ -157,8 +159,13 @@ export function GameScreen({
         .then((result) => {
           if (cancelled) return;
           if (result) {
-            setItunesMedia(result);
-            onArtworkReady?.(result.artworkUrl);
+            itunesPlayer.loadUrl(result.previewUrl);
+            setItunesArtwork(result.artworkUrl);
+            onTurnMediaReady?.({
+              provider: 'itunes',
+              artworkUrl: result.artworkUrl,
+              previewUrl: result.previewUrl,
+            });
             setLoading(false);
           } else if (autoSkipCount < 3) {
             setAutoSkipCount((c) => c + 1);
@@ -187,13 +194,6 @@ export function GameScreen({
     };
   }, [currentSong?.id, usingSpotify]);
 
-  useEffect(() => {
-    return () => {
-      audioRef.current?.pause();
-      spotifyPlayer.pause();
-    };
-  }, []);
-
   const handleTogglePlay = async () => {
     if (usingSpotify) {
       if (!spotifyTrack) return;
@@ -207,26 +207,7 @@ export function GameScreen({
       return;
     }
 
-    const audio = audioRef.current;
-    if (!audio || !itunesMedia?.previewUrl) return;
-
-    if (itunesPlaying) {
-      audio.pause();
-      setItunesPlaying(false);
-      return;
-    }
-
-    try {
-      setFetchError(null);
-      await audio.play();
-      setItunesPlaying(true);
-    } catch {
-      setItunesPlaying(false);
-      setFetchError({
-        code: 'PLAYBACK',
-        message: 'No se pudo reproducir el audio. Prueba a cambiar de canción.',
-      });
-    }
+    await itunesPlayer.togglePlay();
   };
 
   const handleRestart = async () => {
@@ -240,35 +221,25 @@ export function GameScreen({
       return;
     }
 
-    const audio = audioRef.current;
-    if (!audio || !itunesMedia?.previewUrl) return;
-    audio.currentTime = 0;
-    setItunesCurrentTime(0);
-    try {
-      await audio.play();
-      setItunesPlaying(true);
-    } catch {
-      setFetchError({
-        code: 'PLAYBACK',
-        message: 'No se pudo reiniciar el audio.',
-      });
-    }
+    await itunesPlayer.restart();
   };
 
   const handleConfirm = () => {
-    audioRef.current?.pause();
-    spotifyPlayer.pause();
-    const artwork = usingSpotify
-      ? spotifyTrack?.artworkUrl
-      : itunesMedia?.artworkUrl;
+    const artwork = usingSpotify ? spotifyTrack?.artworkUrl : itunesArtwork;
     onConfirmTurn(artwork);
   };
 
+  const activeError: VinylPlayerError | null =
+    fetchError ??
+    (!usingSpotify && itunesPlayer.error
+      ? { code: 'PLAYBACK', message: itunesPlayer.error }
+      : null);
+
   const playerLoading =
-    loading || (usingSpotify && !spotifyPlayer.isReady && !fetchError);
+    loading || (usingSpotify && !spotifyPlayer.isReady && !activeError);
   const canPlay = usingSpotify
     ? Boolean(spotifyTrack && spotifyPlayer.isReady)
-    : Boolean(itunesMedia?.previewUrl);
+    : itunesPlayer.hasAudio;
 
   const isSolo = state.players.length === 1;
 
@@ -296,7 +267,7 @@ export function GameScreen({
 
   const handleResetConfirm = () => {
     if (window.confirm('¿Salir de la partida actual y volver al inicio?')) {
-      audioRef.current?.pause();
+      itunesPlayer.pause();
       spotifyPlayer.pause();
       onResetGame();
     }
@@ -304,31 +275,6 @@ export function GameScreen({
 
   return (
     <div className="min-h-dvh flex flex-col justify-between max-w-md sm:max-w-3xl lg:max-w-5xl mx-auto px-4 pt-4 pb-6">
-      {!usingSpotify && itunesMedia?.previewUrl && (
-        <audio
-          ref={audioRef}
-          src={itunesMedia.previewUrl}
-          preload="auto"
-          onTimeUpdate={(e) => setItunesCurrentTime(e.currentTarget.currentTime)}
-          onLoadedMetadata={(e) => {
-            if (Number.isFinite(e.currentTarget.duration) && e.currentTarget.duration > 0) {
-              setItunesDuration(e.currentTarget.duration);
-            }
-          }}
-          onEnded={() => {
-            setItunesPlaying(false);
-            setItunesCurrentTime(itunesDuration);
-          }}
-          onError={() => {
-            setItunesPlaying(false);
-            setFetchError({
-              code: 'PLAYBACK',
-              message: 'No se pudo reproducir el audio. Prueba a cambiar de canción.',
-            });
-          }}
-        />
-      )}
-
       <header className="max-w-md mx-auto w-full space-y-3">
         {suddenDeathNames ? (
           <div className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-100 text-xs font-black text-center">
@@ -390,14 +336,16 @@ export function GameScreen({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setShowTimelines(true)}
-              className="h-10 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 text-xs font-bold inline-flex items-center gap-1.5 active:scale-95 transition"
-            >
-              <Layers className="w-4 h-4 text-emerald-400" />
-              Todos
-            </button>
+            {!isSolo && (
+              <button
+                type="button"
+                onClick={() => setShowTimelines(true)}
+                className="h-10 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 text-xs font-bold inline-flex items-center gap-1.5 active:scale-95 transition"
+              >
+                <Layers className="w-4 h-4 text-emerald-400" />
+                Todos
+              </button>
+            )}
             <button
               type="button"
               onClick={handleResetConfirm}
@@ -430,17 +378,22 @@ export function GameScreen({
       <main className="flex-1 flex flex-col items-center justify-center my-3 max-w-md mx-auto w-full">
         <VinylPlayer
           provider={usingSpotify ? 'spotify' : 'itunes'}
-          isPlaying={usingSpotify ? spotifyPlayer.isPlaying : itunesPlaying}
+          isPlaying={usingSpotify ? spotifyPlayer.isPlaying : itunesPlayer.isPlaying}
           canPlay={canPlay}
           loading={playerLoading}
-          currentSeconds={usingSpotify ? spotifyPlayer.positionMs / 1000 : itunesCurrentTime}
-          durationSeconds={usingSpotify ? spotifyPlayer.durationMs / 1000 : itunesDuration}
-          error={fetchError}
+          currentSeconds={
+            usingSpotify ? spotifyPlayer.positionMs / 1000 : itunesPlayer.currentTime
+          }
+          durationSeconds={
+            usingSpotify ? spotifyPlayer.durationMs / 1000 : itunesPlayer.duration
+          }
+          error={activeError}
           onTogglePlay={handleTogglePlay}
           onRestart={handleRestart}
           onSkipSong={() => {
             setAutoSkipCount(0);
             spotifyPlayer.clearError();
+            itunesPlayer.clearError();
             onSkipSong();
           }}
           onSwitchToItunes={onSwitchToItunes}
@@ -464,14 +417,16 @@ export function GameScreen({
 
         <div className="max-w-md mx-auto w-full space-y-2 pt-1">
           {state.selectedPosition !== null ? (
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
               onClick={handleConfirm}
-              className="w-full py-4 rounded-2xl font-black text-lg text-zinc-950 bg-gradient-to-r from-amber-400 via-amber-300 to-emerald-300 shadow-[0_0_28px_rgba(251,191,36,0.35)] inline-flex items-center justify-center gap-2 active:scale-[0.98] transition"
+              className="w-full py-4 rounded-2xl font-black text-lg text-zinc-950 bg-gradient-to-r from-amber-400 via-amber-300 to-emerald-300 shadow-[0_0_28px_rgba(251,191,36,0.35)] inline-flex items-center justify-center gap-2 transition"
             >
               <Check className="w-5 h-5 stroke-[3]" />
               Confirmar posición
-            </button>
+            </motion.button>
           ) : (
             <div className="w-full py-3.5 rounded-2xl bg-zinc-900/70 border border-zinc-800 text-center text-sm font-semibold text-zinc-400">
               {hostRoomCode

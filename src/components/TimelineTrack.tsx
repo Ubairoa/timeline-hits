@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Plus, Zap } from 'lucide-react';
 import type { Player, StealAttempt, TimelineCard } from '../types';
 
@@ -122,13 +123,20 @@ export function TimelineTrack({
             const card = timeline[slotIdx];
 
             return (
-              <div key={`slot-${slotIdx}`} className="flex items-center gap-2.5 shrink-0">
-                <button
+              <motion.div
+                key={`slot-${slotIdx}`}
+                layout
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                className="flex items-center gap-2.5 shrink-0"
+              >
+                <motion.button
                   type="button"
                   disabled={readOnly || !onSelectPosition}
+                  whileHover={readOnly ? undefined : { scale: 1.05 }}
+                  whileTap={readOnly ? undefined : { scale: 0.92 }}
                   onClick={() => onSelectPosition?.(slotIdx)}
-                  className={`relative flex flex-col items-center justify-center w-16 h-28 rounded-2xl border-2 transition-all snap-center ${
-                    readOnly ? 'cursor-default' : 'active:scale-95'
+                  className={`relative flex flex-col items-center justify-center w-16 h-28 rounded-2xl border-2 transition-colors snap-center ${
+                    readOnly ? 'cursor-default' : ''
                   } ${
                     isSelected
                       ? 'bg-amber-400/20 border-amber-400 text-amber-300 shadow-[0_0_24px_rgba(251,191,36,0.35)] scale-105'
@@ -157,10 +165,16 @@ export function TimelineTrack({
                   <span className="mt-2 text-[10px] font-bold tracking-tight text-center leading-tight px-1">
                     {getSlotHint(slotIdx)}
                   </span>
-                </button>
+                </motion.button>
 
                 {card && (
-                  <div className="w-28 h-28 rounded-2xl bg-gradient-to-b from-zinc-800/95 to-zinc-900 border border-zinc-700/80 p-2.5 flex flex-col justify-between shadow-lg snap-center">
+                  <motion.div
+                    layout
+                    initial={{ scale: 0.85, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                    className="w-28 h-28 rounded-2xl bg-gradient-to-b from-zinc-800/95 to-zinc-900 border border-zinc-700/80 p-2.5 flex flex-col justify-between shadow-lg snap-center"
+                  >
                     <span className="text-2xl font-black tracking-tight text-amber-300 leading-none">
                       {card.song.year}
                     </span>
@@ -172,9 +186,9 @@ export function TimelineTrack({
                         {card.song.artist}
                       </p>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </motion.div>
             );
           })}
         </div>
