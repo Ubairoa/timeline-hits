@@ -225,7 +225,7 @@ export function TimelineTrack({
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className={`flex-1 flex items-center gap-2.5 overflow-x-auto pb-3 pt-2 px-1 timeline-scrollbar snap-x sm:snap-none ${
+          className={`flex-1 flex items-center gap-2.5 overflow-x-auto pb-3 pt-2 px-1 no-scrollbar snap-x sm:snap-none ${
             !hasOverflow ? 'sm:justify-center' : ''
           }`}
         >

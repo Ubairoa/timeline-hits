@@ -78,10 +78,22 @@ export const GENRE_PACKS: PackInfo[] = [
 
 export const ALL_GENRE_IDS: GenrePackId[] = GENRE_PACKS.map((p) => p.id);
 
+export const SONGS: Song[] = rawSongs as Song[];
+
+function getTopPercentileThreshold(songs: Song[], topFraction: number): number {
+  if (songs.length === 0) return 0;
+  const sorted = songs
+    .map((s) => s.popularity ?? 0)
+    .sort((a, b) => b - a);
+  const idx = Math.min(
+    sorted.length - 1,
+    Math.max(0, Math.floor(sorted.length * topFraction) - 1)
+  );
+  return sorted[idx];
+}
+
 export const POPULARITY_THRESHOLDS: Record<PopularityFilter, number> = {
   all: 0,
-  popular: 75,
-  mega: 85,
+  popular: getTopPercentileThreshold(SONGS, 0.7),
+  mega: getTopPercentileThreshold(SONGS, 0.35),
 };
-
-export const SONGS: Song[] = rawSongs as Song[];
