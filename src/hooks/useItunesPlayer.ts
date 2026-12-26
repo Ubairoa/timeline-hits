@@ -7,6 +7,7 @@ export interface ItunesPlayerController {
   hasAudio: boolean;
   error: string | null;
   loadUrl: (url: string | null) => void;
+  play: (silentOnBlock?: boolean) => Promise<boolean>;
   togglePlay: () => Promise<void>;
   restart: () => Promise<void>;
   pause: () => void;
@@ -142,6 +143,32 @@ export function useItunesPlayer(): ItunesPlayerController {
     [cancelFade]
   );
 
+  const play = useCallback(
+    async (silentOnBlock = false): Promise<boolean> => {
+      const audio = audioRef.current;
+      if (!audio || !loadedUrlRef.current) return false;
+
+      cancelFade();
+
+      try {
+        setError(null);
+        if (audio.ended || (audio.duration > 0 && audio.currentTime >= audio.duration - 0.1)) {
+          audio.currentTime = 0;
+        }
+        await audio.play();
+        setIsPlaying(true);
+        return true;
+      } catch {
+        setIsPlaying(false);
+        if (!silentOnBlock) {
+          setError('No se pudo reproducir el audio. Prueba a cambiar de canción.');
+        }
+        return false;
+      }
+    },
+    [cancelFade]
+  );
+
   const togglePlay = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio || !loadedUrlRef.current) return;
@@ -154,18 +181,8 @@ export function useItunesPlayer(): ItunesPlayerController {
       return;
     }
 
-    try {
-      setError(null);
-      if (audio.ended || (audio.duration > 0 && audio.currentTime >= audio.duration - 0.1)) {
-        audio.currentTime = 0;
-      }
-      await audio.play();
-      setIsPlaying(true);
-    } catch {
-      setIsPlaying(false);
-      setError('No se pudo reproducir el audio. Prueba a cambiar de canción.');
-    }
-  }, [cancelFade]);
+    await play(false);
+  }, [cancelFade, play]);
 
   const restart = useCallback(async () => {
     const audio = audioRef.current;
@@ -194,6 +211,7 @@ export function useItunesPlayer(): ItunesPlayerController {
     hasAudio,
     error,
     loadUrl,
+    play,
     togglePlay,
     restart,
     pause,

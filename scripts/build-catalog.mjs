@@ -15,7 +15,7 @@ const VARIANT_TITLE_REGEX =
   /\b(remix|edit|radio edit|live|acoustic|acústico|remaster(?:ed)?|version|club mix|extended|mix|mashup)\b/i;
 
 const COMPILATION_ALBUM_REGEX =
-  /\b(greatest hits|best of|anthology|collection|essential|éxitos|exitos|recopilatorio|now that's what i call|hits of|ultimate|definitive|gold|platinum|superhits|playlist|compilation|top 100|100 hits|party hits|club hits|summer hits|lo mejor de|grandes éxitos|grandes exitos|anniversary|deluxe edition|remastered)\b/i;
+  /\b(greatest hits|best of|anthology|collection|essential|éxitos|exitos|recopilatorio|now that's what i call|hits of|ultimate|definitive|gold|platinum|superhits|playlist|compilation|top 100|100 hits|party hits|club hits|summer hits|lo mejor de|grandes éxitos|grandes exitos|anniversary|deluxe|remaster(?:ed)?|live|unplugged|box set|complete|retrospective|legacy|chronicle|singles|very best|all time|number ones)\b/i;
 
 const PACK_SEEDS = {
   pop_internacional: {
@@ -521,6 +521,45 @@ async function cleanExistingCatalog() {
   }
 }
 
+async function resolveEarliestOriginalYear(song) {
+  const isSoundtrack = song.pack === 'bandas_sonoras';
+  const query = `${song.artist} ${song.title}`;
+  const items = await fetchItunesTracksForQuery(query, 'US', 20);
+  const targetTitle = normalizeBaseTitle(song.title);
+  const targetArtist = normalizePrimaryArtist(song.artist);
+
+  let earliestStudio = null;
+  let earliestAny = null;
+
+  for (const r of items) {
+    if (!r.trackName || !r.artistName || !r.releaseDate) continue;
+    if (HARD_EXCLUDE_TITLE_REGEX.test(r.trackName)) continue;
+    if (normalizeBaseTitle(r.trackName) !== targetTitle) continue;
+    const ra = normalizePrimaryArtist(r.artistName);
+    if (!ra || (ra !== targetArtist && !ra.includes(targetArtist) && !targetArtist.includes(ra))) {
+      continue;
+    }
+
+    const year = extractYear(r.releaseDate);
+    if (!year) continue;
+
+    const album = r.collectionName || '';
+    const isComp =
+      COMPILATION_ALBUM_REGEX.test(album) ||
+      (!isSoundtrack && /\bsoundtrack\b/i.test(album));
+
+    if (!isComp && (earliestStudio === null || year < earliestStudio)) {
+      earliestStudio = year;
+    }
+    if (earliestAny === null || year < earliestAny) {
+      earliestAny = year;
+    }
+  }
+
+  const candidate = earliestStudio ?? earliestAny;
+  return candidate && candidate < song.year ? candidate : song.year;
+}
+
 async function main() {
   if (process.argv.includes('--clean-only')) {
     await cleanExistingCatalog();
@@ -566,6 +605,16 @@ async function main() {
   }
 
   const { cleaned, removed } = deduplicateCatalog(allSongs);
+  console.log('[build-catalog] Cross-checking earliest original release years...');
+  for (let i = 0; i < cleaned.length; i += 5) {
+    const batch = cleaned.slice(i, i + 5);
+    const years = await Promise.all(batch.map((s) => resolveEarliestOriginalYear(s)));
+    for (let j = 0; j < batch.length; j++) {
+      batch[j].year = years[j];
+    }
+    await sleep(120);
+  }
+
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(cleaned, null, 2) + '\n', 'utf8');
   console.log(
     `[build-catalog] Saved ${cleaned.length} songs to src/data/songs.json (removed ${removed.length} duplicates/variants)`

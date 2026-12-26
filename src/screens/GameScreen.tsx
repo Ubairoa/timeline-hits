@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Coins, Layers, RotateCcw, Sparkles, Wifi, Zap } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { AudioProvider, GameState, StealAttempt } from '../types';
@@ -25,6 +25,7 @@ interface GameScreenProps {
   state: GameState;
   spotifyPlayer: SpotifyPlayerController;
   itunesPlayer: ItunesPlayerController;
+  autoPlaySignal: number;
   hostRoomCode: string | null;
   onSelectPosition: (position: number) => void;
   onSetSteal: (steal: StealAttempt | null) => void;
@@ -40,6 +41,7 @@ export function GameScreen({
   state,
   spotifyPlayer,
   itunesPlayer,
+  autoPlaySignal,
   hostRoomCode,
   onSelectPosition,
   onSetSteal,
@@ -65,6 +67,7 @@ export function GameScreen({
   const [showStarterBanner, setShowStarterBanner] = useState(
     Boolean(state.starterPlayerName)
   );
+  const lastAutoPlayedRef = useRef<string>('');
 
   const activePlayer = state.players[state.currentPlayerIndex];
   const currentSong = state.currentSong;
@@ -240,6 +243,32 @@ export function GameScreen({
   const canPlay = usingSpotify
     ? Boolean(spotifyTrack && spotifyPlayer.isReady)
     : itunesPlayer.hasAudio;
+
+  // Auto-play the next turn's song automatically after clicking "Siguiente turno"
+  useEffect(() => {
+    if (autoPlaySignal <= 0 || !currentSong || playerLoading || !canPlay) return;
+    const autoKey = `${autoPlaySignal}:${currentSong.id}:${usingSpotify ? 'sp' : 'it'}`;
+    if (lastAutoPlayedRef.current === autoKey) return;
+    lastAutoPlayedRef.current = autoKey;
+
+    if (usingSpotify && spotifyTrack) {
+      spotifyPlayer.playOrToggleUri(spotifyTrack.uri).then((ok) => {
+        if (!ok) {
+          console.error('[Spotify -> iTunes Fallback] Auto-play failed, falling back to iTunes');
+          setTurnFallbackToItunes(true);
+        }
+      });
+    } else if (!usingSpotify && itunesPlayer.hasAudio) {
+      void itunesPlayer.play(true);
+    }
+  }, [
+    autoPlaySignal,
+    currentSong?.id,
+    playerLoading,
+    canPlay,
+    usingSpotify,
+    spotifyTrack?.uri,
+  ]);
 
   const isSolo = state.players.length === 1;
 

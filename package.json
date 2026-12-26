@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "build:catalog": "node scripts/build-catalog.mjs",
-    "clean:catalog": "node scripts/build-catalog.mjs --clean-only"
+    "clean:catalog": "node scripts/build-catalog.mjs --clean-only",
+    "fix:years": "node scripts/fix-years.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

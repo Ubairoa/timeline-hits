@@ -59,6 +59,7 @@ export function App() {
   const [playMode, setPlayMode] = useState<PlayMode>('local');
 
   const [audioProvider, setAudioProvider] = useState<AudioProvider>('itunes');
+  const [autoPlaySignal, setAutoPlaySignal] = useState(0);
   const [spotifyProfile, setSpotifyProfile] = useState<SpotifyUserProfile | null>(null);
   const [spotifyLoading, setSpotifyLoading] = useState(false);
   const [spotifyError, setSpotifyError] = useState<string | null>(null);
@@ -592,6 +593,7 @@ export function App() {
   const handleNextTurn = () => {
     itunesPlayer.pause();
     spotifyPlayer.pause();
+    setAutoPlaySignal((n) => n + 1);
 
     setState((prev) => {
       if (!prev) return prev;
@@ -797,6 +799,7 @@ export function App() {
         state={state}
         spotifyPlayer={spotifyPlayer}
         itunesPlayer={itunesPlayer}
+        autoPlaySignal={autoPlaySignal}
         hostRoomCode={playMode === 'online-host' ? roomCode : null}
         onSelectPosition={handleSelectPosition}
         onSetSteal={handleSetSteal}
