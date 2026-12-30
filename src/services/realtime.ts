@@ -1,31 +1,16 @@
-import { createClient, type RealtimeChannel, type SupabaseClient } from '@supabase/supabase-js';
 import type { LobbyPlayer, PublicRoomState } from '../types';
 
-let supabaseClient: SupabaseClient | null = null;
+const POLL_INTERVAL_MS = 1000;
 
-export function isSupabaseConfigured(): boolean {
-  const url = (import.meta.env.VITE_SUPABASE_URL ?? '').trim();
-  const key = (import.meta.env.VITE_SUPABASE_ANON_KEY ?? '').trim();
-  return Boolean(url && key);
-}
-
-function getSupabaseClient(): SupabaseClient {
-  if (supabaseClient) return supabaseClient;
-  const url = (import.meta.env.VITE_SUPABASE_URL ?? '').trim();
-  const key = (import.meta.env.VITE_SUPABASE_ANON_KEY ?? '').trim();
-  if (!url || !key) {
-    throw new Error(
-      'Faltan VITE_SUPABASE_URL o VITE_SUPABASE_ANON_KEY en .env para el modo Online.'
-    );
+export async function checkOnlineBackendAvailable(): Promise<boolean> {
+  try {
+    const res = await fetch('/api/rooms?health=1', { cache: 'no-store' });
+    if (!res.ok) return false;
+    const data = (await res.json()) as { configured?: boolean };
+    return Boolean(data.configured);
+  } catch {
+    return false;
   }
-  supabaseClient = createClient(url, key, {
-    realtime: {
-      params: {
-        eventsPerSecond: 10,
-      },
-    },
-  });
-  return supabaseClient;
 }
 
 export function generateRoomCode(): string {
@@ -57,63 +42,225 @@ export interface RoomConnection {
   close: () => void;
 }
 
+interface RoomPollResponse {
+  code: string;
+  roomState: PublicRoomState | null;
+  lobbyPlayers: LobbyPlayer[];
+  version: number;
+  actions?: Array<{ id: number; action: ControllerAction }>;
+  error?: string;
+}
+
 export function connectToRoom(
   rawCode: string,
-  callbacks: {
+  options: {
+    role: 'host' | 'player';
     onState?: (payload: RoomBroadcastPayload) => void;
     onAction?: (action: ControllerAction) => void;
-    onStatus?: (status: 'SUBSCRIBED' | 'CLOSED' | 'CHANNEL_ERROR' | 'TIMED_OUT') => void;
+    onStatus?: (
+      status: 'SUBSCRIBED' | 'CLOSED' | 'CHANNEL_ERROR',
+      message?: string
+    ) => void;
   }
 ): RoomConnection {
-  const client = getSupabaseClient();
   const roomCode = rawCode.trim().toUpperCase();
-  const channel: RealtimeChannel = client.channel(`timeline-hits-room-${roomCode}`, {
-    config: {
-      broadcast: { self: false },
-    },
-  });
+  let closed = false;
+  let pollTimer: number | null = null;
+  let inFlight = false;
+  let lastActionId = 0;
+  let lastVersion = -1;
 
-  if (callbacks.onState) {
-    channel.on('broadcast', { event: 'room:state' }, ({ payload }) => {
-      callbacks.onState?.(payload as RoomBroadcastPayload);
-    });
-  }
+  // Serialize Host PUT updates so latest state always wins cleanly
+  let pendingState: RoomBroadcastPayload | null = null;
+  let sendingState = false;
 
-  if (callbacks.onAction) {
-    channel.on('broadcast', { event: 'controller:action' }, ({ payload }) => {
-      callbacks.onAction?.(payload as ControllerAction);
-    });
-  }
-
-  channel.subscribe((status) => {
-    if (
-      status === 'SUBSCRIBED' ||
-      status === 'CLOSED' ||
-      status === 'CHANNEL_ERROR' ||
-      status === 'TIMED_OUT'
-    ) {
-      callbacks.onStatus?.(status);
+  const flushState = async () => {
+    if (sendingState || closed) return;
+    sendingState = true;
+    try {
+      while (pendingState && !closed) {
+        const nextPayload = pendingState;
+        pendingState = null;
+        await fetch('/api/rooms', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code: roomCode,
+            roomState: nextPayload.roomState ?? null,
+            lobbyPlayers: nextPayload.lobbyPlayers ?? [],
+          }),
+        });
+      }
+    } catch (err) {
+      console.error('[realtime] Failed to push room state:', err);
+    } finally {
+      sendingState = false;
     }
-  });
+  };
+
+  const pollOnce = async () => {
+    if (closed || inFlight) return;
+    inFlight = true;
+
+    try {
+      const query =
+        options.role === 'host'
+          ? `/api/rooms?code=${encodeURIComponent(roomCode)}&sinceActionId=${lastActionId}`
+          : `/api/rooms?code=${encodeURIComponent(roomCode)}`;
+
+      const res = await fetch(query, { cache: 'no-store' });
+
+      if (res.status === 404) {
+        if (options.role === 'player') {
+          options.onStatus?.(
+            'CHANNEL_ERROR',
+            `La sala ${roomCode} no existe o ya se ha cerrado.`
+          );
+          stopPolling();
+        }
+        return;
+      }
+
+      if (!res.ok) return;
+
+      const data = (await res.json()) as RoomPollResponse;
+      if (closed) return;
+
+      if (options.role === 'host' && Array.isArray(data.actions)) {
+        for (const item of data.actions) {
+          if (item.id > lastActionId) {
+            lastActionId = item.id;
+            options.onAction?.(item.action);
+          }
+        }
+      } else if (options.role === 'player' && data.version !== lastVersion) {
+        lastVersion = data.version;
+        options.onState?.({
+          roomState: data.roomState,
+          lobbyPlayers: data.lobbyPlayers,
+        });
+      }
+    } catch {
+      // Transient network hiccup; retry on next poll tick
+    } finally {
+      inFlight = false;
+    }
+  };
+
+  const startPolling = () => {
+    if (closed || pollTimer !== null) return;
+    pollTimer = window.setInterval(() => {
+      void pollOnce();
+    }, POLL_INTERVAL_MS);
+  };
+
+  const stopPolling = () => {
+    if (pollTimer !== null) {
+      window.clearInterval(pollTimer);
+      pollTimer = null;
+    }
+  };
+
+  if (options.role === 'host') {
+    void (async () => {
+      try {
+        const res = await fetch('/api/rooms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'create', code: roomCode }),
+        });
+
+        if (closed) return;
+
+        if (!res.ok) {
+          const errData = (await res.json().catch(() => ({}))) as { error?: string };
+          options.onStatus?.(
+            'CHANNEL_ERROR',
+            errData.error ?? 'No se pudo crear la sala en Neon PostgreSQL.'
+          );
+          return;
+        }
+
+        options.onStatus?.('SUBSCRIBED');
+        startPolling();
+      } catch {
+        if (!closed) {
+          options.onStatus?.(
+            'CHANNEL_ERROR',
+            'No se pudo conectar con /api/rooms.'
+          );
+        }
+      }
+    })();
+  } else {
+    void (async () => {
+      try {
+        const res = await fetch(`/api/rooms?code=${encodeURIComponent(roomCode)}`, {
+          cache: 'no-store',
+        });
+
+        if (closed) return;
+
+        if (!res.ok) {
+          const errData = (await res.json().catch(() => ({}))) as { error?: string };
+          options.onStatus?.(
+            'CHANNEL_ERROR',
+            errData.error ?? `No se encontró la sala ${roomCode}.`
+          );
+          return;
+        }
+
+        const data = (await res.json()) as RoomPollResponse;
+        lastVersion = data.version;
+        options.onStatus?.('SUBSCRIBED');
+        options.onState?.({
+          roomState: data.roomState,
+          lobbyPlayers: data.lobbyPlayers,
+        });
+        startPolling();
+      } catch {
+        if (!closed) {
+          options.onStatus?.(
+            'CHANNEL_ERROR',
+            'Error de red al unirse a la sala.'
+          );
+        }
+      }
+    })();
+  }
 
   return {
     roomCode,
     sendState: (payload) => {
-      channel.send({
-        type: 'broadcast',
-        event: 'room:state',
-        payload,
-      });
+      if (closed || options.role !== 'host') return;
+      pendingState = payload;
+      void flushState();
     },
     sendAction: (action) => {
-      channel.send({
-        type: 'broadcast',
-        event: 'controller:action',
-        payload: action,
+      if (closed) return;
+      void fetch('/api/rooms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'action',
+          code: roomCode,
+          action,
+        }),
+      }).catch((err) => {
+        console.error('[realtime] Failed to send action:', err);
       });
     },
     close: () => {
-      client.removeChannel(channel);
+      if (closed) return;
+      closed = true;
+      stopPolling();
+      if (options.role === 'host') {
+        void fetch(`/api/rooms?code=${encodeURIComponent(roomCode)}`, {
+          method: 'DELETE',
+          keepalive: true,
+        }).catch(() => {});
+      }
+      options.onStatus?.('CLOSED');
     },
   };
 }

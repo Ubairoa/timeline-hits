@@ -12,7 +12,7 @@
     "fix:years": "node scripts/fix-years.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.121.0",
+    "@neondatabase/serverless": "^1.2.2",
     "framer-motion": "^12.4.7",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",

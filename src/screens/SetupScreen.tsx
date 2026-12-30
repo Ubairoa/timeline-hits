@@ -40,7 +40,7 @@ interface SetupScreenProps {
   spotifyError: string | null;
   onConnectSpotify: () => void;
   onDisconnectSpotify: () => void;
-  supabaseConfigured: boolean;
+  onlineConfigured: boolean;
   hostRoomCode: string | null;
   lobbyPlayers: LobbyPlayer[];
   onlineStatus: string | null;
@@ -102,7 +102,7 @@ export function SetupScreen({
   spotifyError,
   onConnectSpotify,
   onDisconnectSpotify,
-  supabaseConfigured,
+  onlineConfigured,
   hostRoomCode,
   lobbyPlayers,
   onlineStatus,
@@ -253,7 +253,7 @@ export function SetupScreen({
         {/* Online Role & Lobby */}
         {modeTab === 'online' && (
           <section className="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-4 space-y-3.5">
-            {!supabaseConfigured ? (
+            {!onlineConfigured ? (
               <div className="flex items-start gap-2.5 text-xs text-amber-200 leading-relaxed">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
                 <div>
@@ -261,10 +261,10 @@ export function SetupScreen({
                     Modo Online no configurado
                   </p>
                   <p className="mt-0.5 text-zinc-300">
-                    Añade <code className="text-amber-300">VITE_SUPABASE_URL</code> y{' '}
-                    <code className="text-amber-300">VITE_SUPABASE_ANON_KEY</code> en tu{' '}
-                    <code className="text-zinc-200">.env</code> para usar salas con Supabase Realtime.
-                    El modo <strong>Local</strong> funciona sin configuración.
+                    Configura <code className="text-amber-300">DATABASE_URL</code> (Neon
+                    PostgreSQL) en Vercel o ejecuta con <code className="text-zinc-200">vercel dev</code>{' '}
+                    para activar las salas online. El modo <strong>Local</strong> funciona sin
+                    configuración.
                   </p>
                 </div>
               </div>

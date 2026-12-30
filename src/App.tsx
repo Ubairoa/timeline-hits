@@ -33,9 +33,9 @@ import {
   type SpotifyUserProfile,
 } from './services/spotify';
 import {
+  checkOnlineBackendAvailable,
   connectToRoom,
   generateRoomCode,
-  isSupabaseConfigured,
   type ControllerAction,
   type RoomConnection,
 } from './services/realtime';
@@ -81,7 +81,17 @@ export function App() {
   const [remoteRoomState, setRemoteRoomState] = useState<PublicRoomState | null>(null);
 
   const spotifyConfigured = Boolean(getSpotifyClientId());
-  const supabaseConfigured = isSupabaseConfigured();
+  const [onlineConfigured, setOnlineConfigured] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    checkOnlineBackendAvailable().then((ok) => {
+      if (!cancelled) setOnlineConfigured(ok);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   stateRef.current = state;
   lobbyPlayersRef.current = lobbyPlayers;
@@ -422,12 +432,15 @@ export function App() {
     const code = generateRoomCode();
     try {
       const conn = connectToRoom(code, {
+        role: 'host',
         onAction: handleHostIncomingAction,
-        onStatus: (status) => {
+        onStatus: (status, message) => {
           if (status === 'SUBSCRIBED') {
             setOnlineStatus('Sala lista');
-          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-            setOnlineError('No se pudo conectar con Supabase Realtime.');
+          } else if (status === 'CHANNEL_ERROR') {
+            setOnlineError(
+              message ?? 'No se pudo conectar con Neon PostgreSQL (/api/rooms).'
+            );
           }
         },
       });
@@ -464,6 +477,7 @@ export function App() {
 
     try {
       const conn = connectToRoom(normalizedCode, {
+        role: 'player',
         onState: (payload) => {
           if (payload.lobbyPlayers) {
             setLobbyPlayers(payload.lobbyPlayers);
@@ -472,19 +486,17 @@ export function App() {
             setRemoteRoomState(payload.roomState);
           }
         },
-        onStatus: (status) => {
+        onStatus: (status, message) => {
           if (status === 'SUBSCRIBED') {
             setOnlineStatus('Conectado');
             conn.sendAction({
               type: 'player:join',
               player: { id: playerId, name },
             });
-            conn.sendAction({
-              type: 'player:request_sync',
-              playerId,
-            });
-          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-            setOnlineError('No se pudo conectar con la sala.');
+          } else if (status === 'CHANNEL_ERROR') {
+            setOnlineError(message ?? 'No se pudo conectar con la sala.');
+            setPlayMode('local');
+            setRoomCode(null);
           }
         },
       });
@@ -739,7 +751,7 @@ export function App() {
         spotifyError={spotifyError}
         onConnectSpotify={handleConnectSpotify}
         onDisconnectSpotify={handleDisconnectSpotify}
-        supabaseConfigured={supabaseConfigured}
+        onlineConfigured={onlineConfigured}
         hostRoomCode={playMode === 'online-host' ? roomCode : null}
         lobbyPlayers={lobbyPlayers}
         onlineStatus={onlineStatus}
